@@ -1,4 +1,5 @@
 ---
+import SectionWave from "../components/SectionWave.astro";
 import { showReviewContent } from "../data/review-mode";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
@@ -14,7 +15,7 @@ const questions = [
 ---
 
 <SiteLayout title="Contact — Moana">
-  <header class="hero contact-header" id="top">
+  <header class="hero title-band contact-header" id="top">
     <div class="in">
       <h1>Contacter MOANA</h1>
     </div>
@@ -108,16 +109,10 @@ const questions = [
         </div>
       </div>
     </section>
-
-    <svg class="wave contact-faq-wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-      <path class="wave-fill" d="M0 0 H1200 V26 C1000 50 800 6 600 26 C400 46 200 8 0 32 Z"/>
-      <path class="wave-seam" d="M1200 26 C1000 50 800 6 600 26 C400 46 200 8 0 32" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <section class="faq" id="faq">
+    <section class="faq wave-edge" id="faq">
       <div class="in">
         <div class="head">
-          <p class="label">Questions fréquentes</p>
-          <h2>Tu te demandes si c'est pour toi ?</h2>
+          <h2>Questions fréquentes</h2>
         </div>
         <div class="qa">
           {questions.map(({ question, answer }, index) => (
@@ -134,6 +129,7 @@ const questions = [
           ))}
         </div>
       </div>
+      <SectionWave fill="var(--green)" />
     </section>
   </main>
 </SiteLayout>
@@ -224,29 +220,21 @@ const questions = [
 <style>
   .contact-header, .contact {
     color-scheme: light;
-    background: var(--beige-strong);
+    background: var(--grain) var(--beige-strong);
     color: #1c241f;
   }
 
   .contact {
     --contact-border: #d6c9ab;
+    border-block-end: var(--section-rule);
   }
 
   .contact .in {
-    padding-block: 1.5rem 2rem;
+    padding-block: calc(1.5rem + 15px / var(--site-scale)) calc(5.25rem + 10px / var(--site-scale));
   }
 
-  .contact-faq-wave, .faq {
-    background: var(--bg);
-  }
-
-  .wave-fill {
-    fill: var(--beige-strong);
-  }
-
-  .wave-seam {
-    stroke: #c9ad7e;
-    stroke-width: 3px;
+  .faq {
+    background: var(--paper-grain) var(--bg);
   }
 
   .faq .in {
@@ -337,13 +325,6 @@ const questions = [
   .faq-answer-copy {
     --faq-copy-color: var(--green-2);
     color: var(--faq-copy-color);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .faq-card {
-      --faq-answer-resting: var(--muted);
-      --faq-answer-open: var(--ink);
-    }
   }
 
   .faq-card:not([data-closing]):has(> summary:focus-visible) .faq-answer-copy {

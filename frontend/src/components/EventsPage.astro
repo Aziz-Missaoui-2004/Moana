@@ -3,6 +3,7 @@ import { showReviewContent } from "../data/review-mode";
 import UpcomingEvent from "./UpcomingEvent.astro";
 import { demoEvent, demoUpcomingEvents } from "../data/demo-event";
 import { demoPastEvents } from "../data/demo-past-events";
+import SectionWave from "./SectionWave.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 interface Props {
   fullList?: boolean;
@@ -28,24 +29,17 @@ const eventDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<SiteLayout title={fullList ? "Tous les événements — Moana" : "Événements — Moana"} footerWaveFrom={false}>
+<SiteLayout title={fullList ? "Tous les événements — Moana" : "Événements — Moana"}>
   {!fullList && (
-    <header class="hero" id="top">
+    <header class="hero title-band" id="top">
       <div class="in">
         <h1>Événements</h1>
       </div>
     </header>
   )}
   <main id="contenu" tabindex="-1">
-    {!fullList && (
-      <>
-        <UpcomingEvent event={demoEvent} />
-        <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 56 H1200 V30 C1000 6 800 50 600 30 C400 10 200 46 0 22 Z" style="fill:var(--green);stroke:none"/>
-        </svg>
-      </>
-    )}
-    <section class:list={["events-band", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
+    {!fullList && <UpcomingEvent event={demoEvent} />}
+    <section class:list={["events-band", "wave-edge", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
       <div class="in">
         <div class:list={["head", { "event-list-heading": fullList }]}>
           {fullList
@@ -102,10 +96,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </div>
         )}
       </div>
+      <SectionWave fill="none" stroke="var(--green-2)" />
     </section>
-    <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 H1200 V26 C1000 50 800 6 600 26 C400 46 200 8 0 32 Z" style="fill:var(--green);stroke:none"/>
-    </svg>
     {fullList && (
       <button class="events-back-to-top" type="button" aria-label="Revenir en haut de la page" inert>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
