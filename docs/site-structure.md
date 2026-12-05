@@ -42,6 +42,20 @@ Consulter cette rubrique à chaque décision sur l’accueil. Si Aziz fixe une e
 - Préciser l’accroche si le bureau confirme un fait qui distingue MOANA.
 - Examiner la place d’un aperçu des partenaires sur l’accueil.
 
+### Nouvelles sections proposées — à discuter
+
+Propositions de décembre 2026. Aucune n’est adoptée. Une section n’est publiée qu’avec des données réelles, datées et autorisées : sans elles, elle attend. Les données à réunir sont listées dans [Préparer le site avec le bureau](bureau-site.md#données-à-réunir-pour-laccueil-et-lasso).
+
+| Place proposée | Section | Rôle | Contenu |
+|---|---|---|---|
+| Après « Le prochain rendez-vous » | **Nos formats** | Montrer la variété des activités | Une bande de photos réelles, une par format (stand henné, ciné, soirée jeux, scène, sortie), chacune avec une phrase et sa fréquence. Remplace l’idée de « MOANA en images ». |
+| Après « Nos formats » | **Retour sur…** | Prouver par un temps fort | Une grande photo, deux chiffres vérifiés et une citation réelle d’une personne présente. Exemple à confirmer : Moana Got Talent. |
+| Avant « Deviens membre » | **Une parole arabe** | Signature culturelle | Un proverbe ou un vers en Amiri, avec sa traduction et sa source. Peut changer à chaque semestre. |
+| Dans « Deviens membre » | **Second chemin** | S’impliquer sans adhérer d’abord | Un lien « Rejoindre le bureau ou devenir bénévole » sous le bouton HelloAsso, et ce que la cotisation finance concrètement. |
+| Avant le pied de page | **Ils nous soutiennent** | Crédibilité | Logos des partenaires confirmés sur une ligne sobre, avec renvoi vers Nos partenaires. |
+
+**Chiffres à privilégier dans « MOANA en chiffres ».** Trois au maximum, chacun daté et sourcé. Proposition : événements organisés depuis la création, participants cumulés ou plus grande soirée, pays ou cultures représentés parmi les membres (total issu d’un sondage anonyme). Les abonnés Instagram restent une alternative.
+
 ## Page « L’association » — contenu à discuter
 
 | Section | Information à mettre en avant | Suite possible |
@@ -53,6 +67,22 @@ Consulter cette rubrique à chaque décision sur l’accueil. Si Aziz fixe une e
 | Partenaires | Un aperçu des partenaires confirmés ou d’une collaboration concrète | Voir la page Partenaires proposée |
 
 Les exemples de contenu et les liens de suite sont des pistes. L’ordre exact et les sous-sections seront précisés lors de la discussion de chaque page.
+
+### Ordre et sections proposés — à discuter
+
+Proposition de décembre 2026, à valider avec le bureau. Elle précise le tableau ci-dessus.
+
+1. **Mission.** Section existante.
+2. **Le nom et les symboles.** Section existante : مُعاوَنة, l’olivier, les vagues.
+3. **Le mot de la présidente.** Portrait et texte de 60 à 80 mots écrit par elle, signé du prénom, du nom, du rôle et de l’année.
+4. **Le bureau.** Une carte par membre : photo, prénom, rôle, études et une phrase personnelle. Sans photo, le prénom calligraphié en arabe en Amiri remplace l’avatar. Fiche à remplir : [fiche membre](../templates/member.md).
+5. **Notre histoire.** Frise des dates clés : création (5 décembre 2023, à confirmer), premiers événements, temps forts.
+6. **Nos pôles.** Événements, communication, partenariats, trésorerie, avec le rôle de chacun.
+7. **Partenaires.** Logo et nature concrète de chaque collaboration confirmée.
+8. **S’impliquer.** Trois portes : adhérer, être bénévole ponctuel, proposer un événement.
+
+À écarter : témoignages anonymes ou réécrits, compteurs de chiffres animés, logos sans collaboration réelle.
+
 
 Les informations et validations attendues pour les deux pages sont suivies dans [Préparer le site avec le bureau](bureau-site.md).
 

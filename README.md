@@ -36,7 +36,7 @@ Les skills Visual Review et Color Expert sont dans le projet. Claude Code lit `.
 | Règles visuelles | [Système de design](design/DESIGN.md) |
 | État du code et recette du portage Astro | [Reprise dans la VM](docs/handoff.md) |
 | Consignes de développement et de vérification | [AGENTS.md](AGENTS.md) |
-| Modèles pour le bureau | [Fiche événement](templates/event.md) et [fiche tâche](templates/task.md) |
+| Modèles pour le bureau | [Fiche événement](templates/event.md), [fiche membre](templates/member.md) et [fiche tâche](templates/task.md) |
 
 Le code actif se trouve dans [frontend/](frontend/). L’[export HTML d’origine](design/references/home-supplied.html) est conservé comme brouillon de référence. Les modifications se font dans la copie de travail Astro. Les essais de pages sont aussi conservés dans les références.
 
