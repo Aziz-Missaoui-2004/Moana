@@ -96,7 +96,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </div>
         )}
       </div>
-      <SectionWave fill="none" stroke="var(--green-2)" />
+      <SectionWave fill="var(--green)" />
     </section>
     {fullList && (
       <button class="events-back-to-top" type="button" aria-label="Revenir en haut de la page" inert>
@@ -200,6 +200,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
   }
 
+
+  /* Inverted band: light paper with green cards and green actions */
+  .events-band {
+    background: var(--paper-grain) var(--paper);
+    color: var(--ink);
+  }
+
+  .events-band .head p {
+    color: var(--muted);
+  }
+
+  .events-band .btn-beige {
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  .events-band .event {
+    color: var(--on-green);
+  }
 
   .events-full-list .in {
     padding-block-start: calc(var(--navigation-height, 0px) + 2rem);
