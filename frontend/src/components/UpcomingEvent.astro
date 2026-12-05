@@ -96,6 +96,9 @@ const { event } = Astro.props;
   .event-information {
     --event-panel-inset: clamp(1.75rem, 5vw, 5rem);
     --event-panel-muted: color-mix(in srgb, var(--on-green) 78%, var(--green));
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
     background: var(--green);
     color: var(--on-green);
@@ -104,6 +107,18 @@ const { event } = Astro.props;
     --event-panel-block-inset: clamp(2.75rem, 5vw, 4rem);
     padding-block: var(--event-panel-block-inset);
     padding-inline: var(--event-panel-inset);
+  }
+
+  /* Khatam watermark: eight-point stars in faint cream on a diagonal lattice, kept low so the text stays first */
+  .event-information::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23efe6d2' stroke-width='1'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 72px 72px repeat;
+    opacity: .09;
+    transform: rotate(45deg);
+    pointer-events: none;
   }
 
   .event-information .label {
