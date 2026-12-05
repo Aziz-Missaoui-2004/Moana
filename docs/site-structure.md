@@ -48,7 +48,7 @@ Propositions de décembre 2026. Aucune n’est adoptée. « Nos formats », « R
 
 | Place proposée | Section | Rôle | Contenu |
 |---|---|---|---|
-| Après « Le prochain rendez-vous » | **Nos formats** | Montrer la variété des activités | Une bande de photos réelles, une par format (stand henné, ciné, soirée jeux, scène, sortie), chacune avec une phrase et sa fréquence. Remplace l’idée de « MOANA en images ». |
+| Après « Le prochain rendez-vous » | **Nos formats** | Montrer la variété des activités | Deux ou trois formats variés au maximum, chacun avec une photo réelle, un titre et une phrase de présentation, la photo alternant à droite puis à gauche. Remplace l’idée de « MOANA en images ». |
 | Après « Nos formats » | **Retour sur…** | Prouver par un temps fort | Une grande photo, deux chiffres vérifiés et une citation réelle d’une personne présente. Exemple à confirmer : Moana Got Talent. |
 | Avant « Deviens membre » | **Une parole arabe** | Signature culturelle | Un proverbe ou un vers en Amiri, avec sa traduction et sa source. Peut changer à chaque semestre. |
 | Dans « Deviens membre » | **Second chemin** | S’impliquer sans adhérer d’abord | Un lien « Rejoindre le bureau ou devenir bénévole » sous le bouton HelloAsso, et ce que la cotisation finance concrètement. |
