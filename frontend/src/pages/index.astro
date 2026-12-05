@@ -1,8 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import ArabicSaying from "../components/ArabicSaying.astro";
 import HomeFormats from "../components/HomeFormats.astro";
 import HomeHighlight from "../components/HomeHighlight.astro";
+import HomeJoin from "../components/HomeJoin.astro";
+import HomePartners from "../components/HomePartners.astro";
 import HomeStats from "../components/HomeStats.astro";
 import SectionWave from "../components/SectionWave.astro";
 import UpcomingEvent from "../components/UpcomingEvent.astro";
@@ -49,22 +50,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <UpcomingEvent event={demoEvent} />
     <HomeFormats />
     <HomeHighlight />
-    <ArabicSaying />
-
-    <section id="adherer" class="wave-edge">
-      <div class="in join">
-        <div class="head">
-          <h2>Deviens membre de Moana</h2>
-          <p>L’adhésion aide à financer les ateliers, les projections et les sorties de MOANA.</p>
-        </div>
-        <ul class="perks">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu peux proposer des idées d’activités.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu peux aider à organiser les événements.</span></li>
-        </ul>
-        <a class="btn btn-paper membership-action" href="https://www.helloasso.com/associations/moana" target="_blank" rel="noopener">Adhérer sur HelloAsso</a>
-      </div>
-      <SectionWave fill="var(--green)" />
-    </section>
+    <HomeJoin />
+    <HomePartners />
   </main>
 </SiteLayout>
 

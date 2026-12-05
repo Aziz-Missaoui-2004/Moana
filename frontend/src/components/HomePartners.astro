@@ -1,0 +1,273 @@
+---
+import { demoPartners, type PartnerMark } from "../data/home-sections";
+
+// Simple marks drawn for the fictional logos, in a 24-unit box, stroked in the band's cream.
+const marks: Record<PartnerMark, string> = {
+  star: `<rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>`,
+  arch: `<path d="M5 21 V11 A7 7 0 0 1 19 11 V21 Z"/>`,
+  circle: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>`,
+  diamond: `<path d="M12 3 L21 12 L12 21 L3 12 Z"/><path d="M12 8 L16 12 L12 16 L8 12 Z"/>`,
+  waves: `<path d="M3 9 q3 -3 6 0 t6 0 t6 0"/><path d="M3 15 q3 -3 6 0 t6 0 t6 0"/>`,
+  triangle: `<path d="M12 4 L21 20 H3 Z"/>`,
+};
+---
+
+{demoPartners.length > 0 && (
+  <section class="home-partners" aria-labelledby="partners-title">
+    <div class="in partners-head">
+      <h2 id="partners-title">Ils nous soutiennent</h2>
+      <p class="demo-note">Logos et noms fictifs, en attendant les partenaires confirmés.</p>
+    </div>
+    <div class="partners-band" role="region" tabindex="0" data-partners-band aria-label="Partenaires, défilement en boucle. Survoler ou donner le focus pour l’arrêter ; faire glisser ou utiliser les flèches pour parcourir.">
+      <div class="partners-track">
+        {[0, 1].map((copy) => (
+          <ul class="partners-list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {demoPartners.map(({ name, mark }) => (
+              <li class="partner">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={marks[mark]} />
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // Drives the ribbon once JavaScript runs: steady auto-scroll, a push by drag, swipe, horizontal wheel or arrow keys
+  // with a little momentum, then a short pause and a gentle return to the normal speed.
+  const RESUME_DELAY = 900;
+  const LOOP_SECONDS = 38;
+  const KEY_STEP = 160;
+
+  document.querySelectorAll<HTMLElement>("[data-partners-band]").forEach((band) => {
+    const track = band.querySelector<HTMLElement>(".partners-track");
+    const list = band.querySelector<HTMLElement>(".partners-list");
+    if (!track || !list) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    band.setAttribute("data-ready", "");
+
+    let x = 0;
+    let velocity = 0;
+    let lastFrame = performance.now();
+    let resumeAt = 0;
+    let autoFactor = 1;
+    let dragging = false;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
+    let hovered = false;
+    let focused = false;
+    let pushed = false;
+
+    const loopWidth = () => list.offsetWidth;
+    // The page is zoomed, so pointer distances are converted to the track's own pixels.
+    const scale = () => band.getBoundingClientRect().width / (band.offsetWidth || 1);
+    const holdThenResume = (now = performance.now()) => {
+      resumeAt = now + RESUME_DELAY;
+      autoFactor = 0;
+    };
+
+    const frame = (now: number) => {
+      const elapsed = Math.min(now - lastFrame, 64);
+      lastFrame = now;
+
+      if (!dragging) {
+        if (velocity !== 0) {
+          x += velocity * elapsed;
+          velocity *= Math.pow(0.94, elapsed / 16);
+          if (Math.abs(velocity) < 0.02 || reducedMotion.matches) {
+            velocity = 0;
+            holdThenResume(now);
+          }
+        } else if (reducedMotion.matches || focused || (hovered && !pushed) || now < resumeAt) {
+          autoFactor = 0;
+        } else {
+          autoFactor = Math.min(1, autoFactor + elapsed / 600);
+          x -= (loopWidth() / (LOOP_SECONDS * 1000)) * elapsed * autoFactor;
+        }
+      }
+
+      const width = loopWidth();
+      if (width > 0) x = (((x % width) + width) % width) - width;
+      track.style.transform = `translateX(${x}px)`;
+      requestAnimationFrame(frame);
+    };
+
+    band.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragging = true;
+      pushed = true;
+      velocity = 0;
+      lastPointerX = event.clientX;
+      lastPointerTime = event.timeStamp;
+      band.setPointerCapture(event.pointerId);
+      band.setAttribute("data-dragging", "");
+    });
+
+    band.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const distance = (event.clientX - lastPointerX) / scale();
+      const time = Math.max(event.timeStamp - lastPointerTime, 1);
+      x += distance;
+      velocity = 0.8 * (distance / time) + 0.2 * velocity;
+      lastPointerX = event.clientX;
+      lastPointerTime = event.timeStamp;
+    });
+
+    const endDrag = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      band.removeAttribute("data-dragging");
+      if (band.hasPointerCapture(event.pointerId)) band.releasePointerCapture(event.pointerId);
+      // A pointer that stopped before letting go carries no momentum.
+      if (event.timeStamp - lastPointerTime > 80 || reducedMotion.matches) velocity = 0;
+      velocity = Math.max(-3, Math.min(3, velocity));
+      if (velocity === 0) holdThenResume();
+    };
+    band.addEventListener("pointerup", endDrag);
+    band.addEventListener("pointercancel", endDrag);
+
+    band.addEventListener("wheel", (event) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      x -= event.deltaX;
+      velocity = 0;
+      pushed = true;
+      holdThenResume();
+    }, { passive: false });
+
+    band.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      x += event.key === "ArrowLeft" ? KEY_STEP : -KEY_STEP;
+    });
+
+    band.addEventListener("pointerenter", () => { hovered = true; });
+    band.addEventListener("pointerleave", () => { hovered = false; pushed = false; });
+    band.addEventListener("focusin", () => { focused = band.matches(":focus-visible"); });
+    band.addEventListener("focusout", () => { focused = false; holdThenResume(); });
+
+    requestAnimationFrame(frame);
+  });
+</script>
+
+<style>
+  /* The ribbon closes the page: it sits on the footer's top edge, with no wave in between */
+  .home-partners {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .partners-head {
+    padding-block: 1rem 2.5rem;
+    text-align: center;
+  }
+
+  .partners-head h2 {
+    font-size: clamp(1.6rem, calc(1.3rem + .9vw), 2.1rem);
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  /* A see-through deep-green ribbon: the paper grain shows through, and a soft shadow lifts it off the page */
+  .partners-band {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--green) 86%, transparent);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--green) 35%, transparent);
+    color: var(--on-green);
+  }
+
+  .partners-band:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+  }
+
+  /* Two identical lists side by side; moving the track by half its width loops seamlessly */
+  .partners-track {
+    display: flex;
+    inline-size: max-content;
+    animation: partners-scroll 38s linear infinite;
+  }
+
+  .partners-band:hover .partners-track,
+  .partners-band:focus-visible .partners-track {
+    animation-play-state: paused;
+  }
+
+  /* Once the script runs it moves the track itself, and the ribbon can be pushed by hand */
+  .partners-band[data-ready] {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .partners-band[data-ready] .partners-track {
+    animation: none;
+  }
+
+  .partners-band[data-dragging] {
+    cursor: grabbing;
+  }
+
+  .partners-list {
+    display: flex;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    margin: 0;
+    padding-block: 1.6rem;
+    padding-inline-end: clamp(2.5rem, 5vw, 4.5rem);
+    list-style: none;
+  }
+
+  .partner {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    white-space: nowrap;
+    font-family: var(--f-display);
+    font-size: clamp(1.15rem, calc(1rem + .5vw), 1.45rem);
+    letter-spacing: .02em;
+    opacity: .9;
+  }
+
+  .partner svg {
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .home-partners .demo-note {
+    margin-block-start: .5rem;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+  }
+
+  @keyframes partners-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Reduced motion: no scrolling on its own; the first list stays in place and the band scrolls by hand */
+  /* Reduced motion without the script: no movement, one list, scrolled by hand.
+     With the script, the ribbon stays still until it is pushed and stops without momentum. */
+  @media (prefers-reduced-motion: reduce) {
+    .partners-band:not([data-ready]) {
+      overflow-x: auto;
+    }
+
+    .partners-track {
+      animation: none;
+    }
+
+    .partners-band:not([data-ready]) .partners-list[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>
