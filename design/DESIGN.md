@@ -45,6 +45,8 @@ Les grands aplats vert profond de l’accueil peuvent porter un filigrane géom�
 
 Ne pas ajouter de filigrane aux bandes déjà chargées (cartes d’événements, pied de page) ni aux surfaces claires, qui portent le grain de papier.
 
+**Pistes à discuter.** Deux références de fonds sont gardées de côté dans [`references/backgrounds/`](references/backgrounds/README.md) : une calligraphie arabe ton sur ton crème et un pavage d’étoiles à douze branches. Elles ne sont pas adoptées et ne se publient pas telles quelles ; un usage passerait par un motif redessiné.
+
 ### Grain de papier
 
 Les grandes surfaces claires portent un grain léger qui donne au site l’aspect d’une affiche imprimée : fond général, bloc « Le nom », bande de chiffres, bloc « Prochain événement », section « Nos événements », FAQ, bandeau et contenu de Contact. Les vagues de raccord claires reprennent le même grain pour ne pas former de bande lisse. Les cartes, champs, boutons, pastilles et accordéons restent lisses : ils se lisent comme des éléments posés sur le papier. Les bandes vertes et les photos n’ont pas de grain.
