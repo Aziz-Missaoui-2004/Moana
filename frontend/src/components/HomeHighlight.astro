@@ -1,7 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
+import ArchFrame from "./ArchFrame.astro";
+import { rectangle } from "../data/arches";
 import { demoHighlight } from "../data/home-sections";
+
+const crop = demoHighlight?.crop;
+const cropStyle = crop ? `--crop-w: ${crop.width}%; --crop-x: ${crop.left}%; --crop-y: ${crop.top}%` : undefined;
 ---
 
 {demoHighlight && (
@@ -10,6 +15,15 @@ import { demoHighlight } from "../data/home-sections";
       <div class="highlight-text">
         <h2 id="highlight-title">{demoHighlight.title}</h2>
         <p class="highlight-story">{demoHighlight.story}</p>
+        {demoHighlight.quote
+          ? <blockquote class="highlight-quote"><p>{demoHighlight.quote}</p></blockquote>
+          : <p class="highlight-quote highlight-quote-pending">Une citation d’une personne présente prendra place ici.</p>}
+        <p class="demo-note">{demoHighlight.note}</p>
+      </div>
+      <figure class="highlight-media">
+        <ArchFrame class="highlight-frame" arch={rectangle} style={cropStyle}>
+          <Image class:list={["highlight-photo", { "is-cropped": crop }]} src={demoHighlight.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 140vw, 40rem" loading="lazy" />
+        </ArchFrame>
         <dl class="highlight-figures">
           {demoHighlight.figures.map(({ value, label }) => (
             <div>
@@ -18,14 +32,9 @@ import { demoHighlight } from "../data/home-sections";
             </div>
           ))}
         </dl>
-        {demoHighlight.quote
-          ? <blockquote class="highlight-quote"><p>{demoHighlight.quote}</p></blockquote>
-          : <p class="highlight-quote highlight-quote-pending">Une citation d’une personne présente prendra place ici.</p>}
-        <p class="demo-note">{demoHighlight.note}</p>
-      </div>
-      <Image class="highlight-photo" src={demoHighlight.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" />
+      </figure>
     </div>
-    <SectionWave fill="var(--green)" />
+    <SectionWave fill="var(--bg)" />
   </section>
 )}
 
@@ -34,90 +43,161 @@ import { demoHighlight } from "../data/home-sections";
     background: var(--paper-grain) var(--surface);
   }
 
+  /* Same two 24rem columns and gap as the format rows above, so the photo lines up with the doors on the page axis */
   .highlight-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: repeat(2, minmax(0, 24rem));
+    justify-content: center;
+    column-gap: clamp(2.5rem, 6vw, 5rem);
     align-items: center;
   }
 
+  /* Bottom padding = top padding + the wave's depth + the part of the figures panel that hangs below the photo */
   section .highlight-grid {
-    padding-block: 4.5rem calc(4.5rem + 1.25rem);
+    padding-block: 5rem calc(5rem + 2.75rem + var(--panel-drop));
+  }
+
+  .home-highlight {
+    --panel-drop: 3rem;
   }
 
   .highlight-text {
     display: grid;
-    gap: 1.1rem;
-    max-inline-size: 34rem;
+    gap: 1.25rem;
   }
 
   .highlight-text h2 {
-    font-size: clamp(1.95rem, calc(1.72rem + .48vw), 2.15rem);
+    font-size: clamp(2rem, calc(1.5rem + 1.4vw), 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--green);
+    text-wrap: balance;
   }
 
   .highlight-story {
     color: var(--muted);
-  }
-
-  .highlight-figures {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2.5rem;
-    margin: .3rem 0;
-    padding-block: 1rem;
-    border-block: 1px solid var(--line);
-  }
-
-  .highlight-figures div {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-
-  .highlight-figures dd {
-    margin: 0;
-    font-family: var(--f-heading);
-    font-size: clamp(2.2rem, 5vw, 3rem);
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    color: var(--green);
-  }
-
-  .highlight-figures dt {
-    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    max-inline-size: 36ch;
   }
 
   .highlight-quote {
-    margin: 0;
+    margin: .4rem 0 0;
     padding-inline-start: 1rem;
     border-inline-start: 3px solid var(--olive);
     font-family: var(--f-heading);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
   }
 
   .highlight-quote-pending {
     color: var(--muted);
   }
 
-  .highlight-photo {
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 14px;
+  .demo-note {
+    margin-block-start: .25rem;
+    color: var(--muted);
+    font-size: .88rem;
   }
 
-  .demo-note {
+  /* Rectangular frame with the arch frames' rule and gap; the evening's figures sit on a cream panel over its foot */
+  .highlight-media {
+    position: relative;
+    margin: 0;
+  }
+
+  .highlight-photo {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Cropped photos are enlarged and shifted inside the frame, so only the chosen area shows */
+  .highlight-photo.is-cropped {
+    position: absolute;
+    inset-block-start: var(--crop-y);
+    inset-inline-start: var(--crop-x);
+    inline-size: var(--crop-w);
+    block-size: auto;
+    max-inline-size: none;
+  }
+
+  /* The panel hangs half below the photo, so the text centres on the photo alone */
+  .highlight-figures {
+    position: absolute;
+    inset-block-end: calc(-1 * var(--panel-drop));
+    inset-inline-start: clamp(-2rem, -2.5vw, -1rem);
+    /* Two equal halves, so the divider between them sits in the exact middle */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    margin: 0;
+    /* Block padding makes up for the smaller labels, so the panel keeps its earlier size */
+    padding: 1.29rem 1.8rem 1.19rem;
+    border-radius: 0;
+    /* Dense cream, square corners, a thin rule in the photo frame's green, a soft shadow cast on the photo below */
+    border: 1.5px solid var(--green);
+    background: var(--beige-strong);
+    color: var(--green);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
+  /* Each figure centres its number over its label */
+  .highlight-figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding-inline: .93rem;
+    text-align: center;
+  }
+
+  .highlight-figures div + div {
+    border-inline-start: 1px solid color-mix(in srgb, var(--green) 25%, transparent);
+  }
+
+  .highlight-figures dd {
+    margin: 0;
+    font-family: var(--f-heading);
+    font-size: clamp(2.4rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--green);
+  }
+
+  /* Sized so the longer label is as wide as the three-digit figure, which keeps the halves balanced */
+  .highlight-figures dt {
+    font-size: .85rem;
     color: var(--muted);
-    font-size: .9rem;
   }
 
   @media (width <= 760px) {
     .highlight-grid {
       grid-template-columns: minmax(0, 1fr);
+      row-gap: calc(2.5rem + var(--panel-drop));
     }
 
-    .highlight-photo {
+    section .highlight-grid {
+      padding-block: 3.5rem calc(4rem + 1.25rem);
+    }
+
+    /* Full content width, so the photo's edges line up with the text below */
+    .highlight-media {
       order: -1;
+    }
+
+    /* Phones keep the panel's width and text sizes; only the content shifts so the halves are equal */
+    .highlight-figures {
+      inset-inline: 1rem;
+      padding-block: 1.2rem 1.1rem;
+    }
+
+    .highlight-figures div {
+      padding-inline: 0;
+    }
+
+    .highlight-figures dt {
+      font-size: .95rem;
     }
   }
 </style>
