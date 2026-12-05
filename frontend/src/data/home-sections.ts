@@ -2,18 +2,14 @@ import { showReviewContent } from "./review-mode";
 import oud from "../assets/event-demos/oud.png";
 import projection from "../assets/event-demos/projection.png";
 import mosaicDance from "../assets/event-demos/mosaic-dance.png";
-import auditorium from "../assets/event-demos/auditorium.png";
 import audience from "../assets/event-demos/audience.png";
-import mintTea from "../assets/event-demos/mint-tea.jpg";
 
 // Demo content for the proposed home sections. Shown only in review mode until the board supplies real data.
 
 export const demoFormats = showReviewContent ? [
-  { title: "Ateliers", summary: "Apprendre un geste : un instrument, une recette, une écriture.", rhythm: "Plusieurs fois par semestre", image: oud },
-  { title: "Stands sur le campus", summary: "Henné, thé à la menthe et rencontres entre deux cours.", rhythm: "Chaque semestre", image: mintTea },
-  { title: "Projections", summary: "Un film du monde arabe, puis on en parle ensemble.", rhythm: "Une fois par semestre", image: projection },
-  { title: "Scène", summary: "Danse, musique et talents étudiants devant le public.", rhythm: "Une fois par an", image: mosaicDance },
-  { title: "Rencontres", summary: "Contes, poésie et invités pour écouter et échanger.", rhythm: "Plusieurs fois par an", image: auditorium },
+  { title: "Ateliers", summary: "Apprendre un geste en petit groupe : un instrument, une recette, une écriture.", image: oud },
+  { title: "Projections", summary: "Un film du monde arabe sur grand écran, puis on en parle ensemble.", image: projection },
+  { title: "Scène", summary: "Danse, musique et talents étudiants partagés devant le public du campus.", image: mosaicDance },
 ] : [];
 
 export const demoHighlight = showReviewContent ? {
