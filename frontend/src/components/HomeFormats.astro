@@ -1,0 +1,189 @@
+---
+import { Image } from "astro:assets";
+import SectionWave from "./SectionWave.astro";
+import ArchFrame from "./ArchFrame.astro";
+import { onionDoor } from "../data/arches";
+import { demoFormats } from "../data/home-sections";
+
+---
+
+{demoFormats.length > 0 && (
+  <section class="home-formats wave-edge" id="formats" aria-labelledby="formats-title">
+    <div class="in">
+      <div class="formats-head">
+        <svg class="formats-mark" viewBox="-12 -12 24 24" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
+          <rect x="-7" y="-7" width="14" height="14" />
+          <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
+          <circle r="2.2" />
+        </svg>
+        <h2 id="formats-title">Quelle ambiance&#8239;?</h2>
+        <p>Atelier, projection ou scène&#8239;: trois façons de vivre la culture arabe sur le campus.</p>
+      </div>
+      <ul class="format-list">
+        {demoFormats.map(({ title, arabic, summary, image }) => (
+          <li class="format">
+            <div class="format-text">
+              <p class="format-arabic ar" lang="ar" dir="rtl" translate="no">{arabic}</p>
+              <h3>{title}</h3>
+              <p class="format-summary">{summary}</p>
+            </div>
+            <ArchFrame class="format-arch" arch={onionDoor}>
+              <Image class="format-photo" src={image} alt="" widths={[400, 640, 960]} sizes="(max-width: 760px) 80vw, 26rem" loading="lazy" />
+            </ArchFrame>
+          </li>
+        ))}
+      </ul>
+      <p class="demo-note">Formats et photos de démonstration.</p>
+    </div>
+    <SectionWave fill="var(--surface)" />
+  </section>
+)}
+
+<style>
+  .home-formats {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .home-formats .in {
+    padding-block: 4.5rem calc(4.5rem + 1.25rem);
+  }
+
+  /* Centred heading that opens with a small eight-point star */
+  .formats-head {
+    display: grid;
+    justify-items: center;
+    gap: .9rem;
+    margin-block-end: clamp(3rem, 6vw, 4.5rem);
+    text-align: center;
+  }
+
+  /* Eight-point star from two overlapping squares, a common figure of Arabic geometric ornament */
+  .formats-mark {
+    inline-size: clamp(2.75rem, 2.2rem + 1.2vw, 3.25rem);
+    block-size: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+  }
+
+  .formats-mark :is(rect, circle) {
+    fill: none;
+    stroke: var(--olive);
+    stroke-width: 2px;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .formats-head h2 {
+    font-size: clamp(2.4rem, calc(1.7rem + 2.6vw), 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    color: var(--green);
+    text-wrap: balance;
+  }
+
+  .formats-head p {
+    max-inline-size: 38ch;
+    color: var(--muted);
+    font-size: 1.08rem;
+    text-wrap: pretty;
+  }
+
+  .format-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Two equal columns either side of the heading's axis: doors mirror each other from row to row,
+     and the text always sits against its door so the gap stays the same on every row */
+  .format {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 24rem));
+    justify-content: center;
+    column-gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  /* Text left of its door is set flush right, so every line ends on the same gap as the mirrored rows */
+  .format:nth-child(odd) .format-text {
+    justify-self: end;
+    justify-items: end;
+    text-align: end;
+  }
+
+  .format:nth-child(even) .format-text {
+    order: 2;
+    justify-self: start;
+  }
+
+  .format-text {
+    display: grid;
+    justify-items: start;
+  }
+
+  /* The Arabic name is the display line; the French title answers it */
+  .format-arabic {
+    font-size: clamp(3rem, calc(1.9rem + 3.4vw), 4.75rem);
+    line-height: 1.6;
+    color: var(--green);
+  }
+
+  .format h3 {
+    /* Amiri descenders run deep: keep the French title clear of them */
+    margin-block-start: .7rem;
+    font-size: clamp(1.45rem, calc(1.15rem + .9vw), 1.9rem);
+    color: var(--green-2);
+  }
+
+  .format-summary {
+    margin-block-start: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.65;
+    max-inline-size: 34ch;
+  }
+
+  .format-photo {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .demo-note {
+    margin-block-start: 2.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  @media (width <= 760px) {
+    .format {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* Phones centre the whole format: arch, Arabic name, title and sentence */
+    .format:nth-child(odd) .format-text,
+    .format:nth-child(even) .format-text {
+      order: 2;
+      justify-self: center;
+      justify-items: center;
+      text-align: center;
+    }
+
+    /* The frame is rendered by ArchFrame, so it is reached through :global */
+    .format :global(.format-arch) {
+      inline-size: min(66%, 15rem);
+      justify-self: center;
+    }
+
+    .format-list {
+      gap: 3.5rem;
+    }
+  }
+</style>

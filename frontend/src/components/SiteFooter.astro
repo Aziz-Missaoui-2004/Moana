@@ -1,18 +1,8 @@
 ---
-interface Props {
-  waveFrom?: "background" | "surface" | false;
-}
-
-const { waveFrom = "background" } = Astro.props;
 const year = new Date().getUTCFullYear();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-{waveFrom !== false && (
-  <svg class:list={["wave", "footer-wave", { "from-surface": waveFrom === "surface" }]} viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 56 H1200 V30 C1000 6 800 50 600 30 C400 10 200 46 0 22 Z"/>
-  </svg>
-)}
 <footer class="site-footer">
   <div class="in footer-content">
     <div class="footer-information">
@@ -29,8 +19,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </svg>
           Proposer un partenariat
         </a>
-        <a class="footer-resource link-underline link-underline-from-left" href={`${base}/contact/#faq`}>FAQ</a>
-        <span class="copyright">© {year} MOANA</span>
+        <a class="footer-resource footer-resource-text link-underline link-underline-from-left" href={`${base}/contact/#faq`}>FAQ</a>
+        <span class="copyright"><span class="copyright-mark">©</span>{year} MOANA</span>
       </div>
       <div class="footer-identity">
         <a class="brand footer-brand" href={`${base}/`} aria-label="MOANA · Retour à l’accueil">
@@ -40,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <p>Association étudiante de culture arabe à l’Université Grenoble Alpes.</p>
       </div>
     </div>
-    <div class="footer-actions">
+    <div class="footer-actions" id="suivre">
       <a class="btn footer-pill circle-reveal" href="https://www.instagram.com/moana_uga/">
         {[false, true].map((isFill) => (
           <span class:list={["footer-pill-content", { "footer-pill-fill circle-reveal-fill": isFill }]} aria-hidden={isFill ? "true" : undefined} hidden={isFill}>
@@ -51,7 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 <circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/>
               </svg>
             </span>
-            Rejoignez-nous !
+            Suivre sur Instagram
           </span>
         ))}
       </a>
@@ -78,18 +68,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 </footer>
 
 <style>
-  .footer-wave {
-    background: var(--bg);
-  }
-
-  .footer-wave.from-surface {
-    background: var(--surface);
-  }
-
-  .footer-wave path {
-    fill: var(--green);
-  }
-
   .site-footer {
     background: var(--green);
     color: var(--on-green);
@@ -137,8 +115,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     justify-items: start;
   }
 
+  /* The © sits in the icon column, the year and name line up with the link labels */
   .copyright {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
     margin-block-start: .25rem;
+  }
+
+  .copyright-mark {
+    flex: none;
+    inline-size: 20px;
+    text-align: center;
   }
 
   .footer-resource {
@@ -153,6 +141,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     flex: none;
     inline-size: 20px;
     block-size: 20px;
+  }
+
+  /* A link without an icon starts where the other labels start: icon width plus its gap */
+  .footer-resource-text {
+    margin-inline-start: calc(20px + .55rem);
   }
 
   .footer-resource::after {

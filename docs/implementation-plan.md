@@ -22,7 +22,7 @@ Concevoir et vérifier chaque écran sur ordinateur et sur téléphone, avec une
 
 ### 2. Compléter la vitrine
 
-L’accueil et L’association sont deux pages distinctes. Les contenus à discuter pour chaque page figurent dans la [structure du site](site-structure.md#page-accueil--contenu-à-discuter). Les événements passés figurent sur la page Événements. Préparer la navigation et vérifier l’ordre des sections sur ordinateur et sur téléphone. Le bureau valide les textes et les noms, photos et logos qu’il autorise à publier.
+L’accueil et L’association sont deux pages distinctes. L’ordre de référence de l’accueil et les contenus à discuter figurent dans la [structure du site](site-structure.md#page-accueil). Les événements passés figurent sur la page Événements. Préparer la navigation et vérifier l’ordre des sections sur ordinateur et sur téléphone. Le bureau valide les textes et les noms, photos et logos qu’il autorise à publier.
 
 L’entête commun suit l’ordre et les destinations définis dans la [structure du site](site-structure.md#navigation).
 

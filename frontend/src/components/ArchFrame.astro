@@ -1,0 +1,55 @@
+---
+import type { Arch } from "../data/arches";
+
+interface Props {
+  arch: Arch;
+  class?: string;
+  style?: string;
+}
+
+const { arch, class: className, style } = Astro.props;
+const [x, y, width, height] = arch.viewBox.split(/\s+/).map(Number);
+// A black stroke inside an SVG mask offsets the outline evenly, so the transparent gap keeps its width at every point of the arch.
+const mask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${arch.viewBox}' preserveAspectRatio='none'><mask id='inset' maskUnits='userSpaceOnUse' x='${x}' y='${y}' width='${width}' height='${height}'><path d='${arch.path}' fill='white' stroke='black' stroke-width='${arch.inset * 2}' stroke-linejoin='round'/></mask><path d='${arch.path}' mask='url(#inset)'/></svg>`)}")`;
+---
+
+<div class:list={["arch-frame", className]} style={`--arch-mask: ${mask}; --arch-ratio: ${width} / ${height};${style ? ` ${style}` : ""}`}>
+  <div class="arch-media"><slot /></div>
+  <svg class="arch-rule" viewBox={arch.viewBox} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d={arch.path} />
+  </svg>
+</div>
+
+<style>
+  /* Photo inside an arch: a solid 5px green outline, then an even transparent gap before the photo */
+  .arch-frame {
+    position: relative;
+    aspect-ratio: var(--arch-ratio);
+  }
+
+  .arch-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--beige-strong);
+    -webkit-mask: var(--arch-mask) 0 0 / 100% 100% no-repeat;
+    mask: var(--arch-mask) 0 0 / 100% 100% no-repeat;
+  }
+
+  .arch-rule {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .arch-rule path {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+</style>

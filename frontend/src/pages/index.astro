@@ -1,61 +1,135 @@
 ---
+import { Image } from "astro:assets";
+import HomeFormats from "../components/HomeFormats.astro";
+import HomeHighlight from "../components/HomeHighlight.astro";
+import HomeJoin from "../components/HomeJoin.astro";
+import HomePartners from "../components/HomePartners.astro";
+import HomeStats from "../components/HomeStats.astro";
+import SectionWave from "../components/SectionWave.astro";
+import UpcomingEvent from "../components/UpcomingEvent.astro";
+import { demoEvent } from "../data/demo-event";
+import { showReviewContent } from "../data/review-mode";
 import SiteLayout from "../layouts/SiteLayout.astro";
+
+const teamPhoto = import.meta.env.DEV ? (await import("../assets/home/team-demo.png")).default : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <SiteLayout title="Moana — La culture arabe en partage">
-  <header class="hero" id="top">
-    <div class="in">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <h1>Moana, <span class="ar" lang="ar" dir="rtl" translate="no">مُعاوَنة</span><br>la culture arabe en partage</h1>
-          <p class="lede">À l’Université Grenoble Alpes, notre association étudiante fait découvrir les arts, le cinéma et les traditions arabes lors de rencontres ouvertes à toutes et tous.</p>
-          <a class="hero-link" href={`${base}/asso`}>Découvrir l’asso</a>
-        </div>
-        <img class="logo-big" src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues">
-      </div>
-    </div>
-  </header>
-  <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)">
-    <path d="M0 0 H1200 V18 C1000 48 800 4 600 22 C400 40 200 6 0 26 Z" fill="var(--green)" style="fill:var(--green);stroke:none"/>
-    <path d="M0 36 C200 16 400 50 600 32 C800 14 1000 54 1200 30" stroke="var(--olive)" stroke-width="1.5" opacity=".6"/>
-  </svg>
-
   <main id="contenu" tabindex="-1">
-    <section id="adherer">
-      <div class="in join">
-        <div class="head">
-          <p class="label">Rejoindre l'asso</p>
-          <h2>Deviens membre de Moana</h2>
-          <p>L'adhésion soutient nos événements et te permet de prendre part à la vie de l'asso. Elle se fait en ligne en quelques minutes.</p>
+    <header class:list={["hero", "home-hero", { "wave-edge": !showReviewContent, "home-hero-with-photo": teamPhoto }]} id="top">
+      <div class="in">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h1>Moana, <span class="ar" lang="ar" dir="rtl" translate="no">مُعاوَنة</span><br>la culture arabe en partage</h1>
+            <p class="lede">À l’Université Grenoble Alpes, notre association étudiante fait découvrir les arts, le cinéma et les traditions arabes lors de rencontres ouvertes à toutes et tous.</p>
+            <a class="hero-link" href={`${base}/asso`}>Découvrir l’asso</a>
+          </div>
+          {teamPhoto ? (
+            <figure class="team-photo">
+              <Image
+                src={teamPhoto}
+                alt="Portrait de groupe sous une colonnade"
+                widths={[480, 768, 1200, 1600]}
+                sizes="(max-width: 760px) 100vw, max(55vw, 208svh)"
+                priority
+              />
+              <figcaption>Photo de démonstration</figcaption>
+            </figure>
+          ) : (
+            <img class="logo-big" src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues">
+          )}
         </div>
-        <ul class="perks">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu aides à financer les ateliers, les projections et les sorties.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu peux proposer tes idées et participer à l'organisation.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu rejoins une communauté d'étudiants curieux et bienveillants.</span></li>
-        </ul>
-        <a class="btn btn-paper membership-action" href="https://www.helloasso.com/associations/moana" target="_blank" rel="noopener">Adhérer sur HelloAsso</a>
       </div>
-    </section>
+      {!showReviewContent && (
+        <SectionWave fill="var(--surface)" stroke="color-mix(in srgb, var(--olive) 60%, transparent)" />
+      )}
+    </header>
 
-    <section id="suivre">
-      <div class="in follow">
-        <div class="head" style="margin:0">
-          <p class="label">Suivre l'actu</p>
-          <h2>Toutes nos annonces sont sur Instagram</h2>
-        </div>
-        <a class="handle link-olive-hover" href="https://www.instagram.com/moana_uga/" target="_blank" rel="noopener">@moana_uga →</a>
-      </div>
-    </section>
+    {showReviewContent && <HomeStats />}
+    <UpcomingEvent event={demoEvent} />
+    <HomeFormats />
+    <HomeHighlight />
+    <HomeJoin />
+    <HomePartners />
   </main>
 </SiteLayout>
 
 <style>
+  .home-hero-with-photo .in {
+    padding: 0;
+  }
+
+  .home-hero-with-photo .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .home-hero-with-photo .hero-text {
+    align-content: center;
+    overflow-wrap: anywhere;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    padding-inline: max(var(--section-gutter), env(safe-area-inset-left, 0px))
+      max(var(--section-gutter), env(safe-area-inset-right, 0px));
+    background: var(--green);
+  }
+
+  .team-photo {
+    position: relative;
+    margin: 0;
+    margin-inline-end: max(var(--section-gutter), env(safe-area-inset-right, 0px));
+  }
+
+  .team-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .team-photo figcaption {
+    position: absolute;
+    inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+    inset-block-end: calc(1rem + 34px);
+    padding: .25rem .6rem;
+    background: var(--green);
+    color: var(--on-green);
+    font-size: .85rem;
+  }
+
+  @media (width > 760px) {
+    .home-hero .in {
+      min-block-size: calc(100svh / var(--site-scale) - var(--navigation-height, 5rem));
+    }
+
+    .home-hero-with-photo .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .home-hero-with-photo .hero-text {
+      position: relative;
+      z-index: 1;
+      padding-inline-end: calc(clamp(1.25rem, 3vw, 3rem) + var(--feature-slant));
+      clip-path: polygon(0 0, calc(100% - var(--feature-slant)) 0, 100% 100%, 0 100%);
+    }
+
+    .team-photo {
+      margin-inline-start: calc(-1 * var(--feature-slant));
+    }
+
+    .team-photo img {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
   .hero-link {
     display: inline-flex;
     align-items: center;
     justify-self: start;
-    min-block-size: 44px;
+    min-block-size: calc(44px / var(--site-scale));
     font-weight: 600;
     text-underline-offset: .25em;
   }

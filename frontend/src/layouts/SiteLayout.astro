@@ -5,10 +5,9 @@ import "../styles/site.css";
 
 interface Props {
   title: string;
-  footerWaveFrom?: "background" | "surface" | false;
 }
 
-const { title, footerWaveFrom } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,7 +23,7 @@ const { title, footerWaveFrom } = Astro.props;
     <a class="btn skip-link" href="#contenu">Aller au contenu</a>
     <SiteNavigation />
     <slot />
-    <SiteFooter waveFrom={footerWaveFrom} />
+    <SiteFooter />
   </body>
 </html>
 

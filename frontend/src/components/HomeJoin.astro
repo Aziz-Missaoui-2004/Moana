@@ -1,0 +1,132 @@
+---
+import { Image } from "astro:assets";
+import ArchFrame from "./ArchFrame.astro";
+import SectionWave from "./SectionWave.astro";
+import { horseshoe } from "../data/arches";
+import { demoPartners, joinPhoto } from "../data/home-sections";
+
+// The partners band follows on the same ground; without it, the section meets the green footer through a wave.
+const partnersFollow = demoPartners.length > 0;
+
+const helloAsso = "https://www.helloasso.com/associations/moana";
+---
+
+<section id="adherer" class:list={["home-join", { "wave-edge": !partnersFollow }]} aria-labelledby="join-title">
+  <div class:list={["in", "join", { "join-with-photo": joinPhoto, "join-before-partners": partnersFollow }]}>
+    <div class="join-text">
+      <h2 id="join-title">La porte est ouverte</h2>
+      <p class="join-lede">
+        <span class="ar" lang="ar" dir="rtl" translate="no">مُعاوَنة</span> veut dire entraide. En adhérant, tu finances les ateliers, les projections et les sorties, et tu as ton mot à dire sur ce qu’on organise.
+      </p>
+      <ul class="perks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu peux proposer des idées d’activités.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tu peux aider à organiser les événements.</span></li>
+      </ul>
+      <a class="btn btn-paper membership-action" href={helloAsso} target="_blank" rel="noopener">Adhérer sur HelloAsso</a>
+    </div>
+    {joinPhoto && (
+      <figure class="join-photo">
+        <ArchFrame class="join-door" arch={horseshoe}>
+          <Image class="join-image" src={joinPhoto.image} alt="" widths={[400, 640, 960]} sizes="(max-width: 760px) 66vw, 24rem" loading="lazy" />
+        </ArchFrame>
+        <figcaption>{joinPhoto.note}</figcaption>
+      </figure>
+    )}
+  </div>
+  {!partnersFollow && <SectionWave fill="var(--green)" />}
+</section>
+
+<style>
+  .join-text {
+    display: grid;
+    justify-items: start;
+    max-inline-size: 42rem;
+  }
+
+  /* An open door: the title answers the arch the photo stands in */
+  .join-text h2 {
+    font-size: clamp(2rem, calc(1.5rem + 1.4vw), 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--green);
+    text-wrap: balance;
+  }
+
+  .join-lede {
+    margin-block-start: 1rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    max-inline-size: 38ch;
+  }
+
+  .join-lede .ar {
+    font-size: 1.3em;
+    line-height: 1;
+    color: var(--green);
+  }
+
+  .join-text .perks {
+    margin-block-start: 1.5rem;
+  }
+
+  /* The section's one main action: the primary button, deep green on the light ground */
+  .join-text .membership-action {
+    margin-block-start: 1.75rem;
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  .join-image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .join-photo {
+    margin: 0;
+  }
+
+  .join-photo figcaption {
+    margin-block-start: .75rem;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+  }
+
+  /* With a photo: the same two 24rem columns as the sections above, text left, arch right */
+  @media (width > 760px) {
+    .join-with-photo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 24rem));
+      justify-content: center;
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    section .join-with-photo {
+      padding-block: 5rem calc(5rem + 2.75rem);
+    }
+
+    /* No wave below when the partners band follows: only the top padding's breathing room is kept */
+    section .join-before-partners {
+      padding-block-end: 2.5rem;
+    }
+  }
+
+  /* Phones: the arch comes first, centred like the format doors, then the text */
+  @media (width <= 760px) {
+    .join-with-photo {
+      display: grid;
+      row-gap: 2.25rem;
+    }
+
+    .join-photo {
+      order: -1;
+      justify-self: center;
+      inline-size: min(66%, 15rem);
+    }
+  }
+</style>
