@@ -2,35 +2,53 @@
 import { Image } from "astro:assets";
 import { galleryPhotos } from "../data/gallery";
 
-// Groups of five: a wide photo, then four photos in two columns that run independently,
-// so photos of different shapes end at different heights, as in the reference.
-const groups = [];
-for (let index = 0; index < galleryPhotos.length; index += 5) {
-  const [wide, ...rest] = galleryPhotos.slice(index, index + 5);
-  groups.push({ wide, left: rest.filter((_, i) => i % 2 === 0), right: rest.filter((_, i) => i % 2 === 1), start: index });
+// The layout stays the same (one wide photo, then two columns), but each photo's place comes from its
+// date and its proportions:
+// 1. Date sets the order: newest photos first.
+// 2. Proportions pick the wide slot: among the next five photos, the most panoramic one takes it,
+//    provided it is a landscape; otherwise the group has no wide photo.
+// 3. The other photos, newest first, each go to whichever column is shorter at that point,
+//    which keeps the two columns balanced while their bottoms still fall at different heights.
+const LANDSCAPE = 1.25;
+const ratioOf = (photo: (typeof galleryPhotos)[number]) => photo.image.width / photo.image.height;
+const queue = [...galleryPhotos].sort((first, second) => second.date.localeCompare(first.date));
+
+type Placed = (typeof galleryPhotos)[number] & { index: number };
+const groups: { wide?: Placed; columns: [Placed[], Placed[]] }[] = [];
+let index = 0;
+while (queue.length > 0) {
+  const batch = queue.splice(0, 5);
+  const widest = batch.reduce((best, photo) => (ratioOf(photo) > ratioOf(best) ? photo : best), batch[0]);
+  const wide = ratioOf(widest) >= LANDSCAPE ? widest : undefined;
+  const group: (typeof groups)[number] = { columns: [[], []] };
+  if (wide) group.wide = { ...wide, index: index++ };
+  const heights = [0, 0];
+  for (const photo of batch.filter((photo) => photo !== wide)) {
+    const side = heights[1] < heights[0] ? 1 : 0;
+    group.columns[side].push({ ...photo, index: index++ });
+    heights[side] += 1 / ratioOf(photo);
+  }
+  groups.push(group);
 }
 ---
 
 <div class="gallery" data-gallery>
-  {groups.map(({ wide, left, right, start }) => (
+  {groups.map(({ wide, columns }) => (
     <div class="gallery-group">
       {wide && (
-        <button class="gallery-item gallery-wide" type="button" data-index={start} aria-label={`Agrandir : ${wide.caption}`}>
-          <Image src={wide.image} alt={wide.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 760px) 100vw, 64rem" loading={start === 0 ? "eager" : "lazy"} />
+        <button class="gallery-item gallery-wide" type="button" data-index={wide.index} aria-label={`Agrandir : ${wide.caption}`}>
+          <Image src={wide.image} alt={wide.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 760px) 100vw, 64rem" loading={wide.index === 0 ? "eager" : "lazy"} />
           <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
         </button>
       )}
-      {[left, right].map((column, side) => column.length > 0 && (
+      {columns.map((column, side) => column.length > 0 && (
         <div class:list={["gallery-column", { "gallery-column-right": side === 1 }]}>
-          {column.map((photo, i) => {
-            const index = start + 1 + i * 2 + side;
-            return (
-              <button class="gallery-item" type="button" data-index={index} style={`--order: ${index}`} aria-label={`Agrandir : ${photo.caption}`}>
-                <Image src={photo.image} alt={photo.alt} widths={[400, 640, 960]} sizes="(max-width: 760px) 100vw, 32rem" loading="lazy" />
-                <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
-              </button>
-            );
-          })}
+          {column.map((photo) => (
+            <button class="gallery-item" type="button" data-index={photo.index} style={`--order: ${photo.index}`} aria-label={`Agrandir : ${photo.caption}`}>
+              <Image src={photo.image} alt={photo.alt} widths={[400, 640, 960]} sizes="(max-width: 760px) 100vw, 32rem" loading="lazy" />
+              <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+            </button>
+          ))}
         </div>
       ))}
     </div>
