@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import SectionWave from "./SectionWave.astro";
+import { demoHighlight } from "../data/home-sections";
+---
+
+{demoHighlight && (
+  <section class="home-highlight wave-edge" id="temps-fort" aria-labelledby="highlight-title">
+    <div class="in highlight-grid">
+      <div class="highlight-text">
+        <h2 id="highlight-title">{demoHighlight.title}</h2>
+        <p class="highlight-story">{demoHighlight.story}</p>
+        <dl class="highlight-figures">
+          {demoHighlight.figures.map(({ value, label }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {demoHighlight.quote
+          ? <blockquote class="highlight-quote"><p>{demoHighlight.quote}</p></blockquote>
+          : <p class="highlight-quote highlight-quote-pending">Une citation d’une personne présente prendra place ici.</p>}
+        <p class="demo-note">{demoHighlight.note}</p>
+      </div>
+      <Image class="highlight-photo" src={demoHighlight.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" />
+    </div>
+    <SectionWave fill="var(--green)" />
+  </section>
+)}
+
+<style>
+  .home-highlight {
+    background: var(--paper-grain) var(--surface);
+  }
+
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  section .highlight-grid {
+    padding-block: 4.5rem calc(4.5rem + 1.25rem);
+  }
+
+  .highlight-text {
+    display: grid;
+    gap: 1.1rem;
+    max-inline-size: 34rem;
+  }
+
+  .highlight-text h2 {
+    font-size: clamp(1.95rem, calc(1.72rem + .48vw), 2.15rem);
+  }
+
+  .highlight-story {
+    color: var(--muted);
+  }
+
+  .highlight-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: .3rem 0;
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .highlight-figures div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .highlight-figures dd {
+    margin: 0;
+    font-family: var(--f-heading);
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--green);
+  }
+
+  .highlight-figures dt {
+    color: var(--muted);
+  }
+
+  .highlight-quote {
+    margin: 0;
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid var(--olive);
+    font-family: var(--f-heading);
+    font-size: 1.15rem;
+  }
+
+  .highlight-quote-pending {
+    color: var(--muted);
+  }
+
+  .highlight-photo {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+
+  .demo-note {
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  @media (width <= 760px) {
+    .highlight-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .highlight-photo {
+      order: -1;
+    }
+  }
+</style>

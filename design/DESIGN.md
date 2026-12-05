@@ -126,7 +126,7 @@ Sur Événements, L’asso et Contact, le titre seul occupe une bande pleine lar
 
 Les grandes sections publiques se rejoignent sur le tracé MOANA, sauf le bloc « Prochain événement », qui se termine sur un bord droit souligné du filet crème orangé. La vague est intégrée au bord de la section et laisse voir directement le fond ou le visuel de la section voisine. Elle peut découper le bas d’une photo. Les [bandeaux de titre](#bandeaux-de-titre) ont leur propre raccord. Quand deux bandes ont la même teinte, un filet discret souligne la jonction. Les couleurs des fonds et les retraits latéraux restent ceux de la palette et du conteneur commun.
 
-Le composant [SectionWave](../frontend/src/components/SectionWave.astro) s’étire sur toute la largeur. Sa hauteur est de 56 px avant la mise à l’échelle du site. Les deux bandes du pied de page se rejoignent sur un bord droit. Réserver de l’espace pour le texte, les légendes et les commandes à proximité du tracé. La vague est statique, décorative et ignorée par les aides techniques. Elle ne capte aucun appui ni focus.
+Le composant [SectionWave](../frontend/src/components/SectionWave.astro) s’étire sur toute la largeur. Sa hauteur est de 56 px avant la mise à l’échelle du site. Les deux bandes du pied de page se rejoignent sur un bord droit. Réserver de l’espace pour le texte, les légendes et les commandes à proximité du tracé. Sur une teinte claire, la vague porte le grain de papier et déborde de 2 px sur la section suivante pour qu’aucun liseré n’apparaisse avec la mise à l’échelle du site. La vague est statique, décorative et ignorée par les aides techniques. Elle ne capte aucun appui ni focus.
 
 ### Accueil
 
@@ -167,6 +167,14 @@ Dans l’export de référence, le conteneur combinait un retrait de 16 px avec 
 Sur l’accueil, reprendre le principe des trois valeurs centrées du [template Assurance](../templates/assurance/index.html). La bande MOANA utilise le fond papier, de grands chiffres en DejaVu Serif et les libellés en Inter. Au-delà de 760 px, un filet vertical sépare les colonnes. Jusqu’à 760 px, les valeurs s’empilent avec des filets horizontaux courts. La bande reprend le retrait commun. Deux filets droits olive à 60 %, de 1 px et sur toute la largeur, encadrent la bande en haut et en bas. Le retrait vertical de 3 rem est identique des deux côtés. Les valeurs s’affichent directement et restent lisibles avec la préférence de mouvement réduit.
 
 La bande affiche les valeurs et leurs libellés. Son nom « MOANA en chiffres » est accessible aux aides techniques. Les données en attente sont signalées par des points de suspension. Le [contenu et la place de la bande](../docs/site-structure.md#page-accueil) sont définis dans la structure de l’accueil.
+
+#### Sections proposées de l’accueil
+
+Ces trois sections suivent « Prochain événement » dans cet ordre. Elles sont en aperçu de revue, avec un contenu de démonstration signalé sous chaque section, jusqu’à la validation du bureau. Leurs données sont dans `frontend/src/data/home-sections.ts`.
+
+- **Nos formats.** Fond général beige avec grain. Entête de section, puis cinq cartes sans cadre : photo au format 4:5 et rayon 14 px, titre en DejaVu Serif, phrase en texte secondaire et fréquence en Inter 600 vert profond. Cinq colonnes au-delà de 1 000 px. Jusqu’à 1 000 px, les cartes forment une rangée qui défile au toucher et au clavier, d’environ 70 % de largeur pour laisser entrevoir la suivante. Pas de pictogrammes à la place des photos. La vague rejoint la surface papier de la section suivante.
+- **Retour sur….** Surface papier avec grain. Texte à gauche, photo au format 4:3 à droite, en une colonne avec la photo en premier jusqu’à 760 px. Deux chiffres vérifiés en DejaVu Serif vert profond, en chiffres tabulaires, entre deux filets fins, avec leur libellé dessous. Une citation réelle, signalée par un filet olive de 3 px au début de ligne ; tant qu’elle manque, un texte atténué réserve sa place. La vague rejoint la bande verte suivante.
+- **Une parole arabe.** Bande vert profond, contenu centré. Titre de section en Inter 600 crème teinté d’olive, sans capitales. Proverbe en Amiri beige de `clamp(2.6rem, 8vw, 5.5rem)`, avec `lang="ar"` et `dir="rtl"`, puis la traduction en DejaVu Serif et la source. La vague rejoint le fond général de « Deviens membre ».
 
 ### Événements et fiche événement
 

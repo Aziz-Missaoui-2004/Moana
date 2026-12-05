@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import SectionWave from "./SectionWave.astro";
+import { demoFormats } from "../data/home-sections";
+---
+
+{demoFormats.length > 0 && (
+  <section class="home-formats wave-edge" id="formats" aria-labelledby="formats-title">
+    <div class="in">
+      <div class="head">
+        <h2 id="formats-title">Nos formats</h2>
+        <p>Cinq façons de vivre la culture arabe sur le campus.</p>
+      </div>
+      <ul class="format-row" tabindex="0" aria-labelledby="formats-title">
+        {demoFormats.map(({ title, summary, rhythm, image }) => (
+          <li class="format">
+            <Image class="format-photo" src={image} alt="" widths={[320, 560]} sizes="(max-width: 760px) 70vw, 18vw" loading="lazy" />
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <p class="format-rhythm">{rhythm}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="demo-note">Formats, photos et fréquences de démonstration.</p>
+    </div>
+    <SectionWave fill="var(--surface)" />
+  </section>
+)}
+
+<style>
+  .home-formats {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .home-formats .in {
+    padding-block: 4.5rem calc(4.5rem + 1.25rem);
+  }
+
+  .format-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .format {
+    display: grid;
+    align-content: start;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  .format-photo {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-block-end: .4rem;
+  }
+
+  .format h3 {
+    font-size: 1.3rem;
+  }
+
+  .format p {
+    color: var(--muted);
+    font-size: .97rem;
+  }
+
+  .format .format-rhythm {
+    color: var(--green);
+    font-weight: 600;
+    font-size: .9rem;
+  }
+
+  .demo-note {
+    margin-block-start: 1.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  @media (width <= 1000px) {
+    .format-row {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(70%, 16rem);
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      padding-block-end: 1rem;
+    }
+
+    .format {
+      scroll-snap-align: start;
+    }
+  }
+</style>
