@@ -1,0 +1,286 @@
+---
+import { Image } from "astro:assets";
+import { galleryPhotos } from "../data/gallery";
+
+// Groups of five: a wide photo, then four photos in two columns that run independently,
+// so photos of different shapes end at different heights, as in the reference.
+const groups = [];
+for (let index = 0; index < galleryPhotos.length; index += 5) {
+  const [wide, ...rest] = galleryPhotos.slice(index, index + 5);
+  groups.push({ wide, left: rest.filter((_, i) => i % 2 === 0), right: rest.filter((_, i) => i % 2 === 1), start: index });
+}
+---
+
+<div class="gallery" data-gallery>
+  {groups.map(({ wide, left, right, start }) => (
+    <div class="gallery-group">
+      {wide && (
+        <button class="gallery-item gallery-wide" type="button" data-index={start} aria-label={`Agrandir : ${wide.caption}`}>
+          <Image src={wide.image} alt={wide.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 760px) 100vw, 64rem" loading={start === 0 ? "eager" : "lazy"} />
+          <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+        </button>
+      )}
+      {[left, right].map((column, side) => column.length > 0 && (
+        <div class:list={["gallery-column", { "gallery-column-right": side === 1 }]}>
+          {column.map((photo, i) => {
+            const index = start + 1 + i * 2 + side;
+            return (
+              <button class="gallery-item" type="button" data-index={index} style={`--order: ${index}`} aria-label={`Agrandir : ${photo.caption}`}>
+                <Image src={photo.image} alt={photo.alt} widths={[400, 640, 960]} sizes="(max-width: 760px) 100vw, 32rem" loading="lazy" />
+                <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<dialog class="gallery-lightbox" data-lightbox aria-label="Photo agrandie">
+  <figure>
+    <img data-lightbox-image alt="" />
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <button class="lightbox-button lightbox-close" type="button" data-lightbox-close aria-label="Fermer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button class="lightbox-button lightbox-previous" type="button" data-lightbox-step="-1" aria-label="Photo précédente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+  </button>
+  <button class="lightbox-button lightbox-next" type="button" data-lightbox-step="1" aria-label="Photo suivante">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script>
+  // Opens a photo full size in a native dialog: Escape and a click on the backdrop close it,
+  // the arrow keys and buttons move through the photos, and focus returns to the photo that was opened.
+  const gallery = document.querySelector<HTMLElement>("[data-gallery]");
+  const lightbox = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+  if (gallery && lightbox && typeof lightbox.showModal === "function") {
+    const items = [...gallery.querySelectorAll<HTMLButtonElement>(".gallery-item")]
+      .sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
+    const image = lightbox.querySelector<HTMLImageElement>("[data-lightbox-image]")!;
+    const caption = lightbox.querySelector<HTMLElement>("[data-lightbox-caption]")!;
+    let current = 0;
+    let opener: HTMLButtonElement | null = null;
+
+    const show = (index: number) => {
+      current = (index + items.length) % items.length;
+      const source = items[current].querySelector("img")!;
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      caption.textContent = `${items[current].getAttribute("aria-label")!.replace("Agrandir : ", "")}, photo ${current + 1} sur ${items.length}`;
+    };
+
+    items.forEach((item, index) => item.addEventListener("click", () => {
+      opener = item;
+      show(index);
+      lightbox.showModal();
+    }));
+
+    lightbox.querySelectorAll<HTMLButtonElement>("[data-lightbox-step]").forEach((button) =>
+      button.addEventListener("click", () => show(current + Number(button.dataset.lightboxStep))));
+    lightbox.querySelector("[data-lightbox-close]")!.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+    });
+    lightbox.addEventListener("close", () => opener?.focus());
+  }
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--gallery-gap);
+    --gallery-gap: clamp(1.25rem, 3.4vw, 2.75rem);
+  }
+
+  /* One wide photo, then two columns that run independently */
+  .gallery-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gallery-gap);
+    align-items: start;
+  }
+
+  .gallery-wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery-wide img {
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .gallery-column {
+    display: grid;
+    gap: var(--gallery-gap);
+  }
+
+  .gallery-item {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: var(--beige-strong);
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .gallery-item img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Hover and keyboard focus: a deep-green veil with a cream magnifier, as in the reference */
+  .gallery-zoom {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--green) 62%, transparent);
+    color: var(--on-green);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  .gallery-zoom svg {
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .gallery-item:hover .gallery-zoom,
+  .gallery-item:focus-visible .gallery-zoom {
+    opacity: 1;
+  }
+
+  .gallery-item:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 3px;
+  }
+
+  /* Full-size view */
+  .gallery-lightbox {
+    inline-size: 100vw;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    border: 0;
+    background: transparent;
+    color: var(--on-green);
+  }
+
+  .gallery-lightbox::backdrop {
+    background: color-mix(in srgb, var(--green) 94%, black);
+  }
+
+  .gallery-lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .gallery-lightbox figure {
+    display: grid;
+    gap: .9rem;
+    justify-items: center;
+    margin: 0;
+  }
+
+  .gallery-lightbox img {
+    max-inline-size: min(100%, 72rem);
+    max-block-size: calc(100dvh / var(--site-scale, 1) - 9rem);
+    object-fit: contain;
+  }
+
+  .gallery-lightbox figcaption {
+    font-size: .95rem;
+  }
+
+  .lightbox-button {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    border: 1px solid color-mix(in srgb, var(--on-green) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green) 70%, transparent);
+    color: var(--on-green);
+    cursor: pointer;
+  }
+
+  .lightbox-button svg {
+    inline-size: 22px;
+    block-size: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lightbox-button:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+  }
+
+  .lightbox-close {
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+  }
+
+  .lightbox-previous,
+  .lightbox-next {
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  .lightbox-previous {
+    inset-inline-start: 1rem;
+  }
+
+  .lightbox-next {
+    inset-inline-end: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-zoom {
+      transition: none;
+    }
+  }
+
+  /* Phones: one column; the wide photo stays first in each group */
+  @media (width <= 760px) {
+    .gallery-group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The columns dissolve so the photos stack in the same order as the full-size view */
+    .gallery-column {
+      display: contents;
+    }
+
+    .gallery-column .gallery-item {
+      order: var(--order);
+    }
+
+    .lightbox-previous,
+    .lightbox-next {
+      inset-block-start: auto;
+      inset-block-end: 1rem;
+      translate: none;
+    }
+  }
+</style>

@@ -35,6 +35,7 @@
 | Portrait et texte de 60 à 80 mots | Le mot de la présidente | La présidente | Oui, écrit |
 | Prénom, nom facultatif, rôle, études, photo, une phrase | Le bureau | Chaque membre, avec la [fiche membre](../templates/member.md) | Oui, chacun peut refuser la photo ou le nom |
 | Une photo par format d’activité | Nos formats | Bureau, archives Instagram | Accord des personnes reconnaissables |
+| Photos des rencontres, avec une courte légende | Galerie | Bureau, archives Instagram | Accord des personnes reconnaissables |
 | Récit et chiffres d’un temps fort | Retour sur… | Bureau | Non pour les chiffres |
 | Une à trois citations de participants | Retour sur… | Court formulaire après un événement | Oui, avec prénom et filière |
 | Une photo de membres réunis | Deviens membre | Bureau, archives Instagram | Accord des personnes reconnaissables |
