@@ -1,0 +1,90 @@
+---
+const stats = [
+  { value: "+800", label: "Abonnés sur Instagram" },
+  { value: "+…", label: "Membres actifs" },
+  { value: "…", label: "Événements par année universitaire" },
+];
+---
+
+<section id="chiffres" class="home-stats" aria-label="MOANA en chiffres">
+  <div class="in">
+    <dl class="stats">
+      {stats.map(({ value, label }) => (
+        <div class="stat">
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .home-stats {
+    background: var(--paper-grain) var(--surface);
+    border-block: 1px solid color-mix(in srgb, var(--olive) 60%, transparent);
+  }
+
+  .home-stats .in {
+    padding-block: 3rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-inline-size: 65rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .stat {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .stat + .stat::before {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 20%;
+    border-inline-start: 1px solid var(--line);
+    content: "";
+  }
+
+  .stat dt {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--f-heading);
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  @media (width <= 760px) {
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat + .stat {
+      margin-block-start: 1.15rem;
+      padding-block-start: 1.15rem;
+    }
+
+    .stat + .stat::before {
+      inset-block: 0 auto;
+      inset-inline: 0;
+      inline-size: 3.5rem;
+      margin-inline: auto;
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--line);
+    }
+  }
+</style>

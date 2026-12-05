@@ -53,11 +53,12 @@ const { event } = Astro.props;
 
 <style>
   .upcoming {
-    background: var(--surface);
+    background: var(--paper-grain) var(--surface);
+    border-block-end: var(--section-rule);
   }
 
   .upcoming .in {
-    padding-block: 2rem;
+    padding-block: 3rem;
   }
 
   .upcoming-featured .in {
@@ -77,6 +78,7 @@ const { event } = Astro.props;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
+  /* The photo bleeds to the window edge so no empty band sits beside it */
   .event-visual {
     position: relative;
     min-height: 22rem;
@@ -99,7 +101,9 @@ const { event } = Astro.props;
     color: var(--on-green);
     align-content: center;
     gap: clamp(.85rem, 1.6vw, 1.35rem);
-    padding: clamp(2rem, 5vw, 4rem) var(--event-panel-inset);
+    --event-panel-block-inset: clamp(2.75rem, 5vw, 4rem);
+    padding-block: var(--event-panel-block-inset);
+    padding-inline: var(--event-panel-inset);
   }
 
   .event-information .label {
@@ -109,7 +113,7 @@ const { event } = Astro.props;
   }
 
   h3 {
-    font-size: clamp(2rem, 4.2vw, 4.2rem);
+    font-size: clamp(1.95rem, calc(.9rem + 2.2vw), 3.4rem);
     max-inline-size: 18ch;
   }
 
@@ -158,10 +162,6 @@ const { event } = Astro.props;
   }
 
   @media (width > 760px) {
-    .feature.with-photo {
-      --feature-slant: clamp(1.5rem, 4vw, 4rem);
-    }
-
     .with-photo .event-visual {
       margin-inline-end: calc(-1 * var(--feature-slant));
     }

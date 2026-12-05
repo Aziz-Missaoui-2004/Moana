@@ -22,13 +22,25 @@
 - Les phrases sont traduites comme des unités complètes. Les passages arabes conservés peuvent être repositionnés dans la phrase selon la grammaire de la langue cible.
 - L’interface conserve son ordre de lecture et sa hiérarchie. Les textes peuvent prendre plus de lignes et certaines dispositions s’inversent selon le sens de lecture. Voir les [règles de mise en page](../design/DESIGN.md#langues-et-mise-en-page).
 
-## Page « Accueil » — contenu à discuter
+## Page « Accueil »
 
-1. **Premier écran.** MOANA en une phrase, avec la culture arabe et l’UGA. Ajouter une accroche distinctive si le bureau dispose d’un fait concret à mettre en avant. Action principale proposée : « Voir les événements ».
-2. **Prochain rendez-vous.** Date, lieu et action de participation si l’annonce est confirmée. Entre deux annonces, montrer des exemples d’activités documentées.
-3. **MOANA en chiffres.** Deux ou trois indicateurs avec une période et une source, selon les données disponibles.
-4. **Découvrir l’association.** Un aperçu court de la mission et un lien vers la page « L’association ».
-5. **Rejoindre MOANA.** Modalités et lien d’adhésion confirmés. La place d’un aperçu des partenaires sur l’accueil reste à discuter.
+### Ordre de référence
+
+L’accueil aide une personne qui découvre MOANA à comprendre ce que fait l’association, à trouver une activité qui l’intéresse, puis à décider si elle souhaite adhérer.
+
+Consulter cette rubrique à chaque décision sur l’accueil. Si Aziz fixe une exigence sur l’ordre, le rôle ou le contenu des sections, l’inscrire ici. Pour une mise en page ou une interaction, consigner la règle dans le [système de design](../design/DESIGN.md) et ajouter un renvoi ici si elle concerne la structure de l’accueil. En l’absence de nouvelle exigence, comparer le résultat réalisé à cet ordre et au rôle prévu pour chaque section. Signaler les écarts et les laisser en discussion jusqu’à validation.
+
+1. **MOANA en une phrase.** Garder l’accroche actuelle. Présenter les activités de l’association étudiante autour de la culture arabe à l’Université Grenoble Alpes. Le lien « Découvrir l’asso » mène à la page de présentation. Ce premier écran prévoit une photo de l’équipe, selon la [composition du bandeau](../design/DESIGN.md#accueil).
+2. **MOANA en chiffres.** Présenter des indicateurs significatifs et vérifiés, avec une période et une source. Les indicateurs retenus pour la maquette sont les abonnés Instagram, les membres actifs et les événements organisés par année universitaire. La maquette reprend « +800 » pour Instagram, chiffre donné par Aziz à dater et vérifier avec le bureau. Les deux autres valeurs restent à renseigner. La [bande de chiffres](../design/DESIGN.md#bande-de-chiffres) est visible en aperçu pendant la validation des données.
+3. **Le prochain rendez-vous.** Après la bande de chiffres, reprendre le même bloc « Prochain événement » que sur la page Événements. Mettre en avant un seul événement confirmé, avec son titre, sa date, son lieu, le public concerné et un lien vers les détails ou l’inscription. Entre deux annonces, montrer un événement passé documenté et renvoyer vers la page Événements.
+4. **MOANA en images, si la section apporte un aperçu supplémentaire.** Présenter une ou deux photos autorisées, avec une légende qui situe l’activité. Reporter cette section si le bloc précédent montre déjà suffisamment les activités ou si les photos restent à valider.
+5. **Deviens membre.** Expliquer ce que la cotisation finance et comment les membres peuvent s’impliquer. Garder le bouton « Adhérer sur HelloAsso ». Afficher les tarifs et modalités une fois confirmés.
+6. **Pied de page commun.** Donner accès à Instagram, à la FAQ, au don et à la prise de contact pour un partenariat.
+
+### Pistes à discuter
+
+- Préciser l’accroche si le bureau confirme un fait qui distingue MOANA.
+- Examiner la place d’un aperçu des partenaires sur l’accueil.
 
 ## Page « L’association » — contenu à discuter
 
