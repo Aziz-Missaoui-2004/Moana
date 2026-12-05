@@ -3,6 +3,7 @@ import { showReviewContent } from "../data/review-mode";
 import UpcomingEvent from "./UpcomingEvent.astro";
 import { demoEvent, demoUpcomingEvents } from "../data/demo-event";
 import { demoPastEvents } from "../data/demo-past-events";
+import SectionWave from "./SectionWave.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 interface Props {
   fullList?: boolean;
@@ -28,24 +29,17 @@ const eventDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<SiteLayout title={fullList ? "Tous les événements — Moana" : "Événements — Moana"} footerWaveFrom={false}>
+<SiteLayout title={fullList ? "Tous les événements — Moana" : "Événements — Moana"}>
   {!fullList && (
-    <header class="hero" id="top">
+    <header class="hero title-band" id="top">
       <div class="in">
         <h1>Événements</h1>
       </div>
     </header>
   )}
   <main id="contenu" tabindex="-1">
-    {!fullList && (
-      <>
-        <UpcomingEvent event={demoEvent} />
-        <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 56 H1200 V30 C1000 6 800 50 600 30 C400 10 200 46 0 22 Z" style="fill:var(--green);stroke:none"/>
-        </svg>
-      </>
-    )}
-    <section class:list={["events-band", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
+    {!fullList && <UpcomingEvent event={demoEvent} />}
+    <section class:list={["events-band", "wave-edge", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
       <div class="in">
         <div class:list={["head", { "event-list-heading": fullList }]}>
           {fullList
@@ -65,7 +59,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         {illustratedEvents.length > 0 && (
           groups.map(({ year, events }) => (
           <div class="event-year-group">
-            {year && <h2 class="event-year" id={`events-${year}`}>{year}</h2>}
+            {year && (
+              <h2 class="event-year" id={`events-${year}`}>
+                <button type="button" class="event-year-toggle" aria-expanded="true" aria-controls={`events-${year}-panel`}>
+                  <span>{year}</span>
+                  <svg class="event-year-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </h2>
+            )}
+            <div class="event-year-panel" id={year ? `events-${year}-panel` : undefined}>
+            <div class="event-year-panel-inner">
             <ul class:list={["event-row", { "event-grid": fullList }]} tabindex={fullList ? undefined : 0} aria-labelledby={year ? `events-${year}` : "event-list-title"}>
               {events.map(({ title, startsAt, image, past, summary, credit }, index) => (
                 <li class="event">
@@ -88,6 +93,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 </li>
               ))}
             </ul>
+            </div>
+            </div>
           </div>
           ))
         )}
@@ -102,10 +109,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </div>
         )}
       </div>
+      <SectionWave fill="var(--green)" />
     </section>
-    <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 H1200 V26 C1000 50 800 6 600 26 C400 46 200 8 0 32 Z" style="fill:var(--green);stroke:none"/>
-    </svg>
     {fullList && (
       <button class="events-back-to-top" type="button" aria-label="Revenir en haut de la page" inert>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -168,6 +173,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       activeEvent.close();
     }
   });
+
+  document.querySelectorAll<HTMLButtonElement>(".event-year-toggle").forEach((button) => {
+    const group = button.closest(".event-year-group");
+    const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
+    if (!group || !panel) return;
+
+    button.addEventListener("click", () => {
+      const fold = button.getAttribute("aria-expanded") === "true";
+      if (fold && activeEvent && panel.contains(activeEvent.card)) activeEvent.close();
+      button.setAttribute("aria-expanded", String(!fold));
+      group.toggleAttribute("data-folded", fold);
+      panel.inert = fold;
+    });
+  });
 </script>
 
 <style>
@@ -209,18 +228,100 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   }
 
 
+  /* Inverted band: same beige as the membership section, with green cards and green actions */
+  .events-band {
+    background: var(--paper-grain) var(--bg);
+    color: var(--ink);
+  }
+
+  .events-band .head p {
+    color: var(--muted);
+  }
+
+  .events-band .btn-beige {
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  .events-band .event {
+    color: var(--on-green);
+  }
+
   .events-full-list .in {
     padding-block-start: calc(var(--navigation-height, 0px) + 2rem);
   }
 
   .event-year-group + .event-year-group {
-    margin-block-start: 2.5rem;
+    margin-block-start: .75rem;
   }
 
   .event-year {
     font-family: var(--f-body);
     font-size: 1.17em;
-    margin-block-end: 1rem;
+  }
+
+  /* Year rows fold their events: the chevron points down when open, right when folded */
+  .event-year-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: .25rem 0;
+    border: 0;
+    border-block-end: 1px solid var(--line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .event-year-chevron {
+    flex: none;
+  }
+
+  .event-year-toggle[aria-expanded="false"] .event-year-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .event-year + .event-year-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .event-year + .event-year-panel .event-year-panel-inner {
+    min-block-size: 0;
+    overflow: hidden;
+    /* Inline room for focus rings that overflow: hidden would otherwise clip */
+    margin-inline: -6px;
+    padding-inline: 6px;
+  }
+
+  /* Vertical spacing lives on the list so a folded row closes to zero height */
+  .event-year + .event-year-panel .event-row {
+    margin-block: 1rem 1.75rem;
+  }
+
+  .event-year-group[data-folded] .event-year-panel {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .event-year-chevron {
+      transition: transform .3s ease;
+    }
+
+    .event-year-panel {
+      transition: grid-template-rows .3s ease, opacity .3s ease, visibility 0s linear 0s;
+    }
+
+    .event-year-group[data-folded] .event-year-panel {
+      transition: grid-template-rows .3s ease, opacity .3s ease, visibility 0s linear .3s;
+    }
   }
 
   .event-row.event-grid {
