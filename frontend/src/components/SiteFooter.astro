@@ -19,8 +19,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </svg>
           Proposer un partenariat
         </a>
-        <a class="footer-resource link-underline link-underline-from-left" href={`${base}/contact/#faq`}>FAQ</a>
-        <span class="copyright">© {year} MOANA</span>
+        <a class="footer-resource footer-resource-text link-underline link-underline-from-left" href={`${base}/contact/#faq`}>FAQ</a>
+        <span class="copyright"><span class="copyright-mark">©</span>{year} MOANA</span>
       </div>
       <div class="footer-identity">
         <a class="brand footer-brand" href={`${base}/`} aria-label="MOANA · Retour à l’accueil">
@@ -115,8 +115,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     justify-items: start;
   }
 
+  /* The © sits in the icon column, the year and name line up with the link labels */
   .copyright {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
     margin-block-start: .25rem;
+  }
+
+  .copyright-mark {
+    flex: none;
+    inline-size: 20px;
+    text-align: center;
   }
 
   .footer-resource {
@@ -131,6 +141,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     flex: none;
     inline-size: 20px;
     block-size: 20px;
+  }
+
+  /* A link without an icon starts where the other labels start: icon width plus its gap */
+  .footer-resource-text {
+    margin-inline-start: calc(20px + .55rem);
   }
 
   .footer-resource::after {
