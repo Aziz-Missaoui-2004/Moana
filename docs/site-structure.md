@@ -34,7 +34,7 @@ Consulter cette rubrique à chaque décision sur l’accueil. Si Aziz fixe une e
 2. **MOANA en chiffres.** Présenter des indicateurs significatifs et vérifiés, avec une période et une source. Les indicateurs retenus pour la maquette sont les abonnés Instagram, les membres actifs et les événements organisés par année universitaire. La maquette reprend « +800 » pour Instagram, chiffre donné par Aziz à dater et vérifier avec le bureau. Les deux autres valeurs restent à renseigner. La [bande de chiffres](../design/DESIGN.md#bande-de-chiffres) est visible en aperçu pendant la validation des données.
 3. **Le prochain rendez-vous.** Après la bande de chiffres, reprendre le même bloc « Prochain événement » que sur la page Événements. Mettre en avant un seul événement confirmé, avec son titre, sa date, son lieu, le public concerné et un lien vers les détails ou l’inscription. Entre deux annonces, montrer un événement passé documenté et renvoyer vers la page Événements.
 4. **MOANA en images, si la section apporte un aperçu supplémentaire.** Présenter une ou deux photos autorisées, avec une légende qui situe l’activité. Reporter cette section si le bloc précédent montre déjà suffisamment les activités ou si les photos restent à valider.
-5. **Deviens membre.** Expliquer ce que la cotisation finance et comment les membres peuvent s’impliquer. Garder le bouton « Adhérer sur HelloAsso ». Afficher les tarifs et modalités une fois confirmés.
+5. **Deviens membre.** Titre « La porte est ouverte ». Rappeler que مُعاوَنة signifie « entraide », expliquer ce que la cotisation finance et comment les membres peuvent s’impliquer. Garder le bouton « Adhérer sur HelloAsso ». Une photo de membres réunis, autorisée, accompagnera l’appel ; en attendant, une photo de démonstration s’affiche en aperçu de revue. Afficher les tarifs et modalités une fois confirmés.
 6. **Pied de page commun.** Donner accès à Instagram, à la FAQ, au don et à la prise de contact pour un partenariat.
 
 ### Pistes à discuter
@@ -44,15 +44,14 @@ Consulter cette rubrique à chaque décision sur l’accueil. Si Aziz fixe une e
 
 ### Nouvelles sections proposées — à discuter
 
-Propositions de décembre 2026. Aucune n’est adoptée. « Nos formats », « Retour sur… » et « Une parole arabe » sont prototypées en aperçu de revue avec un contenu de démonstration. Une section n’est publiée qu’avec des données réelles, datées et autorisées : sans elles, elle attend. Les données à réunir sont listées dans [Préparer le site avec le bureau](bureau-site.md#données-à-réunir-pour-laccueil-et-lasso).
+Propositions de décembre 2026. Aucune n’est adoptée. « Nos formats », « Retour sur… » et « Ils nous soutiennent » sont prototypées en aperçu de revue avec un contenu de démonstration. Une section n’est publiée qu’avec des données réelles, datées et autorisées : sans elles, elle attend. Les données à réunir sont listées dans [Préparer le site avec le bureau](bureau-site.md#données-à-réunir-pour-laccueil-et-lasso).
 
 | Place proposée | Section | Rôle | Contenu |
 |---|---|---|---|
 | Après « Le prochain rendez-vous » | **Nos formats** | Montrer la variété des activités | Deux ou trois formats variés au maximum, chacun avec une photo réelle, un titre et une phrase de présentation, la photo alternant à droite puis à gauche. Remplace l’idée de « MOANA en images ». |
 | Après « Nos formats » | **Retour sur…** | Prouver par un temps fort | Une grande photo, deux chiffres vérifiés et une citation réelle d’une personne présente. Exemple à confirmer : Moana Got Talent. |
-| Avant « Deviens membre » | **Une parole arabe** | Signature culturelle | Un proverbe ou un vers en Amiri, avec sa traduction et sa source. Peut changer à chaque semestre. |
 | Dans « Deviens membre » | **Second chemin** | S’impliquer sans adhérer d’abord | Un lien « Rejoindre le bureau ou devenir bénévole » sous le bouton HelloAsso, et ce que la cotisation finance concrètement. |
-| Avant le pied de page | **Ils nous soutiennent** | Crédibilité | Logos des partenaires confirmés sur une ligne sobre, avec renvoi vers Nos partenaires. |
+| Avant le pied de page | **Ils nous soutiennent** | Crédibilité | Logos des partenaires confirmés sur un ruban vert qui défile, avec renvoi vers Nos partenaires quand la page existera. Prototypé avec des logos fictifs. |
 
 **Chiffres à privilégier dans « MOANA en chiffres ».** Trois au maximum, chacun daté et sourcé. Proposition : événements organisés depuis la création, participants cumulés ou plus grande soirée, pays ou cultures représentés parmi les membres (total issu d’un sondage anonyme). Les abonnés Instagram restent une alternative.
 
@@ -88,7 +87,7 @@ Les informations et validations attendues pour les deux pages sont suivies dans 
 
 ## Navigation
 
-Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/` et « Contact » ouvre `/contact/`. Galerie, Nos partenaires et Adhérer sont affichés en attente de leur destination.
+Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/` et « Contact » ouvre `/contact/` et « Adhérer » ouvre la page HelloAsso de MOANA, en attendant une page d’adhésion sur le site. Galerie et Nos partenaires sont affichés en attente de leur destination.
 
 La [note sur Assas Monde Arabe](../design/references/assas-navigation.md) conserve la comparaison et les propositions initiales.
 
