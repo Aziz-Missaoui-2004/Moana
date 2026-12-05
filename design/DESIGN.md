@@ -44,6 +44,10 @@ Ne pas ajouter de filigrane aux bandes déjà chargées (cartes d’événements
 
 **Pistes à discuter.** Deux références de fonds sont gardées de côté dans [`references/backgrounds/`](references/backgrounds/README.md) : une calligraphie arabe ton sur ton crème et un pavage d’étoiles à douze branches. Elles ne sont pas adoptées et ne se publient pas telles quelles ; un usage passerait par un motif redessiné.
 
+### Calligraphie en filigrane
+
+Les grandes sections claires « Quelle ambiance ? », « Nos événements » et « Tous les événements » portent, par-dessus leur grain, une calligraphie arabe ton sur ton : composant `CalligraphyWatermark`. Ce sont de vrais mots liés à MOANA, en Amiri gras de `clamp(7rem, 20vw, 17rem)` (un peu moins sur une bande courte), en vert profond à 5 % d’opacité, inclinés de 8 à 18° dans un sens ou dans l’autre et coupés par les bords : معاونة (entraide), ثقافة (culture), فن (art), سينما (cinéma), موسيقى (musique), لقاء (rencontre), مشاركة (partage), حكاية (conte). La disposition « haute » répartit les huit mots sur toute la hauteur d’une longue section ; la disposition « bande » en place cinq sur une bande plus courte. Le calque est décoratif : masqué aux aides techniques, non sélectionnable, sans effet sur les clics, sous le contenu de la section. Les mots restent du texte et non une image, pour charger Amiri. Toute nouvelle liste de mots est relue par un arabophone.
+
 ### Grain de papier
 
 Les grandes surfaces claires portent un grain léger qui donne au site l’aspect d’une affiche imprimée : fond général, bloc « Le nom », bande de chiffres, bloc « Prochain événement », section « Nos événements », FAQ, bandeau et contenu de Contact. Les vagues de raccord claires reprennent le même grain pour ne pas former de bande lisse. Les cartes, champs, boutons, pastilles et accordéons restent lisses : ils se lisent comme des éléments posés sur le papier. Les bandes vertes et les photos n’ont pas de grain.

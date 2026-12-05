@@ -3,6 +3,7 @@ import { showReviewContent } from "../data/review-mode";
 import UpcomingEvent from "./UpcomingEvent.astro";
 import { demoEvent, demoUpcomingEvents } from "../data/demo-event";
 import { demoPastEvents } from "../data/demo-past-events";
+import CalligraphyWatermark from "./CalligraphyWatermark.astro";
 import SectionWave from "./SectionWave.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 interface Props {
@@ -40,6 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <main id="contenu" tabindex="-1">
     {!fullList && <UpcomingEvent event={demoEvent} />}
     <section class:list={["events-band", "wave-edge", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
+      <CalligraphyWatermark layout={fullList ? "tall" : "band"} />
       <div class="in">
         <div class:list={["head", { "event-list-heading": fullList }]}>
           {fullList
