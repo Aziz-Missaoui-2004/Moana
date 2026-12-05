@@ -24,7 +24,7 @@ Pour travailler directement sur le Mac, installer Node.js 24 et npm avec le paqu
 
 Utiliser une copie locale de MOANA sur le Mac et lancer les commandes ci-dessus depuis cette copie. Cela donne à macOS son propre `node_modules`, notamment pour les dépendances natives d’Astro. Conserver les dossiers cachés du projet lors d’une copie, dont `.agents` à la racine et `frontend/.agents`.
 
-Les skills Visual Review et Color Expert sont dans le projet. Pour retrouver aussi les skills globaux utilisés dans la VM, lancer `npx skills add nutlope/hallmark --agent codex --skill hallmark -g` et `npx skills add vercel-labs/skills --agent codex --skill find-skills -g` sur le Mac. Quand Codex travaille sur l’hôte SSH `moana-vm`, il utilise l’environnement de la VM. [Hallmark](https://github.com/Nutlope/hallmark#install) · [Find Skills](https://www.skills.sh/vercel-labs/skills/find-skills)
+Les skills Visual Review et Color Expert sont dans le projet. Claude Code lit `.claude/skills/visual-review`, qui renvoie à la procédure de `.agents/skills/visual-review`. Pour retrouver aussi les skills globaux utilisés dans la VM, lancer `npx skills add nutlope/hallmark --agent codex --skill hallmark -g` et `npx skills add vercel-labs/skills --agent codex --skill find-skills -g` sur le Mac. Quand Codex travaille sur l’hôte SSH `moana-vm`, il utilise l’environnement de la VM. [Hallmark](https://github.com/Nutlope/hallmark#install) · [Find Skills](https://www.skills.sh/vercel-labs/skills/find-skills)
 
 ## Références de travail
 
