@@ -36,6 +36,15 @@ MOANA est une association étudiante de culture arabe à l’UGA. L’interface 
 
 L’olive sert aux accents et motifs. Sur fond clair, choisir le vert profond pour les petits libellés et vérifier le contraste du focus. Les filets décoratifs peuvent être subtils. Les bordures indispensables à l’identification d’un champ doivent rester visibles. Exprimer chaque état métier par un libellé, avec la couleur en appui. Le site a un thème clair unique : il ne suit pas la préférence sombre du système et ne propose pas de thème sombre.
 
+### Filigranes géométriques
+
+Les grands aplats vert profond de l’accueil peuvent porter un filigrane géométrique au trait crème, immobile, assez transparent pour ne jamais concurrencer le texte (8 à 9 % d’opacité). Le quadrillage est tourné de 45° pour courir en diagonale. Chaque bloc a son motif, de la même famille :
+
+- **Bandeau d’accueil** : cercles entrecroisés de rayon 16 px sur une trame de 32 px, qui dessinent des quadrilobes, avec une petite étoile à huit branches au cœur de chaque fleur et un point à chaque croisement. Opacité de 8 %. La rotation est faite dans le motif SVG lui-même, si bien que le calque épouse exactement son bloc : rien n’a à être rogné, la découpe en biais du bloc texte s’applique et la vague du bas reste intacte.
+- **Prochain événement** : étoiles khatam reliées, décrites dans la section [Événements et fiche événement](#événements-et-fiche-événement).
+
+Ne pas ajouter de filigrane aux bandes déjà chargées (cartes d’événements, pied de page) ni aux surfaces claires, qui portent le grain de papier.
+
 ### Grain de papier
 
 Les grandes surfaces claires portent un grain léger qui donne au site l’aspect d’une affiche imprimée : fond général, bloc « Le nom », bande de chiffres, bloc « Prochain événement », section « Nos événements », FAQ, bandeau et contenu de Contact. Les vagues de raccord claires reprennent le même grain pour ne pas former de bande lisse. Les cartes, champs, boutons, pastilles et accordéons restent lisses : ils se lisent comme des éléments posés sur le papier. Les bandes vertes et les photos n’ont pas de grain.
