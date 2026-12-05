@@ -37,7 +37,7 @@
 | Une photo par format d’activité | Nos formats | Bureau, archives Instagram | Accord des personnes reconnaissables |
 | Récit et chiffres d’un temps fort | Retour sur… | Bureau | Non pour les chiffres |
 | Une à trois citations de participants | Retour sur… | Court formulaire après un événement | Oui, avec prénom et filière |
-| Proverbe ou vers, traduction et source | Une parole arabe | Bureau, avec vérification de la traduction | Texte du domaine public ou auteur cité |
+| Une photo de membres réunis | Deviens membre | Bureau, archives Instagram | Accord des personnes reconnaissables |
 | Dates clés depuis la création | Notre histoire | Bureau | Non |
 | Liste des pôles et de leur rôle | Nos pôles | Bureau | Non |
 | Logos et nature des collaborations | Partenaires | Bureau et partenaires | Accord d’utilisation du logo |
