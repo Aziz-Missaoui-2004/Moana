@@ -1,5 +1,8 @@
 ---
 import { Image } from "astro:assets";
+import ArabicSaying from "../components/ArabicSaying.astro";
+import HomeFormats from "../components/HomeFormats.astro";
+import HomeHighlight from "../components/HomeHighlight.astro";
 import HomeStats from "../components/HomeStats.astro";
 import SectionWave from "../components/SectionWave.astro";
 import UpcomingEvent from "../components/UpcomingEvent.astro";
@@ -44,6 +47,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     {showReviewContent && <HomeStats />}
     <UpcomingEvent event={demoEvent} />
+    <HomeFormats />
+    <HomeHighlight />
+    <ArabicSaying />
 
     <section id="adherer" class="wave-edge">
       <div class="in join">

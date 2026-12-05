@@ -44,7 +44,7 @@ Consulter cette rubrique à chaque décision sur l’accueil. Si Aziz fixe une e
 
 ### Nouvelles sections proposées — à discuter
 
-Propositions de décembre 2026. Aucune n’est adoptée. Une section n’est publiée qu’avec des données réelles, datées et autorisées : sans elles, elle attend. Les données à réunir sont listées dans [Préparer le site avec le bureau](bureau-site.md#données-à-réunir-pour-laccueil-et-lasso).
+Propositions de décembre 2026. Aucune n’est adoptée. « Nos formats », « Retour sur… » et « Une parole arabe » sont prototypées en aperçu de revue avec un contenu de démonstration. Une section n’est publiée qu’avec des données réelles, datées et autorisées : sans elles, elle attend. Les données à réunir sont listées dans [Préparer le site avec le bureau](bureau-site.md#données-à-réunir-pour-laccueil-et-lasso).
 
 | Place proposée | Section | Rôle | Contenu |
 |---|---|---|---|
