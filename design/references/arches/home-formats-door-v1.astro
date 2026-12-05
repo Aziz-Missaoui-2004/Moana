@@ -1,0 +1,176 @@
+---
+import { Image } from "astro:assets";
+import SectionWave from "./SectionWave.astro";
+import { demoFormats } from "../data/home-sections";
+
+// Onion-arch door with shoulders, drawn for MOANA (design/references/arches/door-onion.svg).
+// The photo and the contour overlay share one viewBox, so the mask and the double rule line up exactly.
+const doorViewBox = "-10 -10 220 320";
+const doorPath = "M10 300 V118 Q10 96 32 93 L54 90 C46 68 62 52 82 44 C95 38 100 26 100 6 C100 26 105 38 118 44 C138 52 154 68 146 90 L168 93 Q190 96 190 118 V300 Z";
+const doorMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${doorViewBox}' preserveAspectRatio='none'><path d='${doorPath}'/></svg>`)}")`;
+---
+
+{demoFormats.length > 0 && (
+  <section class="home-formats wave-edge" id="formats" aria-labelledby="formats-title">
+    <div class="in">
+      <div class="head">
+        <h2 id="formats-title">Nos formats</h2>
+        <p>Trois façons de vivre la culture arabe sur le campus.</p>
+      </div>
+      <ul class="format-list">
+        {demoFormats.map(({ title, arabic, summary, image }) => (
+          <li class="format">
+            <div class="format-text">
+              <p class="format-arabic ar" lang="ar" dir="rtl" translate="no">{arabic}</p>
+              <h3>{title}</h3>
+              <p class="format-summary">{summary}</p>
+            </div>
+            <div class="format-arch" style={`--door-mask: ${doorMask}`}>
+              <Image class="format-photo" src={image} alt="" widths={[400, 640, 960]} sizes="(max-width: 760px) 80vw, 26rem" loading="lazy" />
+              <svg class="format-door" viewBox={doorViewBox} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path class="door-rule" d={doorPath} />
+              </svg>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="demo-note">Formats et photos de démonstration.</p>
+    </div>
+    <SectionWave fill="var(--surface)" />
+  </section>
+)}
+
+<style>
+  .home-formats {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .home-formats .in {
+    padding-block: 4.5rem calc(4.5rem + 1.25rem);
+  }
+
+  .format-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Text and door alternate sides and sit as a centred pair */
+  .format {
+    display: grid;
+    grid-template-columns: minmax(0, 28rem) minmax(0, 24rem);
+    justify-content: center;
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+  }
+
+  .format:nth-child(even) {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 28rem);
+  }
+
+  .format:nth-child(even) .format-text {
+    order: 2;
+  }
+
+  .format-text {
+    display: grid;
+    justify-items: start;
+    max-inline-size: 28rem;
+  }
+
+  /* The Arabic name is the display line; the French title answers it */
+  .format-arabic {
+    font-size: clamp(3rem, calc(1.9rem + 3.4vw), 4.75rem);
+    line-height: 1.6;
+    color: var(--green);
+  }
+
+  .format h3 {
+    /* Amiri descenders run deep: keep the French title clear of them */
+    margin-block-start: .7rem;
+    font-size: clamp(1.45rem, calc(1.15rem + .9vw), 1.9rem);
+    color: var(--green-2);
+  }
+
+  .format-summary {
+    margin-block-start: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.65;
+    max-inline-size: 34ch;
+  }
+
+  /* Photo inside an onion-arch door: a solid 5px outer rule, then a transparent gap that lets the page show before the photo */
+  .format-arch {
+    --door-gap: 9px;
+    position: relative;
+    aspect-ratio: 220 / 320;
+  }
+
+  .format-photo {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    background: var(--beige-strong);
+    /* The photo uses the door shape shrunk by the gap on every side */
+    -webkit-mask: var(--door-mask) center / calc(100% - 2 * var(--door-gap)) calc(100% - 2 * var(--door-gap)) no-repeat;
+    mask: var(--door-mask) center / calc(100% - 2 * var(--door-gap)) calc(100% - 2 * var(--door-gap)) no-repeat;
+  }
+
+  .format-door {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .format-door path {
+    fill: none;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .door-rule {
+    stroke: var(--green);
+    stroke-width: 5px;
+  }
+
+  .demo-note {
+    margin-block-start: 2.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  @media (width <= 760px) {
+    .format,
+    .format:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* Phones centre the whole format: arch, Arabic name, title and sentence */
+    .format .format-text,
+    .format:nth-child(even) .format-text {
+      order: 2;
+      justify-self: center;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .format-arch {
+      inline-size: min(66%, 15rem);
+      justify-self: center;
+    }
+
+    .format-list {
+      gap: 3.5rem;
+    }
+  }
+</style>
