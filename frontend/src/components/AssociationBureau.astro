@@ -1,0 +1,419 @@
+---
+import { Image } from "astro:assets";
+import MemberAvatar from "./MemberAvatar.astro";
+import SectionWave from "./SectionWave.astro";
+import { demoBureau } from "../data/asso-sections";
+
+// Three copies of the list: the track loops by one list width, and the copies keep both sides of the band filled.
+const copies = [0, 1, 2];
+---
+
+{demoBureau.length > 0 && (
+  <section class="asso-bureau wave-edge" id="bureau" aria-labelledby="bureau-title">
+    <div class="in bureau-head">
+      <h2 id="bureau-title">Rencontrez le bureau</h2>
+      <p>Les étudiantes et étudiants qui organisent les activités de MOANA cette année.</p>
+    </div>
+
+    <div
+      class="bureau-band"
+      role="region"
+      tabindex="0"
+      data-bureau-band
+      aria-label="Membres du bureau, défilement en boucle. Survoler ou donner le focus pour l’arrêter ; flèches gauche et droite pour passer d’un membre à l’autre."
+    >
+      <div class="bureau-track">
+        {copies.map((copy) => (
+          <ul class="bureau-list" aria-hidden={copy > 0 ? "true" : undefined}>
+            {demoBureau.map(({ name, role, photo }, index) => (
+              <li class="member-card" data-index={index}>
+                <div class="member-card-body">
+                  {photo
+                    ? <Image class="member-photo" src={photo} alt="" widths={[160, 320]} sizes="10rem" loading="lazy" />
+                    : <MemberAvatar class="member-photo" />}
+                  <p class="member-name">{name}</p>
+                  <p class="member-role">{role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+
+    <div class="bureau-dots" data-bureau-dots>
+      {demoBureau.map(({ name, role }, index) => (
+        <button type="button" class="bureau-dot" data-index={index} aria-label={`Afficher ${name}, ${role}`} aria-current={index === 0 ? "true" : undefined}></button>
+      ))}
+    </div>
+
+    <p class="demo-note">Noms et rôles de démonstration, en attendant les fiches des membres.</p>
+    <SectionWave fill="var(--green)" />
+  </section>
+)}
+
+<script>
+  // The band drifts left without end. It slows as each card reaches the middle, where the card grows,
+  // then picks up speed as the card shrinks back on the other side. It can be pushed by drag, swipe or
+  // horizontal wheel, stepped with the arrow keys or the dots, and it pauses on hover and keyboard focus.
+  const SECONDS_PER_CARD = 3.2;
+  const SLOWEST = 0.3;
+  const GROWTH = 0.16;
+  const RESUME_DELAY = 1400;
+
+  document.querySelectorAll<HTMLElement>("[data-bureau-band]").forEach((band) => {
+    const section = band.closest("section")!;
+    const track = band.querySelector<HTMLElement>(".bureau-track")!;
+    const list = band.querySelector<HTMLElement>(".bureau-list")!;
+    const cards = [...band.querySelectorAll<HTMLElement>(".member-card")];
+    const bodies = cards.map((card) => card.querySelector<HTMLElement>(".member-card-body")!);
+    const dots = [...section.querySelectorAll<HTMLButtonElement>(".bureau-dot")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    band.setAttribute("data-ready", "");
+
+    let x = 0;
+    let velocity = 0;
+    let target: number | null = null;
+    let lastFrame = performance.now();
+    let resumeAt = 0;
+    let autoFactor = 1;
+    let dragging = false;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
+    let hovered = false;
+    let focused = false;
+    let active = -1;
+
+    const loopWidth = () => list.offsetWidth;
+    const step = () => (cards[1]?.offsetLeft ?? 0) - (cards[0]?.offsetLeft ?? 0) || 1;
+    // The page is zoomed, so pointer distances are converted to the track's own pixels.
+    const scale = () => band.getBoundingClientRect().width / (band.offsetWidth || 1);
+    const centreOf = (card: HTMLElement) => card.offsetLeft + card.offsetWidth / 2;
+    const holdThenResume = (now = performance.now()) => {
+      resumeAt = now + RESUME_DELAY;
+      autoFactor = 0;
+    };
+
+    // Moves the band so that member `index` sits in the middle, by the shortest way round.
+    const goTo = (index: number) => {
+      const width = loopWidth();
+      const card = cards[((index % dots.length) + dots.length) % dots.length];
+      let delta = (band.offsetWidth / 2 - centreOf(card) - x) % width;
+      if (delta > width / 2) delta -= width;
+      if (delta < -width / 2) delta += width;
+      velocity = 0;
+      if (reducedMotion.matches) x += delta;
+      else target = x + delta;
+      holdThenResume();
+    };
+
+    const frame = (now: number) => {
+      const elapsed = Math.min(now - lastFrame, 64);
+      lastFrame = now;
+      const middle = band.offsetWidth / 2;
+      const cardStep = step();
+
+      // Distance from the middle to the nearest card centre, before moving
+      let nearest = Infinity;
+      for (const card of cards) {
+        const distance = x + centreOf(card) - middle;
+        if (Math.abs(distance) < Math.abs(nearest)) nearest = distance;
+      }
+
+      if (!dragging) {
+        if (target !== null) {
+          const remaining = target - x;
+          x += remaining * (1 - Math.pow(0.86, elapsed / 16));
+          if (Math.abs(remaining) < 0.5) {
+            x = target;
+            target = null;
+            holdThenResume(now);
+          }
+        } else if (velocity !== 0) {
+          x += velocity * elapsed;
+          velocity *= Math.pow(0.94, elapsed / 16);
+          if (Math.abs(velocity) < 0.02 || reducedMotion.matches) {
+            velocity = 0;
+            holdThenResume(now);
+          }
+        } else if (reducedMotion.matches || focused || hovered || now < resumeAt) {
+          autoFactor = 0;
+        } else {
+          autoFactor = Math.min(1, autoFactor + elapsed / 800);
+          // Slow near the middle so each member can be read, faster between two members
+          const closeness = Math.min(1, Math.abs(nearest) / (cardStep / 2));
+          const ease = SLOWEST + (1 - SLOWEST) * closeness * closeness;
+          x -= (cardStep / (SECONDS_PER_CARD * 1000)) * elapsed * autoFactor * ease * 1.6;
+        }
+      }
+
+      const width = loopWidth();
+      if (width > 0) {
+        const wrapped = (((x % width) + width) % width) - width;
+        if (target !== null) target += wrapped - x;
+        x = wrapped;
+      }
+      track.style.transform = `translateX(${x}px)`;
+
+      // Each card grows as it nears the middle and is back to its normal size one card away
+      let closest = 0;
+      let closestDistance = Infinity;
+      cards.forEach((card, index) => {
+        const distance = Math.abs(x + centreOf(card) - middle);
+        const nearness = Math.max(0, 1 - distance / cardStep);
+        const eased = nearness * nearness * (3 - 2 * nearness);
+        bodies[index].style.transform = `scale(${1 + GROWTH * eased})`;
+        card.toggleAttribute("data-centre", eased > 0.5);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closest = Number(card.dataset.index);
+        }
+      });
+
+      if (closest !== active) {
+        active = closest;
+        dots.forEach((dot, index) => index === active ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current"));
+      }
+
+      requestAnimationFrame(frame);
+    };
+
+    band.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragging = true;
+      velocity = 0;
+      target = null;
+      lastPointerX = event.clientX;
+      lastPointerTime = event.timeStamp;
+      band.setPointerCapture(event.pointerId);
+      band.setAttribute("data-dragging", "");
+    });
+
+    band.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const distance = (event.clientX - lastPointerX) / scale();
+      const time = Math.max(event.timeStamp - lastPointerTime, 1);
+      x += distance;
+      velocity = 0.8 * (distance / time) + 0.2 * velocity;
+      lastPointerX = event.clientX;
+      lastPointerTime = event.timeStamp;
+    });
+
+    const endDrag = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      band.removeAttribute("data-dragging");
+      if (band.hasPointerCapture(event.pointerId)) band.releasePointerCapture(event.pointerId);
+      // A pointer that stopped before letting go carries no momentum.
+      if (event.timeStamp - lastPointerTime > 80 || reducedMotion.matches) velocity = 0;
+      velocity = Math.max(-3, Math.min(3, velocity));
+      if (velocity === 0) holdThenResume();
+    };
+    band.addEventListener("pointerup", endDrag);
+    band.addEventListener("pointercancel", endDrag);
+
+    band.addEventListener("wheel", (event) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      x -= event.deltaX;
+      velocity = 0;
+      target = null;
+      holdThenResume();
+    }, { passive: false });
+
+    band.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      goTo(active + (event.key === "ArrowRight" ? 1 : -1));
+    });
+
+    dots.forEach((dot, index) => dot.addEventListener("click", () => goTo(index)));
+
+    band.addEventListener("pointerenter", (event) => { hovered = event.pointerType === "mouse"; });
+    band.addEventListener("pointerleave", () => { hovered = false; });
+    band.addEventListener("focusin", () => { focused = band.matches(":focus-visible"); });
+    band.addEventListener("focusout", () => { focused = false; holdThenResume(); });
+
+    // Start with the first member in the middle
+    x = band.offsetWidth / 2 - centreOf(cards[0]);
+    requestAnimationFrame(frame);
+  });
+</script>
+
+<style>
+  .asso-bureau {
+    padding-block: 4.5rem calc(4rem + 1.25rem);
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .bureau-head {
+    display: grid;
+    justify-items: center;
+    gap: .8rem;
+    margin-block-end: 1.5rem;
+    text-align: center;
+  }
+
+  .bureau-head h2 {
+    font-size: clamp(2.1rem, calc(1.6rem + 2vw), 3.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--green);
+    text-wrap: balance;
+  }
+
+  .bureau-head p {
+    max-inline-size: 40ch;
+    color: var(--muted);
+    font-size: 1.08rem;
+    text-wrap: pretty;
+  }
+
+  /* The band runs the full width; block padding leaves room for the middle card to grow and cast its shadow */
+  .bureau-band {
+    overflow: hidden;
+    padding-block: 2.5rem 3rem;
+  }
+
+  .bureau-band:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: -2px;
+  }
+
+  .bureau-track {
+    display: flex;
+    inline-size: max-content;
+  }
+
+  .bureau-list {
+    --card-gap: clamp(1rem, 2.4vw, 1.75rem);
+    display: flex;
+    gap: var(--card-gap);
+    margin: 0;
+    padding: 0;
+    padding-inline-end: var(--card-gap);
+    list-style: none;
+  }
+
+  /* Without the script, one list that scrolls by hand */
+  .bureau-band:not([data-ready]) {
+    overflow-x: auto;
+  }
+
+  .bureau-band:not([data-ready]) .bureau-list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .bureau-band[data-ready] {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .bureau-band[data-dragging] {
+    cursor: grabbing;
+  }
+
+  .member-card {
+    flex: none;
+    inline-size: clamp(12.5rem, 20vw, 15rem);
+  }
+
+  /* The card itself, in the figures panel's style: paper, square corners, a thin deep-green rule, a soft shadow */
+  .member-card-body {
+    display: grid;
+    justify-items: center;
+    padding: 1.75rem 1.25rem 1.6rem;
+    border: 1.5px solid var(--green);
+    background: var(--surface);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 16%, transparent);
+    text-align: center;
+    transform-origin: center;
+    transition: box-shadow .4s ease;
+  }
+
+  .member-card[data-centre] .member-card-body {
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
+  .member-card :global(.member-photo) {
+    display: block;
+    inline-size: clamp(7rem, 11vw, 8.5rem);
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .member-name {
+    margin-block-start: 1.1rem;
+    font-family: var(--f-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--green);
+  }
+
+  .member-role {
+    margin-block-start: .3rem;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  /* Dots under the band, as on a photo carousel: the current member's dot stretches into a short bar */
+  .bureau-dots {
+    display: flex;
+    justify-content: center;
+    gap: .15rem;
+  }
+
+  .bureau-dot {
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .bureau-dot::before {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green) 30%, transparent);
+    transition: inline-size .3s ease, background-color .3s ease;
+  }
+
+  .bureau-dot[aria-current="true"] {
+    inline-size: 2.25rem;
+  }
+
+  .bureau-dot[aria-current="true"]::before {
+    inline-size: 1.4rem;
+    background: var(--green);
+  }
+
+  .bureau-dot:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: -4px;
+    border-radius: 6px;
+  }
+
+  .asso-bureau .demo-note {
+    margin-block-start: .75rem;
+    padding-inline: 1.25rem;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .member-card-body,
+    .bureau-dot::before {
+      transition: none;
+    }
+  }
+</style>
