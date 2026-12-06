@@ -51,7 +51,7 @@ const words = layout === "band" ? band : tall;
 <div class:list={["calligraphy-watermark", `calligraphy-${layout}`]} aria-hidden="true">
   {words.map(({ word, top, left, size, turn }) => (
     <span
-      class="calligraphy-word ar"
+      class:list={["calligraphy-word", "ar", { "moana-word": word === "معاونة" }]}
       lang="ar"
       dir="rtl"
       translate="no"
@@ -83,6 +83,11 @@ const words = layout === "band" ? band : tall;
     opacity: .05;
     transform: rotate(var(--turn));
     transform-origin: center;
+  }
+
+  /* The association's name, معاونة, is always in Layla Thuluth, like everywhere on the site */
+  .calligraphy-word.moana-word {
+    font-family: "MOANA Thuluth Web", "Amiri", serif;
   }
 
   /* A shorter band keeps the same weight with slightly smaller words */

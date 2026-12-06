@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { event } = Astro.props;
+import MoanaText from "./MoanaText.astro";
 ---
 
 <section class:list={["upcoming", { "upcoming-featured": event }]} id="prochain-evenement" aria-labelledby="upcoming-title">
@@ -27,7 +28,7 @@ const { event } = Astro.props;
         <h2 class="label" id="upcoming-title">Prochain événement</h2>
         {event ? (
           <>
-            <h3>{event.title}</h3>
+            <h3><MoanaText text={event.title} /></h3>
             <div class="event-schedule">
               <time datetime={event.startsAt}>{event.schedule}</time>
               <p>{event.venue}</p>
