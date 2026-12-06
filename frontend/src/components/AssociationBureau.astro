@@ -28,13 +28,6 @@ const copies = [0, 1, 2];
             {demoBureau.map(({ name, role, photo, lead }, index) => (
               <li class:list={["member-card", { "member-card-lead": lead }]} data-index={index}>
                 <div class="member-card-body">
-                  {lead && (
-                    <svg class="member-lead-mark" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false">
-                      <rect x="-7" y="-7" width="14" height="14" />
-                      <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
-                      <circle r="2.2" />
-                    </svg>
-                  )}
                   {photo
                     ? <Image class="member-photo" src={photo} alt="" widths={[160, 320]} sizes="10rem" loading="lazy" />
                     : <MemberAvatar class="member-photo" />}
@@ -369,50 +362,24 @@ const copies = [0, 1, 2];
     object-fit: cover;
   }
 
-  /* The president's card: deep green with cream text, the photo set in a double ring (cream, then olive)
-     and crowned by the eight-point star of the section headings */
+  /* The president's card: the same card in a dense golden cream, with a single fine ring around the photo */
   .member-card-lead .member-card-body {
-    position: relative;
-    border-color: var(--olive);
-    border-width: 2px;
-    background: var(--green);
-    color: var(--on-green);
-    padding-block-start: 2.6rem;
+    background: color-mix(in srgb, #c9ad7e 62%, var(--paper));
   }
 
   .member-card-lead :global(.member-photo) {
     box-shadow:
-      0 0 0 5px var(--green),
-      0 0 0 6.5px var(--on-green),
-      0 0 0 10px var(--green),
-      0 0 0 11.5px var(--olive);
+      0 0 0 4px color-mix(in srgb, #c9ad7e 62%, var(--paper)),
+      0 0 0 5.5px var(--green);
   }
 
   .member-card-lead .member-name {
-    margin-block-start: 1.5rem;
-    color: var(--on-green);
+    margin-block-start: 1.35rem;
   }
 
   .member-card-lead .member-role {
-    color: color-mix(in srgb, var(--on-green) 82%, var(--olive));
+    color: var(--green);
     font-weight: 600;
-  }
-
-  .member-lead-mark {
-    position: absolute;
-    inset-block-start: .6rem;
-    inset-inline-start: 50%;
-    translate: -50% 0;
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
-    overflow: visible;
-  }
-
-  .member-lead-mark :is(rect, circle) {
-    fill: none;
-    stroke: var(--olive);
-    stroke-width: 1.6px;
-    vector-effect: non-scaling-stroke;
   }
 
   .member-name {
