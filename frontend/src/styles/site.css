@@ -1,3 +1,17 @@
+/* Every Arabic character on the site is set in Thuluth. "MOANA Thuluth" only covers the Arabic ranges,
+   so it can lead every font stack without touching Latin text. It uses Diwan Thuluth when the visitor's
+   device has it (Apple systems); a web font is to be added as the next source once its download is approved.
+   Amiri stays as the fallback. */
+@font-face {
+  font-family: "MOANA Thuluth";
+  src: local("Diwan Thuluth"), local("DiwanThuluth");
+  font-display: swap;
+  /* Diwan Thuluth draws much smaller than Amiri at the same size (about 1.4 times lower); scale it up so
+     Arabic text keeps the visual size the site was designed with */
+  size-adjust: 145%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 @font-face {
   font-family: "DejaVu Serif";
   src: url("/fonts/DejaVuSerif-Regular.ttf") format("truetype");
@@ -33,11 +47,11 @@ img{max-width:100%}
   --green:#1e3a2b; --green-2:#2a4d39; --olive:#7f9a3c;
   --ink:#1c241f; --muted:#59645b; --line:#d6c9ab;
   --bg:var(--beige); --surface:var(--paper); --on-green:#efe6d2;
-  --f-heading:"DejaVu Serif", Georgia, serif;
-  --f-display:"Marcellus", "Palatino Linotype", Georgia, serif;
-  --f-arabic:"Amiri", "Geeza Pro", "Times New Roman", serif;
+  --f-heading:"MOANA Thuluth", "DejaVu Serif", Georgia, serif;
+  --f-display:"MOANA Thuluth", "Marcellus", "Palatino Linotype", Georgia, serif;
+  --f-arabic:"MOANA Thuluth", "Amiri", "Geeza Pro", "Times New Roman", serif;
   --feature-slant:clamp(1.5rem,4vw,4rem);
-  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"MOANA Thuluth", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Printed-paper grain for large light surfaces; cards, fields and buttons stay smooth */
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .27 0 0 0 0 .17 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --paper-grain:var(--grain);
