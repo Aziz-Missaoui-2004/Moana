@@ -442,9 +442,18 @@ const questions = [
       border-block-end: 0;
     }
 
+    /* Phones group the panel and the form in one frame: the form takes the panel's rule and shadow,
+       without a rule along the top edge they share */
     .contact-preview {
       border-start-start-radius: 0;
       border-start-end-radius: 0;
+    }
+
+    .has-preview .contact-preview {
+      border: 1.5px solid var(--green);
+      border-block-start: 0;
+      border-radius: 0;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--green) 30%, transparent);
     }
   }
 
