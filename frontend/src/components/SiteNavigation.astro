@@ -1,11 +1,10 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pathname = Astro.url.pathname.slice(base.length).replace(/\/$/, "");
-const isContact = pathname === "/contact";
 const links = [
   { label: "L’asso", href: `${base}/asso` },
   { label: "Nos événements", href: `${base}/evenements/` },
-  { label: "Galerie" },
+  { label: "Galerie", href: `${base}/galerie` },
   { label: "Nos partenaires" },
   { label: "Contact", href: `${base}/contact/` },
   // Membership goes straight to the HelloAsso page until the site has its own membership page.
@@ -13,8 +12,8 @@ const links = [
 ];
 ---
 
-<div class:list={["navigation-backdrop", { "contact-navigation": isContact }]} aria-hidden="true"></div>
-<div class:list={["site-navigation", { "contact-navigation": isContact }]} data-site-navigation>
+<div class="navigation-backdrop" aria-hidden="true"></div>
+<div class="site-navigation" data-site-navigation>
   <nav class="in" aria-label="Navigation principale">
     <a class="brand" href={`${base}/`} aria-label="Moana · Accueil">
       <img src={`${base}/moana-logo.webp`} alt="">
@@ -122,11 +121,6 @@ const links = [
     --navigation-bottom: var(--green-2);
   }
 
-  .contact-navigation {
-    --navigation-top: var(--beige-strong);
-    --navigation-bottom: var(--navigation-top);
-  }
-
   .navigation-backdrop {
     position: absolute;
     inset: 0 0 auto;
@@ -144,10 +138,6 @@ const links = [
     --menu-button-height: 3.75rem;
     --menu-inset: .625rem;
     color: var(--on-green);
-  }
-
-  .site-navigation.contact-navigation {
-    color: #1c241f;
   }
 
   .site-navigation[data-scrolled] {
