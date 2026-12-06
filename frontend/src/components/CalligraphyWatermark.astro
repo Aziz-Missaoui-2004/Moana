@@ -1,33 +1,46 @@
 ---
-// Tone-on-tone Arabic calligraphy behind a light section: huge Amiri words, tilted and cut by the edges,
+// Tone-on-tone Arabic calligraphy behind a light section: large Amiri words, tilted and cut by the edges,
 // in deep green at very low opacity. Decorative only: hidden from assistive technology and not selectable.
 // The parent section must create a stacking context (the .wave-edge sections do), so the layer sits
 // above the section's background and below its content.
 
 interface Props {
-  /** "tall" spreads eight words down a long section; "band" places five across a shorter band. */
+  /** "tall" spreads the words down a long section; "band" places fewer across a shorter band. */
   layout?: "tall" | "band";
 }
 
 const { layout = "tall" } = Astro.props;
 
-// Words tied to MOANA: entraide, culture, art, cinéma, musique, rencontre, partage, conte.
+// The six words of the reference calligraphy supplied by Aziz (design/arabic-calligraphy.png):
+// موسيقى سينما لقاء معاونة / حكاية مشاركة (musique, cinéma, rencontre, entraide, conte, partage).
+// Large words carry the layout; smaller ones (size under 0.6) sit between them to enrich the texture
+// with the same colour, so the background reads in two depths.
 const tall = [
-  { word: "معاونة", top: 2, left: -6, size: 1.15, turn: -14 },
-  { word: "ثقافة", top: 11, left: 58, size: 1, turn: 10 },
-  { word: "فن", top: 24, left: 8, size: 1.3, turn: 18 },
-  { word: "سينما", top: 36, left: 52, size: 1.05, turn: -12 },
-  { word: "موسيقى", top: 50, left: -10, size: 1, turn: 8 },
-  { word: "لقاء", top: 63, left: 60, size: 1.2, turn: -18 },
-  { word: "مشاركة", top: 76, left: 2, size: 1.05, turn: 12 },
-  { word: "حكاية", top: 88, left: 54, size: 1.1, turn: -8 },
+  { word: "معاونة", top: 1, left: -6, size: 1.15, turn: -14 },
+  { word: "لقاء", top: 8, left: 44, size: 0.45, turn: 22 },
+  { word: "سينما", top: 11, left: 58, size: 1, turn: 10 },
+  { word: "حكاية", top: 21, left: 30, size: 0.5, turn: -20 },
+  { word: "موسيقى", top: 25, left: 2, size: 1.05, turn: 16 },
+  { word: "مشاركة", top: 33, left: 70, size: 0.5, turn: -6 },
+  { word: "لقاء", top: 38, left: 50, size: 1.2, turn: -12 },
+  { word: "معاونة", top: 47, left: 14, size: 0.48, turn: 12 },
+  { word: "مشاركة", top: 51, left: -10, size: 1.05, turn: 8 },
+  { word: "سينما", top: 59, left: 46, size: 0.5, turn: 18 },
+  { word: "حكاية", top: 63, left: 58, size: 1.1, turn: -18 },
+  { word: "موسيقى", top: 72, left: 26, size: 0.48, turn: -10 },
+  { word: "معاونة", top: 76, left: 0, size: 1, turn: 12 },
+  { word: "لقاء", top: 84, left: 68, size: 0.5, turn: 14 },
+  { word: "سينما", top: 88, left: 50, size: 1.1, turn: -8 },
 ];
 
 const band = [
   { word: "لقاء", top: -8, left: -4, size: 1.1, turn: -12 },
+  { word: "مشاركة", top: 6, left: 36, size: 0.5, turn: 16 },
   { word: "سينما", top: 30, left: 30, size: 1, turn: 10 },
   { word: "معاونة", top: -2, left: 62, size: 1.05, turn: 14 },
+  { word: "حكاية", top: 42, left: 4, size: 0.48, turn: -18 },
   { word: "موسيقى", top: 58, left: -8, size: 0.95, turn: 8 },
+  { word: "معاونة", top: 70, left: 44, size: 0.5, turn: -8 },
   { word: "حكاية", top: 62, left: 66, size: 1.05, turn: -10 },
 ];
 
