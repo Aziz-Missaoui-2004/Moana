@@ -1,0 +1,79 @@
+---
+// Tone-on-tone Arabic calligraphy behind a light section: huge Amiri words, tilted and cut by the edges,
+// in deep green at very low opacity. Decorative only: hidden from assistive technology and not selectable.
+// The parent section must create a stacking context (the .wave-edge sections do), so the layer sits
+// above the section's background and below its content.
+
+interface Props {
+  /** "tall" spreads eight words down a long section; "band" places five across a shorter band. */
+  layout?: "tall" | "band";
+}
+
+const { layout = "tall" } = Astro.props;
+
+// Words tied to MOANA: entraide, culture, art, cinéma, musique, rencontre, partage, conte.
+const tall = [
+  { word: "معاونة", top: 2, left: -6, size: 1.15, turn: -14 },
+  { word: "ثقافة", top: 11, left: 58, size: 1, turn: 10 },
+  { word: "فن", top: 24, left: 8, size: 1.3, turn: 18 },
+  { word: "سينما", top: 36, left: 52, size: 1.05, turn: -12 },
+  { word: "موسيقى", top: 50, left: -10, size: 1, turn: 8 },
+  { word: "لقاء", top: 63, left: 60, size: 1.2, turn: -18 },
+  { word: "مشاركة", top: 76, left: 2, size: 1.05, turn: 12 },
+  { word: "حكاية", top: 88, left: 54, size: 1.1, turn: -8 },
+];
+
+const band = [
+  { word: "لقاء", top: -8, left: -4, size: 1.1, turn: -12 },
+  { word: "سينما", top: 30, left: 30, size: 1, turn: 10 },
+  { word: "معاونة", top: -2, left: 62, size: 1.05, turn: 14 },
+  { word: "موسيقى", top: 58, left: -8, size: 0.95, turn: 8 },
+  { word: "حكاية", top: 62, left: 66, size: 1.05, turn: -10 },
+];
+
+const words = layout === "band" ? band : tall;
+---
+
+<div class:list={["calligraphy-watermark", `calligraphy-${layout}`]} aria-hidden="true">
+  {words.map(({ word, top, left, size, turn }) => (
+    <span
+      class="ar"
+      lang="ar"
+      dir="rtl"
+      translate="no"
+      style={`--top: ${top}%; --left: ${left}%; --size: ${size}; --turn: ${turn}deg`}
+    >{word}</span>
+  ))}
+</div>
+
+<style>
+  .calligraphy-watermark {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .calligraphy-watermark span {
+    position: absolute;
+    /* Physical offsets: each word is right-to-left, but its placement follows the page */
+    top: var(--top);
+    left: var(--left);
+    font-family: var(--f-arabic);
+    font-weight: 700;
+    font-size: calc(var(--size) * clamp(7rem, 20vw, 17rem));
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--green);
+    opacity: .05;
+    transform: rotate(var(--turn));
+    transform-origin: center;
+  }
+
+  /* A shorter band keeps the same weight with slightly smaller words */
+  .calligraphy-band span {
+    font-size: calc(var(--size) * clamp(6rem, 16vw, 14rem));
+  }
+</style>
