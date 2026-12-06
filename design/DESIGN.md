@@ -38,7 +38,7 @@ L’olive sert aux accents et motifs. Sur fond clair, choisir le vert profond po
 
 ### Filigranes géométriques
 
-Le panneau vert profond de « Prochain événement » porte un filigrane géométrique au trait crème, immobile, assez transparent pour ne jamais concurrencer le texte (9 % d’opacité), avec un quadrillage tourné de 45° pour courir en diagonale : étoiles khatam reliées, décrites dans la section [Événements et fiche événement](#événements-et-fiche-événement). Un autre bloc vert peut recevoir un motif de la même famille s’il est validé ; le bandeau d’accueil n’en porte pas.
+Le panneau vert profond de « Prochain événement » porte un filigrane géométrique au trait crème, immobile, assez transparent pour ne jamais concurrencer le texte (9 % d’opacité), avec un quadrillage tourné de 45° pour courir en diagonale : étoiles khatam reliées, décrites dans la section [Événements et fiche événement](#événements-et-fiche-événement). Le bloc texte vert du bandeau d’accueil porte le même motif, au même réglage ; sans photo, il couvre tout le bandeau. La rotation y est faite dans le motif SVG lui-même, si bien que le calque épouse exactement son bloc : rien n’est rogné, la découpe en biais s’applique et la vague du bas reste intacte. Un autre bloc vert peut recevoir un motif de la même famille s’il est validé.
 
 Ne pas ajouter de filigrane aux bandes déjà chargées (cartes d’événements, pied de page) ni aux surfaces claires, qui portent le grain de papier.
 
