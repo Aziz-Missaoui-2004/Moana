@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
 import ArchFrame from "./ArchFrame.astro";
+import CalligraphyWatermark from "./CalligraphyWatermark.astro";
 import { onionDoor } from "../data/arches";
 import { demoFormats } from "../data/home-sections";
 
@@ -9,6 +10,7 @@ import { demoFormats } from "../data/home-sections";
 
 {demoFormats.length > 0 && (
   <section class="home-formats wave-edge" id="formats" aria-labelledby="formats-title">
+    <CalligraphyWatermark layout="tall" />
     <div class="in">
       <div class="formats-head">
         <svg class="formats-mark" viewBox="-12 -12 24 24" width="48" height="48" fill="none" aria-hidden="true" focusable="false">

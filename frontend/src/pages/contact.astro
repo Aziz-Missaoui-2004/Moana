@@ -15,7 +15,7 @@ const questions = [
 ---
 
 <SiteLayout title="Contact — Moana">
-  <header class="hero title-band contact-header" id="top">
+  <header class="hero title-band" id="top">
     <div class="in">
       <h1>Contacter MOANA</h1>
     </div>
@@ -218,7 +218,7 @@ const questions = [
 </script>
 
 <style>
-  .contact-header, .contact {
+  .contact {
     color-scheme: light;
     background: var(--grain) var(--beige-strong);
     color: #1c241f;
@@ -362,15 +362,19 @@ const questions = [
     box-shadow: 0 3px 10px rgb(28 36 31 / 9%);
   }
 
+  /* Same look as the figures panel on the home page: dense cream, square corners, a thin deep-green rule
+     and a soft shadow; layout and alignment are unchanged */
   .contact-channels {
     display: grid;
     align-content: start;
     justify-items: start;
     gap: 1.25rem;
     padding: clamp(1.5rem, 4vw, 2rem);
-    border-color: #2a4d39;
-    background: #1e3a2b;
-    color: var(--beige);
+    border: 1.5px solid var(--green);
+    border-radius: 0;
+    background: var(--beige-strong);
+    color: var(--green);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--green) 30%, transparent);
   }
 
   .contact-icon {
@@ -422,27 +426,34 @@ const questions = [
 
   .pending-contact {
     align-items: center;
-    color: color-mix(in srgb, var(--beige) 80%, transparent);
+    color: var(--muted);
     font-size: .9rem;
   }
 
   @media (width <= 760px) {
-    .contact-header h1 {
-      text-align: center;
-    }
-
     .has-preview {
       gap: 0;
     }
 
+    /* The panel sits on top of the form: no rule along the edge they share */
     .has-preview .contact-channels {
       border-end-start-radius: 0;
       border-end-end-radius: 0;
+      border-block-end: 0;
     }
 
+    /* Phones group the panel and the form in one frame: the form takes the panel's rule and shadow,
+       without a rule along the top edge they share */
     .contact-preview {
       border-start-start-radius: 0;
       border-start-end-radius: 0;
+    }
+
+    .has-preview .contact-preview {
+      border: 1.5px solid var(--green);
+      border-block-start: 0;
+      border-radius: 0;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--green) 30%, transparent);
     }
   }
 

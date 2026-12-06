@@ -1,0 +1,106 @@
+---
+// Tone-on-tone Arabic calligraphy behind a light section: large words, tilted and cut by the edges,
+// in deep green at very low opacity. The letters are the ones drawn in Aziz's reference calligraphy
+// (design/arabic-calligraphy.png): each word is cut from it into a transparent PNG in public/calligraphy/
+// and used as a mask filled with the watermark colour, so the style of the lettering is kept exactly. Decorative only: hidden from assistive technology and not selectable.
+// The parent section must create a stacking context (the .wave-edge sections do), so the layer sits
+// above the section's background and below its content.
+
+interface Props {
+  /** "tall" spreads the words down a long section; "band" places fewer across a shorter band. */
+  layout?: "tall" | "band";
+}
+
+const { layout = "tall" } = Astro.props;
+
+// The six words of the reference calligraphy supplied by Aziz (design/arabic-calligraphy.png):
+// موسيقى سينما لقاء معاونة / حكاية مشاركة (musique, cinéma, rencontre, entraide, conte, partage).
+// Large words carry the layout; smaller ones (size under 0.6) sit between them to enrich the texture
+// with the same colour, so the background reads in two depths.
+const tall = [
+  { word: "معاونة", top: 1, left: -6, size: 1.15, turn: -14 },
+  { word: "لقاء", top: 8, left: 44, size: 0.45, turn: 22 },
+  { word: "سينما", top: 11, left: 58, size: 1, turn: 10 },
+  { word: "حكاية", top: 21, left: 30, size: 0.5, turn: -20 },
+  { word: "موسيقى", top: 25, left: 2, size: 1.05, turn: 16 },
+  { word: "مشاركة", top: 33, left: 70, size: 0.5, turn: -6 },
+  { word: "لقاء", top: 38, left: 50, size: 1.2, turn: -12 },
+  { word: "معاونة", top: 47, left: 14, size: 0.48, turn: 12 },
+  { word: "مشاركة", top: 51, left: -10, size: 1.05, turn: 8 },
+  { word: "سينما", top: 59, left: 46, size: 0.5, turn: 18 },
+  { word: "حكاية", top: 63, left: 58, size: 1.1, turn: -18 },
+  { word: "موسيقى", top: 72, left: 26, size: 0.48, turn: -10 },
+  { word: "معاونة", top: 76, left: 0, size: 1, turn: 12 },
+  { word: "لقاء", top: 84, left: 68, size: 0.5, turn: 14 },
+  { word: "سينما", top: 88, left: 50, size: 1.1, turn: -8 },
+];
+
+const band = [
+  { word: "لقاء", top: -8, left: -4, size: 1.1, turn: -12 },
+  { word: "مشاركة", top: 6, left: 36, size: 0.5, turn: 16 },
+  { word: "سينما", top: 30, left: 30, size: 1, turn: 10 },
+  { word: "معاونة", top: -2, left: 62, size: 1.05, turn: 14 },
+  { word: "حكاية", top: 42, left: 4, size: 0.48, turn: -18 },
+  { word: "موسيقى", top: 58, left: -8, size: 0.95, turn: 8 },
+  { word: "معاونة", top: 70, left: 44, size: 0.5, turn: -8 },
+  { word: "حكاية", top: 62, left: 66, size: 1.05, turn: -10 },
+];
+
+const words = layout === "band" ? band : tall;
+
+// Word shapes cut from the reference image, with their pixel sizes for the aspect ratio.
+const shapes: Record<string, { file: string; width: number; height: number; label: string }> = {
+  "موسيقى": { file: "musique.png", width: 214, height: 90, label: "musique" },
+  "سينما": { file: "cinema.png", width: 148, height: 100, label: "cinéma" },
+  "لقاء": { file: "rencontre.png", width: 88, height: 83, label: "rencontre" },
+  "معاونة": { file: "entraide.png", width: 192, height: 101, label: "entraide" },
+  "حكاية": { file: "conte.png", width: 226, height: 97, label: "conte" },
+  "مشاركة": { file: "partage.png", width: 233, height: 106, label: "partage" },
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<div class:list={["calligraphy-watermark", `calligraphy-${layout}`]} aria-hidden="true">
+  {words.map(({ word, top, left, size, turn }) => {
+    const shape = shapes[word];
+    return (
+      <span
+        class="calligraphy-word"
+        data-word={shape.label}
+        style={`--top: ${top}%; --left: ${left}%; --size: ${size}; --turn: ${turn}deg; --ratio: ${shape.width} / ${shape.height}; --shape: url("${base}/calligraphy/${shape.file}")`}
+      ></span>
+    );
+  })}
+</div>
+
+<style>
+  .calligraphy-watermark {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Each word is its drawn shape used as a mask, filled with the watermark colour */
+  .calligraphy-word {
+    position: absolute;
+    /* Physical offsets: the placement follows the page, not the right-to-left words */
+    top: var(--top);
+    left: var(--left);
+    block-size: calc(var(--size) * clamp(5rem, 14vw, 12rem));
+    aspect-ratio: var(--ratio);
+    background: var(--green);
+    opacity: .05;
+    transform: rotate(var(--turn));
+    transform-origin: center;
+    -webkit-mask: var(--shape) center / contain no-repeat;
+    mask: var(--shape) center / contain no-repeat;
+  }
+
+  /* A shorter band keeps the same weight with slightly smaller words */
+  .calligraphy-band .calligraphy-word {
+    block-size: calc(var(--size) * clamp(4.25rem, 11vw, 10rem));
+  }
+</style>

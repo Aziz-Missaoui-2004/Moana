@@ -1,0 +1,62 @@
+---
+import GalleryGrid from "../components/GalleryGrid.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { galleryNote, galleryPhotos } from "../data/gallery";
+---
+
+<SiteLayout title="Galerie — Moana">
+  <header class="hero title-band" id="top">
+    <div class="in">
+      <h1>Galerie</h1>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="gallery-page" aria-label="Photos des rencontres">
+      <div class="in">
+        {galleryPhotos.length > 0 ? (
+          <>
+            <p class="gallery-intro">Des moments partagés lors des rencontres MOANA. Sélectionner une photo pour l’agrandir.</p>
+            <GalleryGrid />
+            <p class="gallery-note">{galleryNote}</p>
+          </>
+        ) : (
+          <div class="gallery-empty">
+            <p>Les photos des rencontres arrivent bientôt. En attendant, elles sont sur Instagram.</p>
+            <a class="btn btn-paper" href="https://www.instagram.com/moana_uga/">Voir les photos sur Instagram</a>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .gallery-page {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .gallery-page .in {
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
+    max-inline-size: 72rem;
+  }
+
+  .gallery-intro {
+    margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--muted);
+    max-inline-size: 52ch;
+  }
+
+  .gallery-note {
+    margin-block-start: 2rem;
+    color: var(--muted);
+    font-size: .88rem;
+  }
+
+  .gallery-empty {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-inline-size: 42rem;
+  }
+</style>

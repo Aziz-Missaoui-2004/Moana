@@ -87,7 +87,7 @@ Les informations et validations attendues pour les deux pages sont suivies dans 
 
 ## Navigation
 
-Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/` et « Contact » ouvre `/contact/` et « Adhérer » ouvre la page HelloAsso de MOANA, en attendant une page d’adhésion sur le site. Galerie et Nos partenaires sont affichés en attente de leur destination.
+Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/`, « Galerie » ouvre `/galerie` et « Contact » ouvre `/contact/` et « Adhérer » ouvre la page HelloAsso de MOANA, en attendant une page d’adhésion sur le site. Nos partenaires est affiché en attente de sa destination.
 
 La [note sur Assas Monde Arabe](../design/references/assas-navigation.md) conserve la comparaison et les propositions initiales.
 
