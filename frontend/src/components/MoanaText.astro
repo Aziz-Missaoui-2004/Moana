@@ -1,0 +1,14 @@
+---
+// Renders a text where the Arabic name of the association, مُعاوَنة, must always be set in Layla Thuluth:
+// each occurrence (with or without its vowel marks) is wrapped in the moana-word span, the rest stays plain.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/(مُعاوَنة|معاونة|مُعاونة)/);
+---
+
+{parts.map((part, index) => index % 2 === 1
+  ? <bdi class="ar moana-word" lang="ar" dir="rtl" translate="no">{part}</bdi>
+  : part)}
