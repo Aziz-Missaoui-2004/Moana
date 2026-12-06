@@ -1,5 +1,9 @@
 ---
 import SectionWave from "./SectionWave.astro";
+import { demoBureau } from "../data/asso-sections";
+
+// The wave takes the colour of the next band: the bureau section when it shows, otherwise the footer.
+const nextFill = demoBureau.length > 0 ? "var(--bg)" : "var(--green)";
 ---
 
 <section class="name wave-edge" id="nom">
@@ -18,5 +22,5 @@ import SectionWave from "./SectionWave.astro";
       </div>
     </div>
   </div>
-  <SectionWave fill="var(--green)" />
+  <SectionWave fill={nextFill} />
 </section>
