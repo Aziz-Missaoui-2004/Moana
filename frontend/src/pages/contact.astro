@@ -362,15 +362,19 @@ const questions = [
     box-shadow: 0 3px 10px rgb(28 36 31 / 9%);
   }
 
+  /* Same look as the figures panel on the home page: dense cream, square corners, a thin deep-green rule
+     and a soft shadow; layout and alignment are unchanged */
   .contact-channels {
     display: grid;
     align-content: start;
     justify-items: start;
     gap: 1.25rem;
     padding: clamp(1.5rem, 4vw, 2rem);
-    border-color: #2a4d39;
-    background: #1e3a2b;
-    color: var(--beige);
+    border: 1.5px solid var(--green);
+    border-radius: 0;
+    background: var(--beige-strong);
+    color: var(--green);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--green) 30%, transparent);
   }
 
   .contact-icon {
@@ -422,7 +426,7 @@ const questions = [
 
   .pending-contact {
     align-items: center;
-    color: color-mix(in srgb, var(--beige) 80%, transparent);
+    color: var(--muted);
     font-size: .9rem;
   }
 
