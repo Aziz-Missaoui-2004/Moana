@@ -6,12 +6,14 @@ import { showReviewContent } from "./review-mode";
 export type BureauMember = {
   name: string;
   role: string;
+  /** The president's card stands out from the others. */
+  lead?: boolean;
   /** A photo the member agreed to publish; without one, the shared silhouette is shown. */
   photo?: ImageMetadata;
 };
 
 export const demoBureau: BureauMember[] = showReviewContent ? [
-  { name: "Membre 1", role: "Présidente" },
+  { name: "Membre 1", role: "Présidente", lead: true },
   { name: "Membre 2", role: "Vice-président" },
   { name: "Membre 3", role: "Trésorière" },
   { name: "Membre 4", role: "Secrétaire" },
