@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import CalligraphyWatermark from "../components/CalligraphyWatermark.astro";
 import HomeFormats from "../components/HomeFormats.astro";
 import HomeHighlight from "../components/HomeHighlight.astro";
 import HomeJoin from "../components/HomeJoin.astro";
@@ -19,11 +18,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <SiteLayout title="Moana — La culture arabe en partage">
   <main id="contenu" tabindex="-1">
     <header class:list={["hero", "home-hero", { "wave-edge": !showReviewContent, "home-hero-with-photo": teamPhoto }]} id="top">
-      {!teamPhoto && <CalligraphyWatermark layout="band" tone="cream" />}
       <div class="in">
         <div class="hero-grid">
           <div class="hero-text">
-            {teamPhoto && <CalligraphyWatermark layout="band" tone="cream" />}
             <h1>Moana, <span class="ar" lang="ar" dir="rtl" translate="no">مُعاوَنة</span><br>la culture arabe en partage</h1>
             <p class="lede">À l’Université Grenoble Alpes, notre association étudiante fait découvrir les arts, le cinéma et les traditions arabes lors de rencontres ouvertes à toutes et tous.</p>
             <a class="hero-link" href={`${base}/asso`}>Découvrir l’asso</a>
@@ -76,13 +73,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     padding-inline: max(var(--section-gutter), env(safe-area-inset-left, 0px))
       max(var(--section-gutter), env(safe-area-inset-right, 0px));
     background: var(--green);
-  }
-
-  /* The calligraphy watermark sits in the green text block beside the photo, or across the whole band without it */
-  .home-hero,
-  .home-hero-with-photo .hero-text {
-    position: relative;
-    isolation: isolate;
   }
 
   .team-photo {
