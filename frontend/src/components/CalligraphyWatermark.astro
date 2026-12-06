@@ -1,6 +1,8 @@
 ---
-// Tone-on-tone Arabic calligraphy behind a light section: large Amiri words, tilted and cut by the edges,
-// in deep green at very low opacity. Decorative only: hidden from assistive technology and not selectable.
+// Tone-on-tone Arabic calligraphy behind a light section: large words, tilted and cut by the edges,
+// in deep green at very low opacity. The letters are the ones drawn in Aziz's reference calligraphy
+// (design/arabic-calligraphy.png): each word is cut from it into a transparent PNG in public/calligraphy/
+// and used as a mask filled with the watermark colour, so the style of the lettering is kept exactly. Decorative only: hidden from assistive technology and not selectable.
 // The parent section must create a stacking context (the .wave-edge sections do), so the layer sits
 // above the section's background and below its content.
 
@@ -45,18 +47,30 @@ const band = [
 ];
 
 const words = layout === "band" ? band : tall;
+
+// Word shapes cut from the reference image, with their pixel sizes for the aspect ratio.
+const shapes: Record<string, { file: string; width: number; height: number; label: string }> = {
+  "موسيقى": { file: "musique.png", width: 214, height: 90, label: "musique" },
+  "سينما": { file: "cinema.png", width: 148, height: 100, label: "cinéma" },
+  "لقاء": { file: "rencontre.png", width: 88, height: 83, label: "rencontre" },
+  "معاونة": { file: "entraide.png", width: 192, height: 101, label: "entraide" },
+  "حكاية": { file: "conte.png", width: 226, height: 97, label: "conte" },
+  "مشاركة": { file: "partage.png", width: 233, height: 106, label: "partage" },
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <div class:list={["calligraphy-watermark", `calligraphy-${layout}`]} aria-hidden="true">
-  {words.map(({ word, top, left, size, turn }) => (
-    <span
-      class="ar"
-      lang="ar"
-      dir="rtl"
-      translate="no"
-      style={`--top: ${top}%; --left: ${left}%; --size: ${size}; --turn: ${turn}deg`}
-    >{word}</span>
-  ))}
+  {words.map(({ word, top, left, size, turn }) => {
+    const shape = shapes[word];
+    return (
+      <span
+        class="calligraphy-word"
+        data-word={shape.label}
+        style={`--top: ${top}%; --left: ${left}%; --size: ${size}; --turn: ${turn}deg; --ratio: ${shape.width} / ${shape.height}; --shape: url("${base}/calligraphy/${shape.file}")`}
+      ></span>
+    );
+  })}
 </div>
 
 <style>
@@ -69,24 +83,24 @@ const words = layout === "band" ? band : tall;
     user-select: none;
   }
 
-  .calligraphy-watermark span {
+  /* Each word is its drawn shape used as a mask, filled with the watermark colour */
+  .calligraphy-word {
     position: absolute;
-    /* Physical offsets: each word is right-to-left, but its placement follows the page */
+    /* Physical offsets: the placement follows the page, not the right-to-left words */
     top: var(--top);
     left: var(--left);
-    font-family: var(--f-arabic);
-    font-weight: 700;
-    font-size: calc(var(--size) * clamp(7rem, 20vw, 17rem));
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--green);
+    block-size: calc(var(--size) * clamp(5rem, 14vw, 12rem));
+    aspect-ratio: var(--ratio);
+    background: var(--green);
     opacity: .05;
     transform: rotate(var(--turn));
     transform-origin: center;
+    -webkit-mask: var(--shape) center / contain no-repeat;
+    mask: var(--shape) center / contain no-repeat;
   }
 
   /* A shorter band keeps the same weight with slightly smaller words */
-  .calligraphy-band span {
-    font-size: calc(var(--size) * clamp(6rem, 16vw, 14rem));
+  .calligraphy-band .calligraphy-word {
+    block-size: calc(var(--size) * clamp(4.25rem, 11vw, 10rem));
   }
 </style>
