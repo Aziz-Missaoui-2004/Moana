@@ -7,9 +7,11 @@
 interface Props {
   /** "tall" spreads eight words down a long section; "band" places five across a shorter band. */
   layout?: "tall" | "band";
+  /** "ink": deep green on a light section; "cream": cream on a deep-green block. */
+  tone?: "ink" | "cream";
 }
 
-const { layout = "tall" } = Astro.props;
+const { layout = "tall", tone = "ink" } = Astro.props;
 
 // Words tied to MOANA: entraide, culture, art, cinéma, musique, rencontre, partage, conte.
 const tall = [
@@ -34,7 +36,7 @@ const band = [
 const words = layout === "band" ? band : tall;
 ---
 
-<div class:list={["calligraphy-watermark", `calligraphy-${layout}`]} aria-hidden="true">
+<div class:list={["calligraphy-watermark", `calligraphy-${layout}`, `calligraphy-${tone}`]} aria-hidden="true">
   {words.map(({ word, top, left, size, turn }) => (
     <span
       class="ar"
@@ -70,6 +72,12 @@ const words = layout === "band" ? band : tall;
     opacity: .05;
     transform: rotate(var(--turn));
     transform-origin: center;
+  }
+
+  /* On deep green the words turn cream, a touch stronger so they read as faintly as on the light sections */
+  .calligraphy-cream span {
+    color: var(--on-green);
+    opacity: .06;
   }
 
   /* A shorter band keeps the same weight with slightly smaller words */
