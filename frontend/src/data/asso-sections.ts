@@ -13,7 +13,7 @@ export type BureauMember = {
 };
 
 export const demoBureau: BureauMember[] = showReviewContent ? [
-  { name: "Membre 1", role: "Présidente", lead: true },
+  { name: "Aïsha", role: "Présidente & Fondatrice", lead: true },
   { name: "Membre 2", role: "Vice-président" },
   { name: "Membre 3", role: "Trésorière" },
   { name: "Membre 4", role: "Secrétaire" },
@@ -44,10 +44,10 @@ export type Milestone = {
   summary: string;
 };
 
-// Only the founding is real (Aisha, 2023; the day comes from a secondary directory and is still to confirm).
+// Only the founding is real (Aïsha, 2023; the day comes from a secondary directory and is still to confirm).
 // The other milestones are invented for the layout until the board supplies the dates.
 export const demoHistory: Milestone[] = showReviewContent ? [
-  { date: "Décembre 2023", title: "Moana voit le jour", summary: "Aisha et quelques étudiantes et étudiants de l’UGA fondent l’association." },
+  { date: "Décembre 2023", title: "Moana voit le jour", summary: "Aïsha et quelques étudiantes et étudiants de l’UGA fondent l’association." },
   { date: "Printemps 2024", title: "Première projection", summary: "Un film du monde arabe sur grand écran, puis un débat dans la salle." },
   { date: "Automne 2024", title: "Les premiers ateliers", summary: "Calligraphie, oud et cuisine, en petits groupes." },
   { date: "Printemps 2025", title: "Moana Got Talent", summary: "La première scène ouverte de l’asso, devant le campus." },
@@ -66,7 +66,7 @@ export type PresidentWord = {
 // Placeholder written for the layout: the president writes her own 60 to 80 words and signs them.
 export const demoPresidentWord: PresidentWord | undefined = showReviewContent ? {
   text: "Moana est née d’une envie simple : partager ce que la culture arabe a de plus vivant, sans qu’il faille parler arabe pour en profiter. Chaque soirée, chaque atelier, chaque projection est préparé par des étudiantes et des étudiants qui donnent de leur temps. Si tu viens une fois, tu reviendras sûrement. Et si tu as une idée, la porte du bureau est ouverte.",
-  name: "Membre 1",
-  role: "Présidente de Moana",
+  name: "Aïsha",
+  role: "Présidente & Fondatrice de Moana",
   year: "2025-2026",
 } : undefined;
