@@ -56,18 +56,20 @@ while (queue.length > 0) {
 </div>
 
 <dialog class="gallery-lightbox" data-lightbox aria-label="Photo agrandie">
-  <figure>
-    <img data-lightbox-image alt="" />
-    <figcaption data-lightbox-caption></figcaption>
-  </figure>
+  <div class="lightbox-stage">
+    <button class="lightbox-arrow lightbox-previous" type="button" data-lightbox-step="-1" aria-label="Photo précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <figure>
+      <img data-lightbox-image alt="" />
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+    <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-step="1" aria-label="Photo suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </div>
   <button class="lightbox-button lightbox-close" type="button" data-lightbox-close aria-label="Fermer">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <button class="lightbox-button lightbox-previous" type="button" data-lightbox-step="-1" aria-label="Photo précédente">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-  </button>
-  <button class="lightbox-button lightbox-next" type="button" data-lightbox-step="1" aria-label="Photo suivante">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
   </button>
 </dialog>
 
@@ -83,11 +85,26 @@ while (queue.length > 0) {
     const caption = lightbox.querySelector<HTMLElement>("[data-lightbox-caption]")!;
     let current = 0;
     let opener: HTMLButtonElement | null = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Fades the view out before closing it; the opening fade is done in CSS
+    const closeSmoothly = () => {
+      if (!lightbox.open || lightbox.hasAttribute("data-closing")) return;
+      if (reducedMotion.matches) return lightbox.close();
+      lightbox.setAttribute("data-closing", "");
+      window.setTimeout(() => {
+        lightbox.removeAttribute("data-closing");
+        lightbox.close();
+      }, 220);
+    };
 
     const show = (index: number) => {
       current = (index + items.length) % items.length;
       const source = items[current].querySelector("img")!;
+      image.classList.remove("is-shown");
       image.src = source.currentSrc || source.src;
+      // Each new photo fades in once loaded
+      image.decode().catch(() => {}).finally(() => image.classList.add("is-shown"));
       image.alt = source.alt;
       caption.textContent = `${items[current].getAttribute("aria-label")!.replace("Agrandir : ", "")}, photo ${current + 1} sur ${items.length}`;
     };
@@ -100,8 +117,17 @@ while (queue.length > 0) {
 
     lightbox.querySelectorAll<HTMLButtonElement>("[data-lightbox-step]").forEach((button) =>
       button.addEventListener("click", () => show(current + Number(button.dataset.lightboxStep))));
-    lightbox.querySelector("[data-lightbox-close]")!.addEventListener("click", () => lightbox.close());
-    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+    lightbox.querySelector("[data-lightbox-close]")!.addEventListener("click", closeSmoothly);
+    // A click outside the photo, the caption and the buttons closes the view
+    lightbox.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      if (target === lightbox || target.classList.contains("lightbox-stage") || target.tagName === "FIGURE") closeSmoothly();
+    });
+    // Escape also fades out instead of closing at once
+    lightbox.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeSmoothly();
+    });
     lightbox.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") show(current - 1);
       if (event.key === "ArrowRight") show(current + 1);
@@ -187,10 +213,11 @@ while (queue.length > 0) {
     outline-offset: 3px;
   }
 
-  /* Full-size view */
+  /* Full-size view. The page is zoomed, so the dialog's size is divided by the zoom to cover the whole
+     screen and keep the photo truly centred. */
   .gallery-lightbox {
-    inline-size: 100vw;
-    block-size: 100dvh;
+    inline-size: calc(100vw / var(--site-scale, 1));
+    block-size: calc(100dvh / var(--site-scale, 1));
     max-inline-size: none;
     max-block-size: none;
     margin: 0;
@@ -200,13 +227,47 @@ while (queue.length > 0) {
     color: var(--on-green);
   }
 
+  /* A see-through deep-green backdrop: the gallery stays faintly visible behind the photo */
   .gallery-lightbox::backdrop {
-    background: color-mix(in srgb, var(--green) 94%, black);
+    background: color-mix(in srgb, color-mix(in srgb, var(--green) 88%, black) 86%, transparent);
   }
 
   .gallery-lightbox[open] {
     display: grid;
     place-items: center;
+    animation: lightbox-in .28s ease-out;
+  }
+
+  .gallery-lightbox[open]::backdrop {
+    animation: lightbox-fade .28s ease-out;
+  }
+
+  .gallery-lightbox[data-closing] {
+    animation: lightbox-out .22s ease-in forwards;
+  }
+
+  .gallery-lightbox[data-closing]::backdrop {
+    animation: lightbox-fade .22s ease-in reverse forwards;
+  }
+
+  @keyframes lightbox-in {
+    from { opacity: 0; scale: .97; }
+  }
+
+  @keyframes lightbox-out {
+    to { opacity: 0; scale: .97; }
+  }
+
+  @keyframes lightbox-fade {
+    from { opacity: 0; }
+  }
+
+  /* The arrows flank the photo, close to it, on its vertical middle */
+  .lightbox-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto) auto;
+    align-items: center;
+    gap: clamp(.75rem, 2vw, 1.5rem);
   }
 
   .gallery-lightbox figure {
@@ -217,13 +278,62 @@ while (queue.length > 0) {
   }
 
   .gallery-lightbox img {
-    max-inline-size: min(100%, 72rem);
+    max-inline-size: min(calc(100vw / var(--site-scale, 1) - 12rem), 72rem);
     max-block-size: calc(100dvh / var(--site-scale, 1) - 9rem);
     object-fit: contain;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  .gallery-lightbox img.is-shown {
+    opacity: 1;
   }
 
   .gallery-lightbox figcaption {
     font-size: .95rem;
+  }
+
+  /* Minimal arrows: a thin cream chevron, no disc; on hover each one steps outwards */
+  .lightbox-arrow {
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 64px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: color-mix(in srgb, var(--on-green) 80%, transparent);
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+
+  .lightbox-arrow svg {
+    inline-size: 30px;
+    block-size: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: translate .2s ease;
+  }
+
+  .lightbox-arrow:hover {
+    color: var(--on-green);
+  }
+
+  .lightbox-previous:hover svg {
+    translate: -.3rem 0;
+  }
+
+  .lightbox-next:hover svg {
+    translate: .3rem 0;
+  }
+
+  .lightbox-arrow:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
   .lightbox-button {
@@ -259,23 +369,22 @@ while (queue.length > 0) {
     inset-inline-end: 1rem;
   }
 
-  .lightbox-previous,
-  .lightbox-next {
-    inset-block-start: 50%;
-    translate: 0 -50%;
-  }
-
-  .lightbox-previous {
-    inset-inline-start: 1rem;
-  }
-
-  .lightbox-next {
-    inset-inline-end: 1rem;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .gallery-zoom {
+    .gallery-zoom,
+    .gallery-lightbox img,
+    .lightbox-arrow,
+    .lightbox-arrow svg {
       transition: none;
+    }
+
+    .gallery-lightbox[open],
+    .gallery-lightbox[open]::backdrop {
+      animation: none;
+    }
+
+    .lightbox-previous:hover svg,
+    .lightbox-next:hover svg {
+      translate: none;
     }
   }
 
@@ -294,10 +403,44 @@ while (queue.length > 0) {
       order: var(--order);
     }
 
-    .lightbox-previous,
+    /* Phones: the photo takes the full width; the arrows stay round buttons at the bottom, as before,
+       but side by side in the middle */
+    .lightbox-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gallery-lightbox img {
+      max-inline-size: 100%;
+      max-block-size: calc(100dvh / var(--site-scale, 1) - 11rem);
+    }
+
+    .lightbox-arrow {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inline-size: 48px;
+      block-size: 48px;
+      border: 1px solid color-mix(in srgb, var(--on-green) 45%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--green) 70%, transparent);
+      color: var(--on-green);
+    }
+
+    .lightbox-arrow svg {
+      inline-size: 22px;
+      block-size: 22px;
+      stroke-width: 2;
+    }
+
+    .lightbox-previous {
+      inset-inline-end: calc(50% + .5rem);
+    }
+
     .lightbox-next {
-      inset-block-start: auto;
-      inset-block-end: 1rem;
+      inset-inline-start: calc(50% + .5rem);
+    }
+
+    .lightbox-previous:hover svg,
+    .lightbox-next:hover svg {
       translate: none;
     }
   }
