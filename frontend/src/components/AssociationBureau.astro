@@ -332,49 +332,92 @@ const copies = [0, 1, 2];
   }
 
   .member-card {
+    --photo: calc(var(--card-width) * .56);
+    --card-fill: var(--surface);
+    --inner-rule: color-mix(in srgb, var(--green) 32%, transparent);
     flex: none;
     inline-size: var(--card-width);
   }
 
-  /* The card itself, in the figures panel's style: paper, square corners, a thin deep-green rule, a soft shadow */
+  /* Each card is a doorway: a round arch on a straight base, like the arched doors of the home page.
+     The photo sits at the arch's centre, so the arch, its inner rule and the ring around the photo
+     form three concentric circles. */
   .member-card-body {
     display: grid;
     justify-items: center;
-    padding: 1.75rem 1.25rem 1.6rem;
+    /* Top padding puts the photo's centre on the arch's centre (half the card width from the top) */
+    padding: calc(var(--card-width) / 2 - var(--photo) / 2) 1.25rem 1.7rem;
     border: 1.5px solid var(--green);
-    background: var(--surface);
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 16%, transparent);
+    /* A heavier base, like a doorway's threshold, grounds the arch */
+    border-block-end-width: 4px;
+    border-radius: calc(var(--card-width) / 2) calc(var(--card-width) / 2) 0 0;
+    /* A second, finer rule follows the arch inside the border, as on the arch frames */
+    outline: 1px solid var(--inner-rule);
+    outline-offset: -7px;
+    background: var(--card-fill);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 14%, transparent);
     text-align: center;
-    transform-origin: center;
-    transition: box-shadow .4s ease;
+    transform-origin: 50% 60%;
+    transition: box-shadow .4s ease, outline-color .4s ease;
   }
 
+  /* In the middle, the card's shadow deepens and its inner rule turns olive */
   .member-card[data-centre] .member-card-body {
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--green) 30%, transparent);
+    --inner-rule: var(--olive);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--green) 28%, transparent);
   }
 
+  /* Round photo with a thin ring set a few pixels off, concentric with the arch */
   .member-card :global(.member-photo) {
     display: block;
-    inline-size: clamp(7rem, 11vw, 8.5rem);
+    inline-size: var(--photo);
     block-size: auto;
     aspect-ratio: 1;
     border-radius: 50%;
     object-fit: cover;
+    box-shadow:
+      0 0 0 5px var(--card-fill),
+      0 0 0 6px color-mix(in srgb, var(--green) 45%, transparent);
   }
 
-  /* The president's card: the same card in a dense golden cream, with a single fine ring around the photo */
-  .member-card-lead .member-card-body {
-    background: color-mix(in srgb, #c9ad7e 62%, var(--paper));
+  .member-name {
+    margin-block-start: 1.35rem;
+    font-family: var(--f-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--green);
+    text-wrap: balance;
+  }
+
+  /* A short olive rule between the name and the role, as under the founder's credit */
+  .member-role {
+    display: grid;
+    justify-items: center;
+    gap: .55rem;
+    margin-block-start: .6rem;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.35;
+  }
+
+  .member-role::before {
+    content: "";
+    inline-size: 1.6rem;
+    block-size: 1.5px;
+    background: var(--olive);
+  }
+
+  /* The president's card: the same doorway in a dense golden cream, the ring and inner rule in deep green */
+  .member-card-lead {
+    --card-fill: color-mix(in srgb, #c9ad7e 62%, var(--paper));
+    --inner-rule: color-mix(in srgb, var(--green) 55%, transparent);
   }
 
   .member-card-lead :global(.member-photo) {
     box-shadow:
-      0 0 0 4px color-mix(in srgb, #c9ad7e 62%, var(--paper)),
-      0 0 0 5.5px var(--green);
-  }
-
-  .member-card-lead .member-name {
-    margin-block-start: 1.35rem;
+      0 0 0 5px var(--card-fill),
+      0 0 0 6.5px var(--green);
   }
 
   .member-card-lead .member-role {
@@ -382,19 +425,8 @@ const copies = [0, 1, 2];
     font-weight: 600;
   }
 
-  .member-name {
-    margin-block-start: 1.1rem;
-    font-family: var(--f-heading);
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--green);
-  }
-
-  .member-role {
-    margin-block-start: .3rem;
-    color: var(--muted);
-    font-size: .95rem;
+  .member-card-lead .member-role::before {
+    background: var(--green);
   }
 
   /* Dots under the band, as on a photo carousel: the current member's dot stretches into a short bar */
