@@ -1,9 +1,9 @@
 ---
 import SectionWave from "./SectionWave.astro";
-import { demoBureau } from "../data/asso-sections";
+import { demoBureau, demoPoles } from "../data/asso-sections";
 
-// The wave takes the colour of the next band: the bureau section when it shows, otherwise the footer.
-const nextFill = demoBureau.length > 0 ? "var(--bg)" : "var(--green)";
+// The wave takes the colour of the next band: the poles (green), then the team (beige), otherwise the footer.
+const nextFill = demoPoles.length > 0 ? "var(--green)" : demoBureau.length > 0 ? "var(--bg)" : "var(--green)";
 ---
 
 <section class="name wave-edge" id="nom">
