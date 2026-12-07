@@ -11,7 +11,7 @@ import { demoPresidentWord as word } from "../data/asso-sections";
       <figure class="president-quote">
         <h2 id="president-title">Le mot de la présidente</h2>
         <blockquote>
-          <p><span class="quote-mark" aria-hidden="true">«</span>{word.text}<span class="quote-mark quote-mark-end" aria-hidden="true">»</span></p>
+          <p><span class="quote-mark" aria-hidden="true">“</span>{word.text}<span class="quote-mark quote-mark-end" aria-hidden="true">”</span></p>
         </blockquote>
         <figcaption>
           <span class="president-name">{word.name}</span>
@@ -65,35 +65,39 @@ import { demoPresidentWord as word } from "../data/asso-sections";
     margin: 0;
   }
 
-  /* The word itself, in the heading face and set large; olive French guillemets open and close it,
+  /* The word itself, in the display face (Marcellus) and set large; olive curly quotation marks open and close it,
      the opening one hanging into the margin so the text keeps a straight left edge */
   .president-quote blockquote p {
     position: relative;
-    max-inline-size: 46ch;
-    font-family: var(--f-heading);
-    font-size: clamp(1.2rem, calc(1.05rem + .55vw), 1.5rem);
-    line-height: 1.6;
+    max-inline-size: 44ch;
+    font-family: var(--f-display);
+    font-size: clamp(1.25rem, calc(1.1rem + .6vw), 1.6rem);
+    line-height: 1.55;
+    letter-spacing: .005em;
     color: var(--on-green);
     text-wrap: pretty;
   }
 
+  /* Large curly quotation marks in light olive: the opening one hangs in the margin, beside the first
+     line, so the text keeps a straight left edge; the closing one sits after the last word */
   .quote-mark {
-    font-size: 1.6em;
+    font-family: Georgia, "DejaVu Serif", serif;
+    font-size: 3.6em;
+    font-weight: 700;
     line-height: 0;
-    color: var(--olive);
     color: color-mix(in srgb, var(--olive) 70%, var(--on-green));
   }
 
   .president-quote blockquote p > .quote-mark:first-child {
     position: absolute;
     inset-inline-end: 100%;
-    inset-block-start: .55em;
-    margin-inline-end: .2em;
+    inset-block-start: .5em;
+    margin-inline-end: .06em;
   }
 
   .quote-mark-end {
-    margin-inline-start: .15em;
-    vertical-align: -.12em;
+    margin-inline-start: .04em;
+    vertical-align: -.5em;
   }
 
   /* Signature: a short olive rule, then her name and role */
@@ -149,8 +153,8 @@ import { demoPresidentWord as word } from "../data/asso-sections";
     /* The opening guillemet comes back inside the text column on narrow screens */
     .president-quote blockquote p > .quote-mark:first-child {
       position: static;
-      margin-inline-end: .15em;
-      vertical-align: -.12em;
+      margin-inline-end: .04em;
+      vertical-align: -.5em;
     }
   }
 </style>
