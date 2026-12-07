@@ -65,15 +65,17 @@ import { demoPresidentWord as word } from "../data/asso-sections";
     margin: 0;
   }
 
-  /* The word itself, in the display face (Marcellus) and set large; olive curly quotation marks open and close it,
+  /* The word itself, in Palatino and set large; olive curly quotation marks open and close it,
      the opening one hanging into the margin so the text keeps a straight left edge */
   .president-quote blockquote p {
     position: relative;
     max-inline-size: 44ch;
-    font-family: var(--f-display);
+    /* Palatino, installed on Apple devices and Windows (Palatino Linotype); Book Antiqua and the free
+       Pagella and Palladio clones follow, then Georgia. Old-style figures for the dates and numbers. */
+    font-family: "Palatino", "Palatino Linotype", "Book Antiqua", "TeX Gyre Pagella", "URW Palladio L", Georgia, serif;
     font-size: clamp(1.25rem, calc(1.1rem + .6vw), 1.6rem);
+    font-variant-numeric: oldstyle-nums proportional-nums;
     line-height: 1.55;
-    letter-spacing: .005em;
     color: var(--on-green);
     text-wrap: pretty;
   }
