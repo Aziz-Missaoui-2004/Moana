@@ -23,9 +23,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         ))}
       </ul>
 
-      <p class="poles-join">
-        Envie de rejoindre un pôle ? <a href={`${base}/contact/`}>Écrire au bureau</a>
-      </p>
+      <div class="poles-join">
+        <p>Envie de rejoindre un pôle&#8239;?</p>
+        <a class="poles-join-button" href={`${base}/contact/`}>
+          Écrire au bureau
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg>
+        </a>
+      </div>
       <p class="demo-note">Pôles et descriptions de démonstration, à confirmer avec le bureau.</p>
     </div>
     <SectionWave fill="var(--bg)" />
@@ -114,35 +118,72 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     text-wrap: pretty;
   }
 
+  /* The invitation: a short question, then a cream pill button, the site's main action shape on green */
   .poles-join {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
     margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
     text-align: center;
-    font-size: 1.1rem;
   }
 
-  .poles-join a {
+  .poles-join p {
+    font-family: var(--f-display);
+    font-size: clamp(1.25rem, calc(1.05rem + .6vw), 1.55rem);
+    color: var(--on-green);
+  }
+
+  .poles-join-button {
     display: inline-flex;
     align-items: center;
-    min-block-size: calc(44px / var(--site-scale, 1));
-    margin-inline-start: .35rem;
-    color: var(--on-green);
+    gap: .55rem;
+    min-block-size: calc(48px / var(--site-scale, 1));
+    padding-inline: 1.6rem 1.25rem;
+    border: 1px solid var(--on-green);
+    border-radius: 999px;
+    background: var(--on-green);
+    color: var(--green);
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: .25em;
+    text-decoration: none;
+    box-shadow: 0 6px 18px color-mix(in srgb, black 22%, transparent);
+    transition: background-color .2s ease, box-shadow .2s ease;
   }
 
-  .poles-join a:hover {
-    text-decoration-color: var(--olive);
+  .poles-join-button svg {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: translate .2s ease;
   }
 
-  .poles-join a:focus-visible {
+  /* Hover: the pill lightens to paper and the chevron steps forward, as on « Voir tous les événements » */
+  .poles-join-button:hover {
+    background: var(--paper);
+    box-shadow: 0 8px 22px color-mix(in srgb, black 28%, transparent);
+  }
+
+  .poles-join-button:hover svg {
+    translate: .25rem 0;
+  }
+
+  .poles-join-button:focus-visible {
     outline: 2px solid var(--olive);
     outline-offset: 3px;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .poles-join-button,
+    .poles-join-button svg {
+      transition: none;
+    }
+  }
+
   .asso-poles .demo-note {
-    margin-block-start: .5rem;
+    margin-block-start: 1.5rem;
     color: color-mix(in srgb, var(--on-green) 65%, transparent);
     font-size: .85rem;
     text-align: center;
