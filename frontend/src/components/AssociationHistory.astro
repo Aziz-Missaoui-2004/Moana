@@ -1,0 +1,254 @@
+---
+import SectionWave from "./SectionWave.astro";
+import { demoHistory } from "../data/asso-sections";
+
+// The timeline runs along a wave, like the waves of the logo. In a 1000 by 80 box the wave
+// y = 40 + 24 sin(2πx / 400) peaks at x = 100, 500, 900 (low) and 300, 700 (high), the centres of five
+// equal columns: each milestone sits on a crest, its text above high crests and below low ones.
+const WIDTH = 1000;
+const HEIGHT = 80;
+const waveY = (x: number) => HEIGHT / 2 + 24 * Math.sin((2 * Math.PI * x) / 400);
+const points = Array.from({ length: 201 }, (_, index) => {
+  const x = (index / 200) * WIDTH;
+  return `${x.toFixed(1)},${waveY(x).toFixed(2)}`;
+});
+const path = `M${points.join(" L")}`;
+// Newest first: the latest milestone opens the timeline (top on phones, left on computers) and the
+// founding closes it.
+const milestones = [...demoHistory].reverse();
+const columns = milestones.length;
+const markers = milestones.map((_, index) => {
+  const x = ((index + 0.5) / columns) * WIDTH;
+  return {
+    left: (x / WIDTH) * 100,
+    top: (waveY(x) / HEIGHT) * 100,
+    above: waveY(x) < HEIGHT / 2,
+    latest: index === 0,
+  };
+});
+---
+
+{milestones.length > 0 && (
+  <section class="asso-history wave-edge" id="histoire" aria-labelledby="history-title">
+    <div class="in">
+      <div class="history-head">
+        <h2 id="history-title">Notre histoire</h2>
+        <p>Des soirées d’aujourd’hui à la première réunion, les moments qui ont fait Moana.</p>
+      </div>
+
+      <ol class="history" style={`--columns: ${columns}`}>
+        {milestones.map(({ date, title, summary }, index) => (
+          <li class:list={["milestone", { "milestone-above": markers[index].above, "milestone-latest": markers[index].latest }]} style={`--column: ${index + 1}`}>
+            <p class="milestone-date">{date}</p>
+            <h3>{title}</h3>
+            <p class="milestone-summary">{summary}</p>
+          </li>
+        ))}
+        <li class="history-wave" aria-hidden="true">
+          <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" focusable="false">
+            <path d={path} />
+          </svg>
+          {markers.map(({ left, top, latest }) => (
+            <span class:list={["history-marker", { "history-marker-latest": latest }]} style={`left: ${left}%; top: ${top}%`}>
+              <svg viewBox="-12 -12 24 24" focusable="false">
+                <rect x="-7" y="-7" width="14" height="14" />
+                <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
+              </svg>
+            </span>
+          ))}
+        </li>
+      </ol>
+    </div>
+    <SectionWave fill="var(--green)" />
+  </section>
+)}
+
+<style>
+  .asso-history {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .asso-history .in {
+    padding-block: clamp(4rem, 8vw, 6rem) calc(clamp(4rem, 8vw, 6rem) + 1.25rem);
+  }
+
+  .history-head {
+    display: grid;
+    justify-items: center;
+    gap: .8rem;
+    margin-block-end: clamp(2.5rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .history-head h2 {
+    font-size: clamp(2.1rem, calc(1.6rem + 2vw), 3.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--green);
+  }
+
+  .history-head p {
+    max-inline-size: 40ch;
+    color: var(--muted);
+    font-size: 1.08rem;
+    text-wrap: pretty;
+  }
+
+  /* Desktop: three rows on equal columns. Milestones on high crests sit in the first row, the wave in
+     the second, milestones on low crests in the third, so every text hangs from its own marker. */
+  .history {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    grid-template-rows: auto clamp(4.5rem, 8vw, 6rem) auto;
+    column-gap: clamp(.75rem, 2vw, 1.5rem);
+    max-inline-size: 72rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .milestone {
+    grid-column: var(--column);
+    grid-row: 3;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding-block-start: 1.1rem;
+    text-align: center;
+  }
+
+  .milestone-above {
+    grid-row: 1;
+    align-content: end;
+    padding-block: 0 1.1rem;
+  }
+
+  .milestone-date {
+    font-family: var(--f-display);
+    font-size: 1.05rem;
+    letter-spacing: .02em;
+    color: var(--olive);
+    color: color-mix(in srgb, var(--olive) 70%, var(--green));
+  }
+
+  .milestone h3 {
+    margin-block-start: .25rem;
+    font-size: clamp(1.15rem, calc(1rem + .5vw), 1.4rem);
+    line-height: 1.2;
+    color: var(--green);
+    text-wrap: balance;
+  }
+
+  .milestone-summary {
+    max-inline-size: 24ch;
+    margin-block-start: .45rem;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .history-wave {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .history-wave > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .history-wave path {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Each milestone is marked by the eight-point star of the section headings, on a paper disc */
+  .history-marker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .history-marker svg {
+    inline-size: 1.7rem;
+    block-size: 1.7rem;
+    overflow: visible;
+  }
+
+  .history-marker rect {
+    fill: var(--bg);
+    stroke: var(--olive);
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The most recent milestone gets a filled star */
+  .history-marker-latest rect {
+    fill: var(--olive);
+  }
+
+  /* Phones: one column read from top to bottom, along a straight rule with the same stars */
+  @media (width <= 760px) {
+    .history {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: 2rem;
+      position: relative;
+      padding-inline-start: 2.75rem;
+    }
+
+    .history::before {
+      content: "";
+      position: absolute;
+      inset-block: .6rem 0;
+      inset-inline-start: 1.2rem;
+      border-inline-start: 1.5px solid var(--green);
+    }
+
+    .milestone,
+    .milestone-above {
+      grid-column: 1;
+      grid-row: auto;
+      position: relative;
+      justify-items: start;
+      align-content: start;
+      padding: 0;
+      text-align: start;
+    }
+
+    /* The star moves to the rule, level with the date */
+    .milestone::before {
+      content: "";
+      position: absolute;
+      inset-block-start: .15rem;
+      inset-inline-start: calc(-2.75rem + 1.2rem - .6rem);
+      inline-size: 1.2rem;
+      block-size: 1.2rem;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23efe6d2' stroke='%237f9a3c' stroke-width='2'%3E%3Crect x='-7' y='-7' width='14' height='14'/%3E%3Crect x='-7' y='-7' width='14' height='14' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .milestone-latest::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%237f9a3c' stroke='%237f9a3c' stroke-width='2'%3E%3Crect x='-7' y='-7' width='14' height='14'/%3E%3Crect x='-7' y='-7' width='14' height='14' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .history-wave {
+      display: none;
+    }
+
+    .milestone-summary {
+      max-inline-size: 34ch;
+    }
+  }
+</style>
