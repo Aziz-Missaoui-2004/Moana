@@ -1,0 +1,202 @@
+---
+import SectionWave from "./SectionWave.astro";
+import { demoPoles } from "../data/asso-sections";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+{demoPoles.length > 0 && (
+  <section class="asso-poles wave-edge" id="poles" aria-labelledby="poles-title">
+    <div class="in">
+      <div class="poles-head">
+        <h2 id="poles-title">Nos pôles</h2>
+        <p>Chaque membre peut rejoindre le pôle qui lui ressemble, le temps d’un événement ou de toute l’année.</p>
+      </div>
+
+      <ul class="poles-grid">
+        {demoPoles.map(({ name, arabic, summary }) => (
+          <li class="pole">
+            <p class="pole-arabic ar" lang="ar" dir="rtl" translate="no">{arabic}</p>
+            <h3>{name}</h3>
+            <p class="pole-summary">{summary}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="poles-join">
+        <p>Envie de rejoindre un pôle&#8239;?</p>
+        <a class="poles-join-button" href={`${base}/contact/`}>
+          Écrire au bureau
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg>
+        </a>
+      </div>
+    </div>
+    <SectionWave fill="var(--bg)" />
+  </section>
+)}
+
+<style>
+  /* A deep-green band between the paper "name" section and the beige team section */
+  .asso-poles {
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  .asso-poles .in {
+    padding-block: clamp(4rem, 8vw, 6rem) calc(clamp(4rem, 8vw, 6rem) + 1.25rem);
+  }
+
+  .poles-head {
+    display: grid;
+    justify-items: center;
+    gap: .8rem;
+    margin-block-end: clamp(2.5rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .poles-head h2 {
+    font-size: clamp(2.1rem, calc(1.6rem + 2vw), 3.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--on-green);
+  }
+
+  .poles-head p {
+    max-inline-size: 42ch;
+    color: color-mix(in srgb, var(--on-green) 78%, transparent);
+    font-size: 1.08rem;
+    text-wrap: pretty;
+  }
+
+  /* Four poles in a two-by-two grid, divided by thin cream rules that cross in the middle, like a window;
+     no cards, so each pole reads as a part of one whole */
+  .poles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: 62rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pole {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.25rem, 3vw, 2.5rem);
+    text-align: center;
+    --rule: 1px solid color-mix(in srgb, var(--on-green) 28%, transparent);
+  }
+
+  .pole:nth-child(odd) {
+    border-inline-end: var(--rule);
+  }
+
+  .pole:nth-child(-n + 2) {
+    border-block-end: var(--rule);
+  }
+
+  /* The Arabic name is the display line, in Thuluth; the French name answers it */
+  .pole-arabic {
+    font-size: clamp(2.6rem, calc(1.8rem + 2.6vw), 4rem);
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--olive) 55%, var(--on-green));
+  }
+
+  .pole h3 {
+    margin-block-start: .4rem;
+    font-size: clamp(1.3rem, calc(1.1rem + .6vw), 1.6rem);
+    color: var(--on-green);
+  }
+
+  .pole-summary {
+    max-inline-size: 30ch;
+    margin-block-start: .7rem;
+    color: color-mix(in srgb, var(--on-green) 78%, transparent);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* The invitation: a short question, then a cream pill button, the site's main action shape on green */
+  .poles-join {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .poles-join p {
+    font-family: var(--f-display);
+    font-size: clamp(1.25rem, calc(1.05rem + .6vw), 1.55rem);
+    color: var(--on-green);
+  }
+
+  .poles-join-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-block-size: calc(48px / var(--site-scale, 1));
+    padding-inline: 1.6rem 1.25rem;
+    border: 1px solid var(--on-green);
+    border-radius: 999px;
+    background: var(--on-green);
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 18px color-mix(in srgb, black 22%, transparent);
+    transition: background-color .2s ease, box-shadow .2s ease;
+  }
+
+  .poles-join-button svg {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: translate .2s ease;
+  }
+
+  /* Hover: the pill lightens to paper and the chevron steps forward, as on « Voir tous les événements » */
+  .poles-join-button:hover {
+    background: var(--paper);
+    box-shadow: 0 8px 22px color-mix(in srgb, black 28%, transparent);
+  }
+
+  .poles-join-button:hover svg {
+    translate: .25rem 0;
+  }
+
+  .poles-join-button:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poles-join-button,
+    .poles-join-button svg {
+      transition: none;
+    }
+  }
+
+  /* Phones: one column, the poles separated by horizontal rules */
+  @media (width <= 760px) {
+    .poles-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pole:nth-child(odd) {
+      border-inline-end: 0;
+    }
+
+    .pole:nth-child(-n + 2) {
+      border-block-end: 0;
+    }
+
+    .pole + .pole {
+      border-block-start: var(--rule);
+    }
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { demoPartners, partnerMarks } from "../data/partners";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<SiteLayout title="Nos partenaires — Moana">
+  <header class="hero title-band" id="top">
+    <div class="in">
+      <h1>Nos partenaires</h1>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="partners-page" aria-labelledby="partners-list-title">
+      <div class="in">
+        <h2 id="partners-list-title" class="partners-intro-title">Ils nous accompagnent</h2>
+        <p class="partners-intro">Université, associations, commerces et artistes&#8239;: celles et ceux qui rendent possibles les rencontres de Moana.</p>
+
+        {demoPartners.length > 0 ? (
+          <div class="partners-scroller" role="region" tabindex="0" aria-label="Liste des partenaires, à faire défiler horizontalement">
+            <ul class="partners-cards">
+              {demoPartners.map(({ name, mark }) => (
+                <li class="partner-card" tabindex="0" aria-label={name}>
+                  <svg class="partner-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={partnerMarks[mark]} />
+                  <span class="partner-name" aria-hidden="true">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p class="partners-empty">La liste de nos partenaires arrive bientôt.</p>
+        )}
+
+        <div class="partners-propose" id="proposer">
+          <p>Vous souhaitez soutenir les rencontres de Moana&#8239;?</p>
+          <a class="btn btn-paper" href={`${base}/contact/`}>Proposer un partenariat</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .partners-page {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .partners-page .in {
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .partners-intro-title {
+    font-size: clamp(1.7rem, calc(1.35rem + 1.2vw), 2.3rem);
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .partners-intro {
+    max-inline-size: 52ch;
+    margin-block-start: .6rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* A row of logo cards that scrolls sideways, with a thin deep-green scrollbar 30 px below the cards */
+  .partners-scroller {
+    margin-block-start: clamp(1.75rem, 3.5vw, 2.5rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-block: .5rem 30px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green) color-mix(in srgb, var(--green) 12%, transparent);
+  }
+
+  .partners-scroller:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 4px;
+  }
+
+  .partners-cards {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+    inline-size: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each card: paper, square corners, one solid deep-green rule and a soft shadow, the mark in the middle */
+  .partner-card {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: clamp(10rem, 16vw, 12.5rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: calc(1.5px / var(--site-scale, 1)) solid var(--green);
+    background: var(--surface);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 14%, transparent);
+    color: var(--green);
+    scroll-snap-align: start;
+  }
+
+  .partner-mark {
+    inline-size: 42%;
+    block-size: auto;
+    aspect-ratio: 1;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: opacity .35s ease;
+  }
+
+  /* On hover or focus a see-through deep-green veil rises over the mark, with the name in cream */
+  .partner-name {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--green) 78%, transparent);
+    color: var(--on-green);
+    font-family: var(--f-display);
+    font-size: clamp(1.1rem, calc(1rem + .35vw), 1.3rem);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    translate: 0 .4rem;
+    transition: opacity .35s ease, translate .35s ease;
+  }
+
+  .partner-card:hover .partner-name,
+  .partner-card:focus-visible .partner-name,
+  .partner-card:focus .partner-name {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .partner-card:hover .partner-mark,
+  .partner-card:focus .partner-mark {
+    opacity: .35;
+  }
+
+  .partner-card:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+  }
+
+  .partners-empty {
+    margin-block-start: 1.5rem;
+    color: var(--muted);
+  }
+
+  .partners-propose {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin-block-start: clamp(3rem, 6vw, 4.5rem);
+    text-align: center;
+  }
+
+  .partners-propose p {
+    font-family: var(--f-display);
+    font-size: clamp(1.2rem, calc(1.05rem + .5vw), 1.45rem);
+    color: var(--green);
+  }
+
+  /* Phones: no hover, so each name stays visible on a deep-green band across the bottom of its card,
+     and the mark moves up to leave it room */
+  @media (width <= 760px) {
+    .partner-card {
+      place-items: start center;
+      align-content: center;
+      padding-block-end: 2.6rem;
+    }
+
+    .partner-name,
+    .partner-card:hover .partner-name,
+    .partner-card:focus .partner-name {
+      inset: auto 0 0;
+      min-block-size: 2.6rem;
+      padding: .45rem .6rem;
+      background: color-mix(in srgb, var(--green) 88%, transparent);
+      font-size: .95rem;
+      opacity: 1;
+      translate: none;
+    }
+
+    .partner-card:hover .partner-mark,
+    .partner-card:focus .partner-mark {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-name,
+    .partner-mark {
+      transition: none;
+    }
+
+    .partner-name {
+      translate: none;
+    }
+  }
+</style>
