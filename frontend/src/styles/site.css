@@ -240,11 +240,6 @@ section .in{padding-block:4.5rem}
 .symbol p{color:var(--muted);font-size:.96rem}
 
 /* Values */
-.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
-.value{display:grid;gap:.6rem;align-content:start}
-.leaf{width:2.4rem;height:2.4rem;color:var(--olive)}
-.value h3{font-size:1.3rem}
-.value p{color:var(--muted)}
 
 /* Events */
 .events-band{background:var(--green);color:var(--on-green)}
@@ -284,7 +279,7 @@ details p{margin-top:.6rem;color:var(--muted)}
   .head h2{font-size:calc(clamp(1.8rem, 4.2vw, 2.7rem) - .05rem)}
   .hero-grid,.name-grid{grid-template-columns:1fr}
   .logo-big{width:min(58%,12rem)}
-  .values,.events{grid-template-columns:1fr}
+  .events{grid-template-columns:1fr}
   section .join{padding-block-end:4rem}
   .membership-action{display:flex;inline-size:min(100%,17rem);margin-block-start:2rem;margin-inline:auto;justify-content:center;text-align:center}
 }
