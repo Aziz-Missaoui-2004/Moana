@@ -4,12 +4,14 @@
 // Decorative: the member's name is written next to it.
 interface Props {
   class?: string;
+  /** "slice" fills the frame (cards); "meet" keeps the bust whole at the bottom of a taller frame (portrait). */
+  fit?: "slice" | "meet";
 }
 
-const { class: className } = Astro.props;
+const { class: className, fit = "slice" } = Astro.props;
 ---
 
-<svg class:list={["member-avatar", className]} viewBox="0 0 100 75" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<svg class:list={["member-avatar", className]} viewBox="0 0 100 75" preserveAspectRatio={`xMidYMax ${fit}`} style="background: var(--beige-strong)" aria-hidden="true" focusable="false">
   <rect width="100" height="75" fill="var(--beige-strong)" />
   <circle cx="50" cy="34" r="11" fill="var(--green-2)" />
   <path d="M28 75 A22 20 0 0 1 72 75 Z" fill="var(--green-2)" />

@@ -34,15 +34,3 @@ export const joinPhoto = showReviewContent ? {
   note: "Photo de démonstration",
 } : undefined;
 
-// Fictional partner logos for the scrolling band. Invented names and marks, shown only in review mode
-// until the board confirms real partners and their permission to use each logo.
-export type PartnerMark = "star" | "arch" | "circle" | "diamond" | "waves" | "triangle";
-
-export const demoPartners = showReviewContent ? [
-  { name: "Dar Zitoun", mark: "arch" as PartnerMark },
-  { name: "Ciné Sable", mark: "triangle" as PartnerMark },
-  { name: "Atlas Livres", mark: "circle" as PartnerMark },
-  { name: "Café Qahwa", mark: "waves" as PartnerMark },
-  { name: "Maison Yasmine", mark: "star" as PartnerMark },
-  { name: "Nour & Co", mark: "diamond" as PartnerMark },
-] : [];

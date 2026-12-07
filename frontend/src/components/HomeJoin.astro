@@ -3,12 +3,13 @@ import { Image } from "astro:assets";
 import ArchFrame from "./ArchFrame.astro";
 import SectionWave from "./SectionWave.astro";
 import { horseshoe } from "../data/arches";
-import { demoPartners, joinPhoto } from "../data/home-sections";
+import { joinPhoto } from "../data/home-sections";
+import { demoPartners } from "../data/partners";
 
 // The partners band follows on the same ground; without it, the section meets the green footer through a wave.
 const partnersFollow = demoPartners.length > 0;
 
-const helloAsso = "https://www.helloasso.com/associations/moana";
+const helloAsso = "https://www.helloasso.com/associations/moana/adhesions/moana";
 ---
 
 <section id="adherer" class:list={["home-join", { "wave-edge": !partnersFollow }]} aria-labelledby="join-title">

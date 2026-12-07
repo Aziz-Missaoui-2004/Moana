@@ -1,15 +1,5 @@
 ---
-import { demoPartners, type PartnerMark } from "../data/home-sections";
-
-// Simple marks drawn for the fictional logos, in a 24-unit box, stroked in the band's cream.
-const marks: Record<PartnerMark, string> = {
-  star: `<rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>`,
-  arch: `<path d="M5 21 V11 A7 7 0 0 1 19 11 V21 Z"/>`,
-  circle: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>`,
-  diamond: `<path d="M12 3 L21 12 L12 21 L3 12 Z"/><path d="M12 8 L16 12 L12 16 L8 12 Z"/>`,
-  waves: `<path d="M3 9 q3 -3 6 0 t6 0 t6 0"/><path d="M3 15 q3 -3 6 0 t6 0 t6 0"/>`,
-  triangle: `<path d="M12 4 L21 20 H3 Z"/>`,
-};
+import { demoPartners, partnerMarks as marks } from "../data/partners";
 ---
 
 {demoPartners.length > 0 && (
