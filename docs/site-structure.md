@@ -4,7 +4,7 @@
 
 - **Retour à l’accueil.** Le logo en haut à gauche mène à l’accueil depuis chaque page.
 - **Accueil et L’association.** Deux pages distinctes. L’accueil présente brièvement MOANA et oriente vers ses activités. L’association développe sa mission, son identité et les personnes qui la font vivre.
-- **Pied de page commun.** Toutes les pages publiques affichent le même pied de page, avec le même contenu et les mêmes liens. Il est intégré au layout public sous forme d’un composant Astro partagé. Le lien « Faire un don » ouvre le formulaire HelloAsso. « Proposer un partenariat » ouvre le profil Instagram de MOANA tant que le formulaire dédié est en préparation.
+- **Pied de page commun.** Toutes les pages publiques affichent le même pied de page, avec le même contenu et les mêmes liens. Il est intégré au layout public sous forme d’un composant Astro partagé. Le lien « Faire un don » ouvre le formulaire HelloAsso. « Proposer un partenariat » mène à la section du même nom de la page Partenaires.
 - **Équipe et partenaires.** « Notre équipe » et « Partenaires » sont deux sections de présentation de l’association.
 - **Première lecture.** Chaque section montre d’abord l’information qui aide à comprendre ou qui donne envie d’en savoir plus. Utiliser un titre précis, une introduction courte si utile et un lien explicite si une suite existe.
 
@@ -73,21 +73,19 @@ Proposition de décembre 2026, à valider avec le bureau. Elle précise le table
 
 1. **Mission.** Titre « La culture arabe sur le campus », la mention « Fondée par Aisha », une phrase sur la création de Moana à l’UGA en 2023 et le logo à droite, selon la [composition de la section](../design/DESIGN.md#la-culture-arabe-sur-le-campus). Les trois valeurs (Transmettre, Rassembler, S’entraider) sont retirées.
 2. **Le nom et les symboles.** Section existante : مُعاوَنة, l’olivier, les vagues.
-3. **Le mot de la présidente.** Placée après « Le nom et les symboles ». Texte de 60 à 80 mots écrit par elle, entre guillemets à gauche, signé du prénom, du nom, du rôle et de l’année ; son portrait à droite, selon la [composition de la section](../design/DESIGN.md#le-mot-de-la-présidente). Une seule voix : les autres membres s’expriment par la phrase personnelle de leur carte. Prototypée en aperçu de revue avec un texte de démonstration signé « Membre 1 ».
-4. **Le bureau.** Titre « Rencontrez l’équipe ». Une carte rectangulaire par membre : photo sur la moitié haute, prénom, puis rôle. Sans photo autorisée, un portrait neutre remplace la photo. Les cartes défilent en bande, selon la [composition du bureau](../design/DESIGN.md#rencontrez-léquipe). Prototypée en aperçu de revue avec « Membre 1 » à « Membre 7 ». Fiche à remplir : [fiche membre](../templates/member.md) ; les études et la phrase personnelle restent à placer.
-5. **Notre histoire.** Placée juste après « Le nom et les symboles ». Frise des dates clés, de la plus récente à la fondation, selon la [composition de la frise](../design/DESIGN.md#notre-histoire). Seule la fondation par Aisha en 2023 est réelle (le 5 décembre 2023 reste à confirmer) ; les quatre autres étapes sont de démonstration en aperçu de revue.
-6. **Nos pôles.** Placée entre « Le nom et les symboles » et l’équipe. Chaque pôle avec son nom arabe, son nom français et une phrase sur son rôle, puis un lien « Écrire au bureau » pour en rejoindre un, selon la [composition des pôles](../design/DESIGN.md#nos-pôles). Prototypée en aperçu de revue avec Musique et Événementiel (cités par Aziz, à confirmer) et deux pôles fictifs, Cinéma et Communication.
-7. **Partenaires.** Logo et nature concrète de chaque collaboration confirmée.
-8. **S’impliquer.** Trois portes : adhérer, être bénévole ponctuel, proposer un événement.
+3. **Le mot de la présidente.** Texte de 60 à 80 mots écrit par elle, entre guillemets à gauche, signé du prénom, du nom, du rôle et de l’année ; son portrait à droite, selon la [composition de la section](../design/DESIGN.md#le-mot-de-la-présidente). Prototypée en aperçu de revue avec un texte de démonstration signé « Membre 1 ».
+4. **Notre histoire.** Frise des dates clés, de la plus récente à la fondation, selon la [composition de la frise](../design/DESIGN.md#notre-histoire). Seule la fondation par Aisha en 2023 est réelle (le 5 décembre 2023 reste à confirmer) ; les quatre autres étapes sont de démonstration en aperçu de revue.
+5. **Nos pôles.** Chaque pôle avec son nom arabe, son nom français et une phrase sur son rôle, puis un lien « Écrire au bureau » pour en rejoindre un, selon la [composition des pôles](../design/DESIGN.md#nos-pôles). Prototypée en aperçu de revue avec Musique et Événementiel (cités par Aziz, à confirmer) et deux pôles fictifs, Cinéma et Communication.
+6. **Le bureau.** Titre « Rencontrez l’équipe ». Une carte rectangulaire par membre : photo sur la moitié haute, prénom, puis rôle. Sans photo autorisée, un portrait neutre remplace la photo. Les cartes défilent en bande, selon la [composition du bureau](../design/DESIGN.md#rencontrez-léquipe). Prototypée en aperçu de revue avec « Membre 1 » à « Membre 7 ». Fiche à remplir : [fiche membre](../templates/member.md).
 
-À écarter : témoignages anonymes ou réécrits, compteurs de chiffres animés, logos sans collaboration réelle.
+Écartés : une section Partenaires, qui a sa propre page et une bande sur l’accueil ; une section « S’impliquer », remplacée par le bouton « Écrire au bureau » des pôles ; une phrase personnelle par membre sur les cartes de l’équipe, pas utile pour le moment ; les témoignages anonymes ou réécrits, les compteurs de chiffres animés et les logos sans collaboration réelle.
 
 
 Les informations et validations attendues pour les deux pages sont suivies dans [Préparer le site avec le bureau](bureau-site.md).
 
 ## Navigation
 
-Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/`, « Galerie » ouvre `/galerie`, « Nos partenaires » ouvre `/partenaires`, « Contact » ouvre `/contact/` et « Adhérer » ouvre la page HelloAsso de MOANA, en attendant une page d’adhésion sur le site.
+Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/`, « Galerie » ouvre `/galerie`, « Nos partenaires » ouvre `/partenaires`, « Contact » ouvre `/contact/` et « Adhérer » ouvre directement le formulaire d’adhésion HelloAsso de MOANA (`/associations/moana/adhesions/moana`), comme le bouton « Adhérer sur HelloAsso » de l’accueil.
 
 La [note sur Assas Monde Arabe](../design/references/assas-navigation.md) conserve la comparaison et les propositions initiales.
 
