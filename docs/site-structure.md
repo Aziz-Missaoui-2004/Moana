@@ -71,7 +71,7 @@ Les exemples de contenu et les liens de suite sont des pistes. L’ordre exact e
 
 Proposition de décembre 2026, à valider avec le bureau. Elle précise le tableau ci-dessus.
 
-1. **Mission.** Section existante.
+1. **Mission.** Titre « La culture arabe sur le campus », la mention « Fondée par Aisha », une phrase sur la création de Moana à l’UGA en 2023 et le logo à droite, selon la [composition de la section](../design/DESIGN.md#la-culture-arabe-sur-le-campus). Les trois valeurs (Transmettre, Rassembler, S’entraider) sont retirées.
 2. **Le nom et les symboles.** Section existante : مُعاوَنة, l’olivier, les vagues.
 3. **Le mot de la présidente.** Portrait et texte de 60 à 80 mots écrit par elle, signé du prénom, du nom, du rôle et de l’année.
 4. **Le bureau.** Titre « Rencontrez l’équipe ». Une carte par membre : photo ronde, prénom, puis rôle. Sans photo autorisée, une silhouette neutre remplace la photo. Les cartes défilent en bande, selon la [composition du bureau](../design/DESIGN.md#rencontrez-léquipe). Prototypée en aperçu de revue avec « Membre 1 » à « Membre 7 ». Fiche à remplir : [fiche membre](../templates/member.md) ; les études et la phrase personnelle restent à placer.
