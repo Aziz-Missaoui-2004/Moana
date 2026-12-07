@@ -106,21 +106,39 @@ const copies = [0, 1, 2];
     let focused = false;
     let active = -1;
 
-    const loopWidth = () => list.offsetWidth;
-    const step = () => (cards[1]?.offsetLeft ?? 0) - (cards[0]?.offsetLeft ?? 0) || 1;
-    // The page is zoomed, so pointer distances are converted to the track's own pixels.
-    const scale = () => band.getBoundingClientRect().width / (band.offsetWidth || 1);
-    const centreOf = (card: HTMLElement) => card.offsetLeft + card.offsetWidth / 2;
+    // Layout is measured once, then again only when the band is resized or the fonts load: reading sizes
+    // on every frame would force the browser to recompute the layout 60 times a second.
+    const geometry = { loop: 1, step: 1, width: 1, scale: 1, centres: [] as number[] };
+    const measure = () => {
+      geometry.loop = list.offsetWidth || 1;
+      geometry.step = (cards[1]?.offsetLeft ?? 0) - (cards[0]?.offsetLeft ?? 0) || 1;
+      geometry.width = band.offsetWidth || 1;
+      // The page is zoomed, so pointer distances are converted to the track's own pixels.
+      geometry.scale = band.getBoundingClientRect().width / geometry.width;
+      geometry.centres = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
+    };
+    measure();
+    // After a re-measure, the next frame redraws even if the band has not moved
+    const remeasure = () => {
+      measure();
+      lastX = NaN;
+    };
+    new ResizeObserver(remeasure).observe(band);
+    document.fonts?.ready.then(remeasure);
+
+    const loopWidth = () => geometry.loop;
+    const step = () => geometry.step;
+    const scale = () => geometry.scale;
     const holdThenResume = (now = performance.now()) => {
       resumeAt = now + RESUME_DELAY;
     };
 
     // Signed distance from the middle of the band to the nearest card centre
     const nearestOffset = () => {
-      const middle = band.offsetWidth / 2;
+      const middle = geometry.width / 2;
       let nearest = Infinity;
-      for (const card of cards) {
-        const distance = x + centreOf(card) - middle;
+      for (const centre of geometry.centres) {
+        const distance = x + centre - middle;
         if (Math.abs(distance) < Math.abs(nearest)) nearest = distance;
       }
       return nearest;
@@ -138,8 +156,8 @@ const copies = [0, 1, 2];
     // Moves the band so that member `index` sits in the middle, by the shortest way round.
     const goTo = (index: number) => {
       const width = loopWidth();
-      const card = cards[((index % dots.length) + dots.length) % dots.length];
-      let delta = (band.offsetWidth / 2 - centreOf(card) - x) % width;
+      const centre = geometry.centres[((index % dots.length) + dots.length) % dots.length];
+      let delta = (geometry.width / 2 - centre - x) % width;
       if (delta > width / 2) delta -= width;
       if (delta < -width / 2) delta += width;
       velocity = 0;
@@ -149,10 +167,18 @@ const copies = [0, 1, 2];
       holdThenResume();
     };
 
+    // Last values written, so a style is only touched when it actually changes
+    const lastScale = cards.map(() => "");
+    const lastFill = dots.map(() => -1);
+    const members = cards.map((card) => Number(card.dataset.index));
+    let lastX = NaN;
+    let running = false;
+    let frameId = 0;
+
     const frame = (now: number) => {
       const elapsed = Math.min(now - lastFrame, 64);
       lastFrame = now;
-      const middle = band.offsetWidth / 2;
+      const middle = geometry.width / 2;
       const cardStep = step();
 
       const paused = reducedMotion.matches || focused || hovered;
@@ -205,36 +231,63 @@ const copies = [0, 1, 2];
         if (stepFrom !== null) stepFrom += wrapped - x;
         x = wrapped;
       }
-      track.style.transform = `translateX(${x}px)`;
+      // Nothing moved since the last frame: no style to write
+      if (Math.abs(x - lastX) < 0.01) {
+        frameId = requestAnimationFrame(frame);
+        return;
+      }
+      lastX = x;
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
 
       // Each card grows as it nears the middle and is back to its normal size one card away
       let closest = 0;
       let closestDistance = Infinity;
       const fills = dots.map(() => 0);
       cards.forEach((card, index) => {
-        const distance = Math.abs(x + centreOf(card) - middle);
+        const distance = Math.abs(x + geometry.centres[index] - middle);
         const nearness = Math.max(0, 1 - distance / cardStep);
         const eased = nearness * nearness * (3 - 2 * nearness);
-        bodies[index].style.transform = `scale(${1 + GROWTH * eased})`;
-        card.toggleAttribute("data-centre", eased > 0.5);
-        const member = Number(card.dataset.index);
+        const scaleValue = eased > 0 ? `scale(${(1 + GROWTH * eased).toFixed(4)})` : "none";
+        if (scaleValue !== lastScale[index]) {
+          bodies[index].style.transform = scaleValue;
+          lastScale[index] = scaleValue;
+          card.toggleAttribute("data-centre", eased > 0.5);
+        }
+        const member = members[index];
         fills[member] = Math.max(fills[member], eased);
         if (distance < closestDistance) {
           closestDistance = distance;
-          closest = Number(card.dataset.index);
+          closest = member;
         }
       });
 
       // The dots follow the band continuously: the bar shrinks on one dot as it stretches on the next
-      dots.forEach((dot, index) => dot.style.setProperty("--fill", fills[index].toFixed(3)));
+      dots.forEach((dot, index) => {
+        if (Math.abs(fills[index] - lastFill[index]) < 0.004) return;
+        lastFill[index] = fills[index];
+        dot.style.setProperty("--fill", fills[index].toFixed(3));
+      });
 
       if (closest !== active) {
         active = closest;
         dots.forEach((dot, index) => index === active ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current"));
       }
 
-      requestAnimationFrame(frame);
+      frameId = requestAnimationFrame(frame);
     };
+
+    // The band only runs while it is on screen; off screen it costs nothing
+    const start = () => {
+      if (running) return;
+      running = true;
+      lastFrame = performance.now();
+      frameId = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frameId);
+    };
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { rootMargin: "100px 0px" }).observe(band);
 
     band.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -302,8 +355,7 @@ const copies = [0, 1, 2];
     band.addEventListener("focusout", () => { focused = false; holdThenResume(); });
 
     // Start with the first member in the middle
-    x = band.offsetWidth / 2 - centreOf(cards[0]);
-    requestAnimationFrame(frame);
+    x = geometry.width / 2 - geometry.centres[0];
   });
 </script>
 
@@ -367,9 +419,11 @@ const copies = [0, 1, 2];
     outline-offset: -2px;
   }
 
+  /* The track and the cards move on their own compositor layers, so the browser only recomposes them */
   .bureau-track {
     display: flex;
     inline-size: max-content;
+    will-change: transform;
   }
 
   .bureau-list {
@@ -419,6 +473,7 @@ const copies = [0, 1, 2];
     text-align: center;
     transform-origin: center;
     transition: box-shadow .4s ease;
+    will-change: transform;
   }
 
   .member-card[data-centre] .member-card-body {
@@ -493,12 +548,14 @@ const copies = [0, 1, 2];
     gap: .15rem;
   }
 
-  /* --fill goes from 0 (a dot) to 1 (the bar), set on every frame from the card's distance to the middle */
+  /* --fill goes from 0 (a dot) to 1 (the bar), set on every frame from the card's distance to the middle.
+     Each button keeps a fixed width and the bar is drawn by clipping a full-length pill, so the frame
+     only repaints the dots instead of recomputing the page layout. */
   .bureau-dot {
     --fill: 0;
     display: grid;
     place-items: center;
-    inline-size: calc(1.5rem + .75rem * var(--fill));
+    inline-size: 1.85rem;
     block-size: 2.75rem;
     padding: 0;
     border: 0;
@@ -508,14 +565,15 @@ const copies = [0, 1, 2];
 
   .bureau-dot::before {
     content: "";
-    inline-size: calc(7px + (1.4rem - 7px) * var(--fill));
+    inline-size: 1.4rem;
     block-size: 7px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--green) calc(30% + 70% * var(--fill)), transparent);
+    clip-path: inset(0 calc((1 - var(--fill)) * (0.7rem - 3.5px)) round 999px);
   }
 
   /* Without the script, the first member's dot is the bar */
-  .bureau-dots:not(:has(.bureau-dot[style]))  .bureau-dot[aria-current="true"] {
+  .bureau-dots:not(:has(.bureau-dot[style])) .bureau-dot[aria-current="true"] {
     --fill: 1;
   }
 
