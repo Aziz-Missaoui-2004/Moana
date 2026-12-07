@@ -37,3 +37,19 @@ export const demoPoles: Pole[] = showReviewContent ? [
   { name: "Cinéma", arabic: "سينما", summary: "Choisit les films du monde arabe et anime la discussion après chaque projection." },
   { name: "Communication", arabic: "تواصل", summary: "Raconte la vie de l’asso : affiches, réseaux sociaux et photos des soirées." },
 ] : [];
+
+export type Milestone = {
+  date: string;
+  title: string;
+  summary: string;
+};
+
+// Only the founding is real (Aisha, 2023; the day comes from a secondary directory and is still to confirm).
+// The other milestones are invented for the layout until the board supplies the dates.
+export const demoHistory: Milestone[] = showReviewContent ? [
+  { date: "Décembre 2023", title: "Moana voit le jour", summary: "Aisha et quelques étudiantes et étudiants de l’UGA fondent l’association." },
+  { date: "Printemps 2024", title: "Première projection", summary: "Un film du monde arabe sur grand écran, puis un débat dans la salle." },
+  { date: "Automne 2024", title: "Les premiers ateliers", summary: "Calligraphie, oud et cuisine, en petits groupes." },
+  { date: "Printemps 2025", title: "Moana Got Talent", summary: "La première scène ouverte de l’asso, devant le campus." },
+  { date: "Rentrée 2025", title: "L’asso s’organise", summary: "Les pôles se forment pour porter des rencontres plus nombreuses." },
+] : [];
