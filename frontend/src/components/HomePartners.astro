@@ -52,9 +52,20 @@ import { demoPartners, partnerMarks as marks } from "../data/partners";
     let focused = false;
     let pushed = false;
 
-    const loopWidth = () => list.offsetWidth;
-    // The page is zoomed, so pointer distances are converted to the track's own pixels.
-    const scale = () => band.getBoundingClientRect().width / (band.offsetWidth || 1);
+    // Sizes are measured on load and on resize only: reading them every frame would force a layout each time.
+    const geometry = { loop: 1, scale: 1 };
+    let lastX = NaN;
+    const measure = () => {
+      geometry.loop = list.offsetWidth || 1;
+      // The page is zoomed, so pointer distances are converted to the track's own pixels.
+      geometry.scale = band.getBoundingClientRect().width / (band.offsetWidth || 1);
+      lastX = NaN;
+    };
+    measure();
+    new ResizeObserver(measure).observe(band);
+    document.fonts?.ready.then(measure);
+    const loopWidth = () => geometry.loop;
+    const scale = () => geometry.scale;
     const holdThenResume = (now = performance.now()) => {
       resumeAt = now + RESUME_DELAY;
       autoFactor = 0;
@@ -82,9 +93,28 @@ import { demoPartners, partnerMarks as marks } from "../data/partners";
 
       const width = loopWidth();
       if (width > 0) x = (((x % width) + width) % width) - width;
-      track.style.transform = `translateX(${x}px)`;
-      requestAnimationFrame(frame);
+      // Only write the position when it has moved
+      if (!(Math.abs(x - lastX) < 0.01)) {
+        lastX = x;
+        track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      }
+      frameId = requestAnimationFrame(frame);
     };
+
+    // The ribbon only runs while it is on screen
+    let running = false;
+    let frameId = 0;
+    const start = () => {
+      if (running) return;
+      running = true;
+      lastFrame = performance.now();
+      frameId = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frameId);
+    };
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), { rootMargin: "100px 0px" }).observe(band);
 
     band.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -140,7 +170,6 @@ import { demoPartners, partnerMarks as marks } from "../data/partners";
     band.addEventListener("focusin", () => { focused = band.matches(":focus-visible"); });
     band.addEventListener("focusout", () => { focused = false; holdThenResume(); });
 
-    requestAnimationFrame(frame);
   });
 </script>
 
@@ -195,6 +224,7 @@ import { demoPartners, partnerMarks as marks } from "../data/partners";
 
   .partners-band[data-ready] .partners-track {
     animation: none;
+    will-change: transform;
   }
 
   .partners-band[data-dragging] {
