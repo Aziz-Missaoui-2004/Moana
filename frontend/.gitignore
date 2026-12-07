@@ -2,5 +2,3 @@ node_modules/
 dist/
 .astro/
 
-# Local-preview-only photo, not cleared for publication
-src/assets/home/team-demo.png
