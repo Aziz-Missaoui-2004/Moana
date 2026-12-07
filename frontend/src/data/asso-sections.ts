@@ -53,3 +53,20 @@ export const demoHistory: Milestone[] = showReviewContent ? [
   { date: "Printemps 2025", title: "Moana Got Talent", summary: "La première scène ouverte de l’asso, devant le campus." },
   { date: "Rentrée 2025", title: "L’asso s’organise", summary: "Les pôles se forment pour porter des rencontres plus nombreuses." },
 ] : [];
+
+export type PresidentWord = {
+  text: string;
+  name: string;
+  role: string;
+  year: string;
+  /** A portrait she agreed to publish; without one, the shared silhouette is shown. */
+  photo?: ImageMetadata;
+};
+
+// Placeholder written for the layout: the president writes her own 60 to 80 words and signs them.
+export const demoPresidentWord: PresidentWord | undefined = showReviewContent ? {
+  text: "Moana est née d’une envie simple : partager ce que la culture arabe a de plus vivant, sans qu’il faille parler arabe pour en profiter. Chaque soirée, chaque atelier, chaque projection est préparé par des étudiantes et des étudiants qui donnent de leur temps. Si tu viens une fois, tu reviendras sûrement. Et si tu as une idée, la porte du bureau est ouverte.",
+  name: "Membre 1",
+  role: "Présidente de Moana",
+  year: "2025-2026",
+} : undefined;
