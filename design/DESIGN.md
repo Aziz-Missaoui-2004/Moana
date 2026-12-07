@@ -206,7 +206,7 @@ Sur la fiche, montrer le titre, la date, le lieu, les modalités et l’action d
 
 Pour construire « L’association », suivre les [sections actées](../docs/site-structure.md) et reprendre les formes de l’accueil. La page pourra utiliser une colonne de lecture pour la mission et des bandes éditoriales courtes pour l’équipe et les partenaires. L’[essai archivé](references/association-draft/about.html) reste consultable pour comparer la composition.
 
-#### Rencontrez le bureau
+#### Rencontrez l’équipe
 
 Section `AssociationBureau` de `/asso`, après « Le nom et les symboles », sur fond beige avec grain, fermée par une vague vers le pied de page. Titre et phrase centrés, puis une bande pleine largeur de cartes. Chaque carte reprend le panneau des chiffres : fond papier, angles droits, filet de 1,5 px vert profond, ombre douce. Elle porte au centre une photo ronde, puis le prénom en titre vert profond et le rôle en texte secondaire. Sans photo autorisée, la silhouette `MemberAvatar` la remplace : disque crème soutenu cerclé de vert profond, tête et épaules en vert secondaire.
 
