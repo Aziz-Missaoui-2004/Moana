@@ -206,6 +206,10 @@ Sur la fiche, montrer le titre, la date, le lieu, les modalités et l’action d
 
 Pour construire « L’association », suivre les [sections actées](../docs/site-structure.md) et reprendre les formes de l’accueil. La page pourra utiliser une colonne de lecture pour la mission et des bandes éditoriales courtes pour l’équipe et les partenaires. L’[essai archivé](references/association-draft/about.html) reste consultable pour comparer la composition.
 
+#### La culture arabe sur le campus
+
+Première section de `/asso` (`AssociationMission`), sur fond beige avec grain. Pas de liste de valeurs à pictogrammes : un titre, une signature, une phrase, et le logo. À gauche, le titre vert profond en gras, de 2,5 à 4,2 rem, sur 13 caractères de large au plus. Dessous, « Fondée par Aisha » se lit comme une signature : un filet olive de 2,5 rem puis le nom dans la police d'affichage, en vert secondaire. Puis la phrase d'introduction, en encre, de 1,1 à 1,25 rem sur 34 caractères au plus, sous un filet vert profond à 22 %. À droite, le logo forme un sceau : médaillon rond avec une ombre douce, cerclé d'un filet vert profond de 1,5 px puis d'un second anneau fin plus pâle. Texte et sceau sont centrés verticalement. Jusqu'à 760 px, une seule colonne centrée : le titre, la signature encadrée de deux filets olive, la phrase, puis le sceau à 72 % de la largeur et 15 rem au plus.
+
 #### Rencontrez l’équipe
 
 Section `AssociationBureau` de `/asso`, après « Le nom et les symboles », sur fond beige avec grain, fermée par une vague vers le pied de page. Titre et phrase centrés, puis une bande pleine largeur de cartes. Chaque carte reprend le panneau des chiffres : fond papier, angles droits, filet de 1,5 px vert profond, ombre douce. Elle porte au centre une photo ronde, puis le prénom en titre vert profond et le rôle en texte secondaire. Sans photo autorisée, la silhouette `MemberAvatar` la remplace : disque crème soutenu cerclé de vert profond, tête et épaules en vert secondaire.

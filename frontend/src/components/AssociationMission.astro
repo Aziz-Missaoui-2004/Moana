@@ -1,30 +1,129 @@
 ---
 import SectionWave from "./SectionWave.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<section id="asso" class="wave-edge">
-  <div class="in">
-    <div class="head">
-      <h2>La culture arabe sur le campus</h2>
-      <p>Des étudiantes et étudiants de l’UGA ont créé Moana en 2023 pour faire découvrir la culture arabe sur le campus. Nos activités sont ouvertes à tout le monde, que tu parles arabe ou non.</p>
+<section id="asso" class="mission wave-edge" aria-labelledby="mission-title">
+  <div class="in mission-grid">
+    <div class="mission-text">
+      <h2 id="mission-title">La culture arabe sur le campus</h2>
+      <p class="mission-founder">Fondée par Aisha</p>
+      <p class="mission-lede">Des étudiantes et étudiants de l’UGA ont créé Moana en 2023 pour faire découvrir la culture arabe sur le campus.</p>
     </div>
-    <div class="values">
-      <div class="value">
-        <svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M33 5C19 5 8 13 8 25c0 3 1 6 2 8l-4 4 2 2 4-4c2 1 5 2 8 2 12 0 18-12 13-32zM14 30c4-8 9-13 16-18-6 6-10 11-14 19z"/></svg>
-        <h3>Transmettre</h3>
-        <p>Faire connaître l'histoire, les arts, la langue et les traditions des pays arabes, dans toute leur diversité.</p>
-      </div>
-      <div class="value">
-        <svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M33 5C19 5 8 13 8 25c0 3 1 6 2 8l-4 4 2 2 4-4c2 1 5 2 8 2 12 0 18-12 13-32zM14 30c4-8 9-13 16-18-6 6-10 11-14 19z"/></svg>
-        <h3>Rassembler</h3>
-        <p>Se rencontrer lors d’ateliers, de projections et de sorties, sur le campus et en dehors.</p>
-      </div>
-      <div class="value">
-        <svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M33 5C19 5 8 13 8 25c0 3 1 6 2 8l-4 4 2 2 4-4c2 1 5 2 8 2 12 0 18-12 13-32zM14 30c4-8 9-13 16-18-6 6-10 11-14 19z"/></svg>
-        <h3>S'entraider</h3>
-        <p>Partager ses idées et s’entraider pour organiser les activités de l’asso.</p>
-      </div>
+    <div class="mission-seal">
+      <img src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues" width="480" height="480" loading="lazy">
     </div>
   </div>
   <SectionWave fill="var(--surface)" />
 </section>
+
+<style>
+  .mission {
+    background: var(--paper-grain) var(--bg);
+  }
+
+  .mission .in {
+    padding-block: clamp(4rem, 8vw, 6.5rem) calc(clamp(4rem, 8vw, 6.5rem) + 1.25rem);
+  }
+
+  /* Text on the left, the logo as a seal on the right, both centred on the same line */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+    align-items: center;
+  }
+
+  .mission-text {
+    display: grid;
+    justify-items: start;
+  }
+
+  .mission-text h2 {
+    max-inline-size: 13ch;
+    font-size: clamp(2.5rem, calc(1.7rem + 3vw), 4.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.015em;
+    color: var(--green);
+    text-wrap: balance;
+  }
+
+  /* The founder's credit reads as a signature: a short olive rule, then the name in the display face */
+  .mission-founder {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-block-start: 1.6rem;
+    font-family: var(--f-display);
+    font-size: clamp(1.2rem, calc(1rem + .5vw), 1.45rem);
+    letter-spacing: .01em;
+    color: var(--green-2);
+  }
+
+  .mission-founder::before {
+    content: "";
+    inline-size: 2.5rem;
+    block-size: 1.5px;
+    background: var(--olive);
+  }
+
+  .mission-lede {
+    max-inline-size: 34ch;
+    margin-block-start: 1.6rem;
+    padding-block-start: 1.6rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--green) 22%, transparent);
+    font-size: clamp(1.1rem, calc(1rem + .3vw), 1.25rem);
+    line-height: 1.65;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  /* The logo as a seal: a round medallion with two thin deep-green rings around it */
+  .mission-seal {
+    justify-self: center;
+    inline-size: min(100%, 21rem);
+    padding: clamp(.9rem, 1.6vw, 1.3rem);
+    border: 1.5px solid var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 0 clamp(.6rem, 1.2vw, .9rem) var(--bg), 0 0 0 calc(clamp(.6rem, 1.2vw, .9rem) + 1px) color-mix(in srgb, var(--green) 35%, transparent);
+  }
+
+  .mission-seal img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--green) 28%, transparent);
+  }
+
+  /* Phones: one centred column, the seal under the text */
+  @media (width <= 760px) {
+    .mission-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .mission-text {
+      justify-items: center;
+      text-align: center;
+    }
+
+    .mission-text h2 {
+      margin-inline: auto;
+    }
+
+    .mission-founder::after {
+      content: "";
+      inline-size: 2.5rem;
+      block-size: 1.5px;
+      background: var(--olive);
+    }
+
+    .mission-seal {
+      inline-size: min(72%, 15rem);
+    }
+  }
+</style>
