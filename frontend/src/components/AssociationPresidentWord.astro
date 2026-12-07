@@ -1,0 +1,162 @@
+---
+import { Image } from "astro:assets";
+import MemberAvatar from "./MemberAvatar.astro";
+import SectionWave from "./SectionWave.astro";
+import { demoPresidentWord as word } from "../data/asso-sections";
+---
+
+{word && (
+  <section class="president-word wave-edge" id="mot-presidente" aria-labelledby="president-title">
+    <div class="in president-grid">
+      <figure class="president-quote">
+        <h2 id="president-title">Le mot de la présidente</h2>
+        <blockquote>
+          <p><span class="quote-mark" aria-hidden="true">“</span>{word.text}<span class="quote-mark quote-mark-end" aria-hidden="true">”</span></p>
+        </blockquote>
+        <figcaption>
+          <span class="president-name">{word.name}</span>
+          <span class="president-role">{word.role}, {word.year}</span>
+        </figcaption>
+      </figure>
+      <div class="president-portrait">
+        {word.photo
+          ? <Image class="president-photo" src={word.photo} alt={`Portrait de ${word.name}`} widths={[400, 640, 900]} sizes="(max-width: 760px) 70vw, 24rem" loading="lazy" />
+          : <MemberAvatar class="president-photo" fit="meet" />}
+      </div>
+    </div>
+    <SectionWave fill="var(--bg)" />
+  </section>
+)}
+
+<style>
+  /* A deep-green band: the president's word on the left, her portrait on the right */
+  .president-word {
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  .president-word .in {
+    padding-block: clamp(4rem, 8vw, 6rem) calc(clamp(4rem, 8vw, 6rem) + 1.25rem);
+  }
+
+  .president-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+    max-inline-size: 66rem;
+    margin-inline: auto;
+  }
+
+  .president-quote {
+    display: grid;
+    gap: 1.6rem;
+    margin: 0;
+  }
+
+  .president-quote h2 {
+    font-size: clamp(1.7rem, calc(1.35rem + 1.2vw), 2.3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--on-green);
+  }
+
+  .president-quote blockquote {
+    margin: 0;
+  }
+
+  /* The word itself, in Palatino and set large; olive curly quotation marks open and close it,
+     the opening one hanging into the margin so the text keeps a straight left edge */
+  .president-quote blockquote p {
+    position: relative;
+    max-inline-size: 44ch;
+    /* Palatino, installed on Apple devices and Windows (Palatino Linotype); Book Antiqua and the free
+       Pagella and Palladio clones follow, then Georgia. Old-style figures for the dates and numbers. */
+    font-family: "Palatino", "Palatino Linotype", "Book Antiqua", "TeX Gyre Pagella", "URW Palladio L", Georgia, serif;
+    font-size: clamp(1.25rem, calc(1.1rem + .6vw), 1.6rem);
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    line-height: 1.55;
+    color: var(--on-green);
+    text-wrap: pretty;
+  }
+
+  /* Large curly quotation marks in light olive: the opening one hangs in the margin, beside the first
+     line, so the text keeps a straight left edge; the closing one sits after the last word */
+  .quote-mark {
+    font-family: Georgia, "DejaVu Serif", serif;
+    font-size: 3.6em;
+    font-weight: 700;
+    line-height: 0;
+    color: color-mix(in srgb, var(--olive) 70%, var(--on-green));
+  }
+
+  .president-quote blockquote p > .quote-mark:first-child {
+    position: absolute;
+    inset-inline-end: 100%;
+    inset-block-start: .5em;
+    margin-inline-end: .06em;
+  }
+
+  .quote-mark-end {
+    margin-inline-start: .04em;
+    vertical-align: -.5em;
+  }
+
+  /* Signature: a short olive rule, then her name and role */
+  .president-quote figcaption {
+    display: grid;
+    gap: .2rem;
+    padding-block-start: 1.1rem;
+    border-block-start: 1.5px solid var(--olive);
+    inline-size: fit-content;
+  }
+
+  .president-name {
+    font-family: var(--f-display);
+    font-size: 1.3rem;
+    color: var(--on-green);
+  }
+
+  .president-role {
+    font-size: .95rem;
+    color: color-mix(in srgb, var(--on-green) 75%, transparent);
+  }
+
+  /* Portrait in a cream-ruled frame with the soft shadow of the site's photo frames */
+  .president-portrait {
+    justify-self: center;
+    inline-size: min(100%, 22rem);
+    padding: .6rem;
+    border: calc(1.5px / var(--site-scale, 1)) solid color-mix(in srgb, var(--on-green) 55%, transparent);
+  }
+
+  .president-portrait :global(.president-photo) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    box-shadow: 0 12px 30px color-mix(in srgb, black 30%, transparent);
+  }
+
+  /* Phones: one column, the portrait first so the voice has a face, then the word */
+  @media (width <= 760px) {
+    .president-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .president-portrait {
+      order: -1;
+      inline-size: min(70%, 16rem);
+    }
+
+    /* The opening guillemet comes back inside the text column on narrow screens */
+    .president-quote blockquote p > .quote-mark:first-child {
+      position: static;
+      margin-inline-end: .04em;
+      vertical-align: -.5em;
+    }
+  }
+</style>
