@@ -262,12 +262,29 @@ while (queue.length > 0) {
     from { opacity: 0; }
   }
 
-  /* The arrows flank the photo, close to it, on its vertical middle */
+  /* The photo is centred; the arrows keep a fixed place either side of the widest photo, on the screen's
+     vertical middle, so they never move when a narrower or taller photo is shown */
+  .gallery-lightbox {
+    --photo-max: min(calc(100vw / var(--site-scale, 1) - 12rem), 72rem);
+  }
+
   .lightbox-stage {
     display: grid;
-    grid-template-columns: auto minmax(0, auto) auto;
-    align-items: center;
-    gap: clamp(.75rem, 2vw, 1.5rem);
+    place-items: center;
+  }
+
+  .lightbox-arrow {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  .lightbox-previous {
+    inset-inline-start: calc(50% - var(--photo-max) / 2 - 4.25rem);
+  }
+
+  .lightbox-next {
+    inset-inline-start: calc(50% + var(--photo-max) / 2 + 1.25rem);
   }
 
   .gallery-lightbox figure {
@@ -278,7 +295,7 @@ while (queue.length > 0) {
   }
 
   .gallery-lightbox img {
-    max-inline-size: min(calc(100vw / var(--site-scale, 1) - 12rem), 72rem);
+    max-inline-size: var(--photo-max);
     max-block-size: calc(100dvh / var(--site-scale, 1) - 9rem);
     object-fit: contain;
     opacity: 0;
@@ -431,7 +448,13 @@ while (queue.length > 0) {
       stroke-width: 2;
     }
 
+    .lightbox-arrow {
+      inset-block-start: auto;
+      translate: none;
+    }
+
     .lightbox-previous {
+      inset-inline-start: auto;
       inset-inline-end: calc(50% + .5rem);
     }
 

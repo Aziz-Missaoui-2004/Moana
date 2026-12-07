@@ -432,6 +432,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     color: white;
   }
 
+  /* The tag is under 12 px on a zoomed phone screen: one step larger there */
+  @media (width <= 760px) {
+    .event-row .event .tag {
+      font-size: .82rem;
+    }
+  }
+
   .event-row .event .event-title {
     margin: 0;
     font: 400 1.4rem / 1.15 var(--f-heading);
