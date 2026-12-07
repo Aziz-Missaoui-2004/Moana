@@ -29,10 +29,12 @@ const copies = [0, 1, 2];
               <li class:list={["member-card", { "member-card-lead": lead }]} data-index={index}>
                 <div class="member-card-body">
                   {photo
-                    ? <Image class="member-photo" src={photo} alt="" widths={[160, 320]} sizes="10rem" loading="lazy" />
+                    ? <Image class="member-photo" src={photo} alt="" widths={[320, 480, 640]} sizes="15rem" loading="lazy" />
                     : <MemberAvatar class="member-photo" />}
-                  <p class="member-name">{name}</p>
-                  <p class="member-role">{role}</p>
+                  <div class="member-text">
+                    <p class="member-name">{name}</p>
+                    <p class="member-role">{role}</p>
+                  </div>
                 </div>
               </li>
             ))}
@@ -332,56 +334,50 @@ const copies = [0, 1, 2];
   }
 
   .member-card {
-    --photo: calc(var(--card-width) * .56);
     --card-fill: var(--surface);
-    --inner-rule: color-mix(in srgb, var(--green) 32%, transparent);
     flex: none;
     inline-size: var(--card-width);
   }
 
-  /* Each card is a doorway: a round arch on a straight base, like the arched doors of the home page.
-     The photo sits at the arch's centre, so the arch, its inner rule and the ring around the photo
-     form three concentric circles. */
+  /* A plain rectangular card: square corners, one solid deep-green rule, a soft shadow.
+     The photo fills the top of the card edge to edge; the name and role sit in the lower part. */
   .member-card-body {
     display: grid;
-    justify-items: center;
-    /* Top padding puts the photo's centre on the arch's centre (half the card width from the top) */
-    padding: calc(var(--card-width) / 2 - var(--photo) / 2) 1.25rem 1.7rem;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
     border: 1.5px solid var(--green);
-    /* A heavier base, like a doorway's threshold, grounds the arch */
-    border-block-end-width: 4px;
-    border-radius: calc(var(--card-width) / 2) calc(var(--card-width) / 2) 0 0;
-    /* A second, finer rule follows the arch inside the border, as on the arch frames */
-    outline: 1px solid var(--inner-rule);
-    outline-offset: -7px;
     background: var(--card-fill);
     box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 14%, transparent);
     text-align: center;
-    transform-origin: 50% 60%;
-    transition: box-shadow .4s ease, outline-color .4s ease;
+    transform-origin: center;
+    transition: box-shadow .4s ease;
   }
 
-  /* In the middle, the card's shadow deepens and its inner rule turns olive */
   .member-card[data-centre] .member-card-body {
-    --inner-rule: var(--olive);
     box-shadow: 0 14px 30px color-mix(in srgb, var(--green) 28%, transparent);
   }
 
-  /* Round photo with a thin ring set a few pixels off, concentric with the arch */
+  /* Photo in a 4:3 frame across the full width, framed off from the text by the same solid rule */
   .member-card :global(.member-photo) {
     display: block;
-    inline-size: var(--photo);
+    inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    box-shadow:
-      0 0 0 5px var(--card-fill),
-      0 0 0 6px color-mix(in srgb, var(--green) 45%, transparent);
+    object-position: 50% 25%;
+    border-block-end: 1.5px solid var(--green);
+  }
+
+  /* The lower part is close to the photo's height, so the photo reads as the top half of the card */
+  .member-text {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-block-size: calc(var(--card-width) * .6);
+    padding: 1.25rem 1rem 1.4rem;
   }
 
   .member-name {
-    margin-block-start: 1.35rem;
     font-family: var(--f-heading);
     font-size: 1.3rem;
     font-weight: 700;
@@ -408,16 +404,9 @@ const copies = [0, 1, 2];
     background: var(--olive);
   }
 
-  /* The president's card: the same doorway in a dense golden cream, the ring and inner rule in deep green */
+  /* The president's card: the same card, its lower part in a dense golden cream */
   .member-card-lead {
     --card-fill: color-mix(in srgb, #c9ad7e 62%, var(--paper));
-    --inner-rule: color-mix(in srgb, var(--green) 55%, transparent);
-  }
-
-  .member-card-lead :global(.member-photo) {
-    box-shadow:
-      0 0 0 5px var(--card-fill),
-      0 0 0 6.5px var(--green);
   }
 
   .member-card-lead .member-role {
