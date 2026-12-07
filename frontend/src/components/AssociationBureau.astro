@@ -55,13 +55,30 @@ const copies = [0, 1, 2];
 )}
 
 <script>
-  // The band drifts left without end. It slows as each card reaches the middle, where the card grows,
-  // then picks up speed as the card shrinks back on the other side. It can be pushed by drag, swipe or
-  // horizontal wheel, stepped with the arrow keys or the dots, and it pauses on hover and keyboard focus.
-  const SECONDS_PER_CARD = 3.2;
-  const SLOWEST = 0.3;
+  // The band moves left without end, one member at a time, and the middle acts as a magnet: a card peels
+  // away from it slowly, as if held back, then picks up speed and is pulled into place, with a short
+  // overshoot, where it rests before the next step. By hand the middle card resists being dragged away
+  // and the band snaps to the nearest member when released. Arrow keys and dots also step through the
+  // members; hover and keyboard focus pause the band.
+  const MOVE_MS = 1500;
+  const DWELL_MS = 1700;
   const GROWTH = 0.16;
   const RESUME_DELAY = 1400;
+  // Share of the step spent travelling; the rest is a soft settle past the middle and back
+  const TRAVEL = 0.86;
+  const SETTLE = 0.022;
+
+  // Position along one step (0 to 1) for a progress from 0 to 1. The travel starts held back (the curve is
+  // flattened at the start), then glides into place with no jolt; a slight swing past the middle and back
+  // makes the card look pulled in. Speed is continuous throughout, so the motion stays smooth.
+  const magnet = (progress: number) => {
+    if (progress <= 0) return 0;
+    if (progress >= 1) return 1;
+    const travel = Math.min(1, progress / TRAVEL) ** 1.6;
+    const glide = travel * travel * travel * (travel * (travel * 6 - 15) + 10);
+    const settle = progress > TRAVEL ? Math.sin((Math.PI * (progress - TRAVEL)) / (1 - TRAVEL)) ** 2 : 0;
+    return glide + SETTLE * settle;
+  };
 
   document.querySelectorAll<HTMLElement>("[data-bureau-band]").forEach((band) => {
     const section = band.closest("section")!;
@@ -78,7 +95,10 @@ const copies = [0, 1, 2];
     let target: number | null = null;
     let lastFrame = performance.now();
     let resumeAt = 0;
-    let autoFactor = 1;
+    let dwellUntil = performance.now() + DWELL_MS;
+    let stepFrom: number | null = null;
+    let stepStart = 0;
+    let wheelTimer = 0;
     let dragging = false;
     let lastPointerX = 0;
     let lastPointerTime = 0;
@@ -93,7 +113,26 @@ const copies = [0, 1, 2];
     const centreOf = (card: HTMLElement) => card.offsetLeft + card.offsetWidth / 2;
     const holdThenResume = (now = performance.now()) => {
       resumeAt = now + RESUME_DELAY;
-      autoFactor = 0;
+    };
+
+    // Signed distance from the middle of the band to the nearest card centre
+    const nearestOffset = () => {
+      const middle = band.offsetWidth / 2;
+      let nearest = Infinity;
+      for (const card of cards) {
+        const distance = x + centreOf(card) - middle;
+        if (Math.abs(distance) < Math.abs(nearest)) nearest = distance;
+      }
+      return nearest;
+    };
+
+    // Pulls the nearest card into the middle
+    const snapToNearest = () => {
+      stepFrom = null;
+      velocity = 0;
+      const offset = nearestOffset();
+      if (reducedMotion.matches) x -= offset;
+      else target = x - offset;
     };
 
     // Moves the band so that member `index` sits in the middle, by the shortest way round.
@@ -104,6 +143,7 @@ const copies = [0, 1, 2];
       if (delta > width / 2) delta -= width;
       if (delta < -width / 2) delta += width;
       velocity = 0;
+      stepFrom = null;
       if (reducedMotion.matches) x += delta;
       else target = x + delta;
       holdThenResume();
@@ -115,37 +155,46 @@ const copies = [0, 1, 2];
       const middle = band.offsetWidth / 2;
       const cardStep = step();
 
-      // Distance from the middle to the nearest card centre, before moving
-      let nearest = Infinity;
-      for (const card of cards) {
-        const distance = x + centreOf(card) - middle;
-        if (Math.abs(distance) < Math.abs(nearest)) nearest = distance;
-      }
+      const paused = reducedMotion.matches || focused || hovered;
 
       if (!dragging) {
         if (target !== null) {
+          // The pull of the magnet: fast at first, settling into place
           const remaining = target - x;
-          x += remaining * (1 - Math.pow(0.86, elapsed / 16));
+          x += remaining * (1 - Math.pow(0.88, elapsed / 16));
           if (Math.abs(remaining) < 0.5) {
             x = target;
             target = null;
-            holdThenResume(now);
+            dwellUntil = Math.max(dwellUntil, now + DWELL_MS);
           }
         } else if (velocity !== 0) {
           x += velocity * elapsed;
           velocity *= Math.pow(0.94, elapsed / 16);
-          if (Math.abs(velocity) < 0.02 || reducedMotion.matches) {
-            velocity = 0;
+          // A card passing slowly close to the middle is caught by the magnet
+          const caught = Math.abs(velocity) < 0.45 && Math.abs(nearestOffset()) < cardStep * 0.18;
+          if (caught || Math.abs(velocity) < 0.02 || reducedMotion.matches) {
+            snapToNearest();
             holdThenResume(now);
           }
-        } else if (reducedMotion.matches || focused || hovered || now < resumeAt) {
-          autoFactor = 0;
-        } else {
-          autoFactor = Math.min(1, autoFactor + elapsed / 800);
-          // Slow near the middle so each member can be read, faster between two members
-          const closeness = Math.min(1, Math.abs(nearest) / (cardStep / 2));
-          const ease = SLOWEST + (1 - SLOWEST) * closeness * closeness;
-          x -= (cardStep / (SECONDS_PER_CARD * 1000)) * elapsed * autoFactor * ease * 1.6;
+        } else if (stepFrom !== null) {
+          if (paused) {
+            // Hovering or focusing mid-step lets the nearest card settle in the middle
+            snapToNearest();
+          } else {
+            const progress = (now - stepStart) / MOVE_MS;
+            x = stepFrom - cardStep * magnet(progress);
+            if (progress >= 1) {
+              x = stepFrom - cardStep;
+              stepFrom = null;
+              dwellUntil = now + DWELL_MS;
+            }
+          }
+        } else if (!paused && now >= resumeAt) {
+          if (Math.abs(nearestOffset()) > 0.5) snapToNearest();
+          else if (now >= dwellUntil) {
+            stepFrom = x;
+            stepStart = now;
+          }
         }
       }
 
@@ -153,6 +202,7 @@ const copies = [0, 1, 2];
       if (width > 0) {
         const wrapped = (((x % width) + width) % width) - width;
         if (target !== null) target += wrapped - x;
+        if (stepFrom !== null) stepFrom += wrapped - x;
         x = wrapped;
       }
       track.style.transform = `translateX(${x}px)`;
@@ -191,6 +241,7 @@ const copies = [0, 1, 2];
       dragging = true;
       velocity = 0;
       target = null;
+      stepFrom = null;
       lastPointerX = event.clientX;
       lastPointerTime = event.timeStamp;
       band.setPointerCapture(event.pointerId);
@@ -199,8 +250,11 @@ const copies = [0, 1, 2];
 
     band.addEventListener("pointermove", (event) => {
       if (!dragging) return;
-      const distance = (event.clientX - lastPointerX) / scale();
       const time = Math.max(event.timeStamp - lastPointerTime, 1);
+      // The middle card resists: close to the middle, the band follows the finger at under half its speed
+      const offset = Math.abs(nearestOffset());
+      const hold = 0.45 + 0.55 * Math.min(1, offset / (step() * 0.3)) ** 2;
+      const distance = ((event.clientX - lastPointerX) / scale()) * hold;
       x += distance;
       velocity = 0.8 * (distance / time) + 0.2 * velocity;
       lastPointerX = event.clientX;
@@ -215,7 +269,8 @@ const copies = [0, 1, 2];
       // A pointer that stopped before letting go carries no momentum.
       if (event.timeStamp - lastPointerTime > 80 || reducedMotion.matches) velocity = 0;
       velocity = Math.max(-3, Math.min(3, velocity));
-      if (velocity === 0) holdThenResume();
+      if (velocity === 0) snapToNearest();
+      holdThenResume();
     };
     band.addEventListener("pointerup", endDrag);
     band.addEventListener("pointercancel", endDrag);
@@ -226,7 +281,11 @@ const copies = [0, 1, 2];
       x -= event.deltaX;
       velocity = 0;
       target = null;
+      stepFrom = null;
       holdThenResume();
+      // Once the wheel stops, the nearest card is pulled into the middle
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(snapToNearest, 140);
     }, { passive: false });
 
     band.addEventListener("keydown", (event) => {
