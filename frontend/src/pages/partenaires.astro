@@ -171,6 +171,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     color: var(--green);
   }
 
+  /* Phones: no hover, so each name stays visible on a deep-green band across the bottom of its card,
+     and the mark moves up to leave it room */
+  @media (width <= 760px) {
+    .partner-card {
+      place-items: start center;
+      align-content: center;
+      padding-block-end: 2.6rem;
+    }
+
+    .partner-name,
+    .partner-card:hover .partner-name,
+    .partner-card:focus .partner-name {
+      inset: auto 0 0;
+      min-block-size: 2.6rem;
+      padding: .45rem .6rem;
+      background: color-mix(in srgb, var(--green) 88%, transparent);
+      font-size: .95rem;
+      opacity: 1;
+      translate: none;
+    }
+
+    .partner-card:hover .partner-mark,
+    .partner-card:focus .partner-mark {
+      opacity: 1;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .partner-name,
     .partner-mark {
