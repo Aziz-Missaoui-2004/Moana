@@ -29,10 +29,12 @@ const copies = [0, 1, 2];
               <li class:list={["member-card", { "member-card-lead": lead }]} data-index={index}>
                 <div class="member-card-body">
                   {photo
-                    ? <Image class="member-photo" src={photo} alt="" widths={[160, 320]} sizes="10rem" loading="lazy" />
+                    ? <Image class="member-photo" src={photo} alt="" widths={[320, 480, 640]} sizes="15rem" loading="lazy" />
                     : <MemberAvatar class="member-photo" />}
-                  <p class="member-name">{name}</p>
-                  <p class="member-role">{role}</p>
+                  <div class="member-text">
+                    <p class="member-name">{name}</p>
+                    <p class="member-role">{role}</p>
+                  </div>
                 </div>
               </li>
             ))}
@@ -250,6 +252,8 @@ const copies = [0, 1, 2];
   .asso-bureau {
     --card-width: clamp(12.5rem, 20vw, 15rem);
     --card-gap: clamp(1rem, 2.4vw, 1.75rem);
+    /* The page is zoomed, so the rule is divided by the zoom to land on a crisp 1.5 px */
+    --card-rule: calc(1.5px / var(--site-scale, 1)) solid var(--green);
     padding-block: 4.5rem calc(4rem + 1.25rem);
     background: var(--paper-grain) var(--bg);
   }
@@ -281,6 +285,13 @@ const copies = [0, 1, 2];
   .bureau-band {
     overflow: hidden;
     padding-block: 2.5rem 3rem;
+  }
+
+  /* Phones: wider gaps, so the middle card can grow without touching its neighbours */
+  @media (width <= 760px) {
+    .asso-bureau {
+      --card-gap: 2.25rem;
+    }
   }
 
   /* On a computer the band is cut to five cards around the middle one, its edges fading into the paper */
@@ -332,49 +343,79 @@ const copies = [0, 1, 2];
   }
 
   .member-card {
+    --card-fill: var(--surface);
     flex: none;
     inline-size: var(--card-width);
   }
 
-  /* The card itself, in the figures panel's style: paper, square corners, a thin deep-green rule, a soft shadow */
+  /* A plain rectangular card: square corners, one solid deep-green rule, a soft shadow.
+     The photo fills the top of the card edge to edge; the name and role sit in the lower part. */
   .member-card-body {
     display: grid;
-    justify-items: center;
-    padding: 1.75rem 1.25rem 1.6rem;
-    border: 1.5px solid var(--green);
-    background: var(--surface);
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 16%, transparent);
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: var(--card-rule);
+    background: var(--card-fill);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--green) 14%, transparent);
     text-align: center;
     transform-origin: center;
     transition: box-shadow .4s ease;
   }
 
   .member-card[data-centre] .member-card-body {
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--green) 30%, transparent);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--green) 28%, transparent);
   }
 
+  /* Photo in a 4:3 frame across the full width, framed off from the text by the same solid rule */
   .member-card :global(.member-photo) {
     display: block;
-    inline-size: clamp(7rem, 11vw, 8.5rem);
+    inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 25%;
+    border-block-end: var(--card-rule);
   }
 
-  /* The president's card: the same card in a dense golden cream, with a single fine ring around the photo */
-  .member-card-lead .member-card-body {
-    background: color-mix(in srgb, #c9ad7e 62%, var(--paper));
+  /* The lower part is close to the photo's height, so the photo reads as the top half of the card */
+  .member-text {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-block-size: calc(var(--card-width) * .6);
+    padding: 1.25rem 1rem 1.4rem;
   }
 
-  .member-card-lead :global(.member-photo) {
-    box-shadow:
-      0 0 0 4px color-mix(in srgb, #c9ad7e 62%, var(--paper)),
-      0 0 0 5.5px var(--green);
+  .member-name {
+    font-family: var(--f-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--green);
+    text-wrap: balance;
   }
 
-  .member-card-lead .member-name {
-    margin-block-start: 1.35rem;
+  /* A short olive rule between the name and the role, as under the founder's credit */
+  .member-role {
+    display: grid;
+    justify-items: center;
+    gap: .55rem;
+    margin-block-start: .6rem;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.35;
+  }
+
+  .member-role::before {
+    content: "";
+    inline-size: 1.6rem;
+    block-size: 1.5px;
+    background: var(--olive);
+  }
+
+  /* The president's card: the same card, its lower part in a dense golden cream */
+  .member-card-lead {
+    --card-fill: color-mix(in srgb, #c9ad7e 62%, var(--paper));
   }
 
   .member-card-lead .member-role {
@@ -382,19 +423,8 @@ const copies = [0, 1, 2];
     font-weight: 600;
   }
 
-  .member-name {
-    margin-block-start: 1.1rem;
-    font-family: var(--f-heading);
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--green);
-  }
-
-  .member-role {
-    margin-block-start: .3rem;
-    color: var(--muted);
-    font-size: .95rem;
+  .member-card-lead .member-role::before {
+    background: var(--green);
   }
 
   /* Dots under the band, as on a photo carousel: the current member's dot stretches into a short bar */
