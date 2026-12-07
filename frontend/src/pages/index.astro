@@ -11,7 +11,8 @@ import { demoEvent } from "../data/demo-event";
 import { showReviewContent } from "../data/review-mode";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const teamPhoto = import.meta.env.DEV ? (await import("../assets/home/team-demo.png")).default : undefined;
+// Demo team photo, cleared for publication by the people in it; shown wherever review content is shown.
+const teamPhoto = showReviewContent ? (await import("../assets/home/team-demo.png")).default : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
