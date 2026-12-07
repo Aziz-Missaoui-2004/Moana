@@ -87,7 +87,7 @@ Les informations et validations attendues pour les deux pages sont suivies dans 
 
 ## Navigation
 
-Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/`, « Galerie » ouvre `/galerie` et « Contact » ouvre `/contact/` et « Adhérer » ouvre la page HelloAsso de MOANA, en attendant une page d’adhésion sur le site. Nos partenaires est affiché en attente de sa destination.
+Le logo renvoie à l’accueil. Les entrées suivent cet ordre : « L’asso », « Nos événements », « Galerie », « Nos partenaires », « Contact », « Adhérer ». « Galerie » est le libellé de travail. « L’asso » ouvre `/asso`, « Nos événements » ouvre `/evenements/`, « Galerie » ouvre `/galerie`, « Nos partenaires » ouvre `/partenaires`, « Contact » ouvre `/contact/` et « Adhérer » ouvre la page HelloAsso de MOANA, en attendant une page d’adhésion sur le site.
 
 La [note sur Assas Monde Arabe](../design/references/assas-navigation.md) conserve la comparaison et les propositions initiales.
 
@@ -99,6 +99,10 @@ Le lien « Événements » du header mène à `/evenements/`. La page présente 
 2. **Nos événements.** Une rangée horizontale réunit les événements à venir par date croissante, y compris l’événement mis en avant, puis les événements passés. Seuls les événements illustrés apparaissent. Les cartes passées portent la pastille « Passé ». La rangée affiche les cinq premiers événements. « Voir tous les événements » ouvre la grille complète sur `/evenements/tous/`, avec un groupe par année de la plus récente à la plus ancienne, avec un lien de retour vers la rangée.
 
 Le défilement horizontal reste limité à la rangée, accessible au toucher et au clavier. L’accueil renvoie vers cette page avec son lien « Voir nos événements ». La destination exacte du bouton « Participer » sera définie avec MOANA.
+
+## Page « Partenaires »
+
+MOANA a peu de partenaires déclarés, en dehors de l’Université Grenoble Alpes. La page reste donc simple : le bandeau de titre, « Ils nous accompagnent » avec une phrase d’introduction, une rangée défilante de cartes de logos de tous types (université, associations, commerces, artistes), puis « Proposer un partenariat », qui mène à Contact. Les formes de partenariat (soutien en nature, co-organisation, soutien financier) sont écartées pour le moment. Les partenaires viennent de la même liste que la bande « Ils nous soutiennent » de l’accueil (`data/partners.ts`). En aperçu de revue, ce sont des logos dessinés pour la démonstration, sans mention visible ; seule l’UGA est un vrai partenaire, et son vrai logo ne s’affichera qu’avec son accord. Sans partenaire, la page annonce que la liste arrive.
 
 ## Page « Contact »
 
