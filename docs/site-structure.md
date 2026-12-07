@@ -74,7 +74,7 @@ Proposition de décembre 2026, à valider avec le bureau. Elle précise le table
 1. **Mission.** Section existante.
 2. **Le nom et les symboles.** Section existante : مُعاوَنة, l’olivier, les vagues.
 3. **Le mot de la présidente.** Portrait et texte de 60 à 80 mots écrit par elle, signé du prénom, du nom, du rôle et de l’année.
-4. **Le bureau.** Titre « Rencontrez le bureau ». Une carte par membre : photo ronde, prénom, puis rôle. Sans photo autorisée, une silhouette neutre remplace la photo. Les cartes défilent en bande, selon la [composition du bureau](../design/DESIGN.md#rencontrez-le-bureau). Prototypée en aperçu de revue avec « Membre 1 » à « Membre 7 ». Fiche à remplir : [fiche membre](../templates/member.md) ; les études et la phrase personnelle restent à placer.
+4. **Le bureau.** Titre « Rencontrez l’équipe ». Une carte par membre : photo ronde, prénom, puis rôle. Sans photo autorisée, une silhouette neutre remplace la photo. Les cartes défilent en bande, selon la [composition du bureau](../design/DESIGN.md#rencontrez-léquipe). Prototypée en aperçu de revue avec « Membre 1 » à « Membre 7 ». Fiche à remplir : [fiche membre](../templates/member.md) ; les études et la phrase personnelle restent à placer.
 5. **Notre histoire.** Frise des dates clés : création (5 décembre 2023, à confirmer), premiers événements, temps forts.
 6. **Nos pôles.** Événements, communication, partenariats, trésorerie, avec le rôle de chacun.
 7. **Partenaires.** Logo et nature concrète de chaque collaboration confirmée.
