@@ -1,10 +1,10 @@
 ---
 import SectionWave from "./SectionWave.astro";
-import { demoBureau, demoHistory, demoPoles, demoPresidentWord } from "../data/asso-sections";
+import { bureau, history, poles, presidentWord } from "../lib/content";
 
 // The wave takes the colour of the next band: the president's word (green), the history (beige), the poles (green), the team (beige),
 // otherwise the footer.
-const nextFill = demoPresidentWord ? "var(--green)" : demoHistory.length > 0 ? "var(--bg)" : demoPoles.length > 0 ? "var(--green)" : demoBureau.length > 0 ? "var(--bg)" : "var(--green)";
+const nextFill = presidentWord ? "var(--green)" : history.length > 0 ? "var(--bg)" : poles.length > 0 ? "var(--green)" : bureau.length > 0 ? "var(--bg)" : "var(--green)";
 ---
 
 <section class="name wave-edge" id="nom">

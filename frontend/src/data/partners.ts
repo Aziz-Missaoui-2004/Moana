@@ -1,11 +1,6 @@
-import { showReviewContent } from "./review-mode";
-
-// Partners shown on the home band and the Partenaires page. The marks are drawn for the demo, never the
-// partners' real logos; all but the Université Grenoble Alpes are invented. Shown only in review mode until
-// the board confirms each partner and its permission to use its logo.
+// Marks for the partners listed in src/content/partenaires. They are drawn for the site, never the partners'
+// real logos; the board picks one per partner in the editor.
 export type PartnerMark = "star" | "arch" | "circle" | "diamond" | "waves" | "triangle" | "columns" | "note" | "leaf";
-
-export type Partner = { name: string; mark: PartnerMark };
 
 // Simple marks in a 24-unit box, drawn with a stroke in the current colour.
 export const partnerMarks: Record<PartnerMark, string> = {
@@ -19,15 +14,3 @@ export const partnerMarks: Record<PartnerMark, string> = {
   note: `<path d="M9 18 V6 L19 4 V16"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>`,
   leaf: `<path d="M5 19 C5 10 11 5 19 5 C19 13 14 19 5 19 Z"/><path d="M5 19 L13 11"/>`,
 };
-
-export const demoPartners: Partner[] = showReviewContent ? [
-  { name: "Université Grenoble Alpes", mark: "columns" },
-  { name: "Dar Zitoun", mark: "arch" },
-  { name: "Ciné Sable", mark: "triangle" },
-  { name: "Atlas Livres", mark: "circle" },
-  { name: "Café Qahwa", mark: "waves" },
-  { name: "Maison Yasmine", mark: "star" },
-  { name: "Ensemble Tarab", mark: "note" },
-  { name: "Nour & Co", mark: "diamond" },
-  { name: "Olivier Solidaire", mark: "leaf" },
-] : [];

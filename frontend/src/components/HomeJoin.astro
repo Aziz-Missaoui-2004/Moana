@@ -4,10 +4,10 @@ import ArchFrame from "./ArchFrame.astro";
 import SectionWave from "./SectionWave.astro";
 import { horseshoe } from "../data/arches";
 import { joinPhoto } from "../data/home-sections";
-import { demoPartners } from "../data/partners";
+import { partners } from "../lib/content";
 
 // The partners band follows on the same ground; without it, the section meets the green footer through a wave.
-const partnersFollow = demoPartners.length > 0;
+const partnersFollow = partners.length > 0;
 
 const helloAsso = "https://www.helloasso.com/associations/moana/adhesions/moana";
 ---

@@ -1,0 +1,5 @@
+name: "Cinéma"
+arabic: "سينما"
+summary: "Choisit les films du monde arabe et anime la discussion après chaque projection."
+order: 3
+published: false

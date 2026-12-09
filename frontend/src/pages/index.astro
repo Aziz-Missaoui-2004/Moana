@@ -7,7 +7,7 @@ import HomePartners from "../components/HomePartners.astro";
 import HomeStats from "../components/HomeStats.astro";
 import SectionWave from "../components/SectionWave.astro";
 import UpcomingEvent from "../components/UpcomingEvent.astro";
-import { demoEvent } from "../data/demo-event";
+import { nextEvent } from "../lib/content";
 import { showReviewContent } from "../data/review-mode";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
@@ -48,7 +48,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </header>
 
     {showReviewContent && <HomeStats />}
-    <UpcomingEvent event={demoEvent} />
+    <UpcomingEvent event={nextEvent} />
     <HomeFormats />
     <HomeHighlight />
     <HomeJoin />
