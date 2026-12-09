@@ -5,7 +5,7 @@ MOANA est une association étudiante de culture arabe à l’Université Grenobl
 - Lire [les consignes du projet](../AGENTS.md), [le système de design](../design/DESIGN.md) et [la structure du site](site-structure.md).
 - Suivre [le démarrage local](../README.md#démarrer). Dans la VM, `nvm use 24` après chargement de `nvm.sh` donne Node.js 24.22.2 et npm 11.19.1. Ces commandes sont absentes du PATH initial.
 - L’accueil est la seule route Astro. Son balisage est dans [index.astro](../frontend/src/pages/index.astro), son document HTML dans [SiteLayout.astro](../frontend/src/layouts/SiteLayout.astro) et ses styles dans [site.css](../frontend/src/styles/site.css). Le logo WebP fourni est partagé par ses quatre occurrences.
-- La [référence fournie par Aziz](../design/references/home-supplied.html) correspond à l’ancien accueil HTML. Les autres pages restent des essais archivés. La base de données, l’authentification et le backend seront décidés plus tard.
+- La [référence fournie par Aziz](../design/references/home-supplied.html) correspond à l’ancien accueil HTML. Les autres pages restent des essais archivés. Le contenu (événements, équipe, pôles, histoire, partenaires, galerie, mot de la présidente) est rangé en fiches dans `frontend/src/content` et se modifie depuis l’[espace bureau](espace-bureau.md). Il n’y a ni base de données ni serveur.
 - Le skill Sites est exclu. Les mots explicitement écrits en arabe gardent leur graphie lors de la traduction.
 
 La suite du projet est dans le [plan d’implémentation](implementation-plan.md).

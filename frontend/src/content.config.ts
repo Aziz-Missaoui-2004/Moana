@@ -1,0 +1,113 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+// Site content edited by the board through Sveltia CMS (public/admin/config.yml). Each entry is one YAML file,
+// so keep the fields below in step with that config. Images are stored as paths under src/assets
+// (for example "/uploads/photo.jpg") and resolved by src/lib/content.ts.
+
+/** Entries with `published: false` are drafts or demo content: they only show in review mode. */
+const published = z.boolean().default(false);
+const imagePath = z.string().trim().min(1);
+
+const yamlIn = (folder: string) => glob({ pattern: "*.yaml", base: `./src/content/${folder}` });
+
+const members = defineCollection({
+  loader: yamlIn("membres"),
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+    lead: z.boolean().default(false),
+    photo: imagePath.optional(),
+    order: z.number().default(100),
+    published,
+  }),
+});
+
+const poles = defineCollection({
+  loader: yamlIn("poles"),
+  schema: z.object({
+    name: z.string(),
+    arabic: z.string(),
+    summary: z.string(),
+    order: z.number().default(100),
+    published,
+  }),
+});
+
+const history = defineCollection({
+  loader: yamlIn("histoire"),
+  schema: z.object({
+    title: z.string(),
+    /** Shown as written, e.g. "Printemps 2024". */
+    label: z.string(),
+    /** Only orders the milestones, newest first. */
+    date: z.coerce.date(),
+    summary: z.string(),
+    published,
+  }),
+});
+
+const partnerMarks = ["star", "arch", "circle", "diamond", "waves", "triangle", "columns", "note", "leaf"] as const;
+
+const partners = defineCollection({
+  loader: yamlIn("partenaires"),
+  schema: z.object({
+    name: z.string(),
+    mark: z.enum(partnerMarks),
+    order: z.number().default(100),
+    published,
+  }),
+});
+
+const events = defineCollection({
+  loader: yamlIn("evenements"),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    /** "18:00"; leave empty when the time is not known yet. */
+    time: z.string().regex(/^\d{1,2}:\d{2}$/).optional(),
+    venue: z.string().optional(),
+    summary: z.string(),
+    /** A path under src/assets or a full https:// address. */
+    image: imagePath.optional(),
+    credit: z.object({
+      author: z.string(),
+      source: z.string().url(),
+      license: z.string(),
+      licenseUrl: z.string().url(),
+    }).optional(),
+    /** Shown as the next event on the home and events pages while it is upcoming. */
+    featured: z.boolean().default(false),
+    participationUrl: z.string().optional(),
+    /** Invented for the layout: the site says so and registration stays closed. */
+    demo: z.boolean().default(false),
+    published,
+  }),
+});
+
+const gallery = defineCollection({
+  loader: yamlIn("galerie"),
+  schema: z.object({
+    image: imagePath,
+    alt: z.string(),
+    caption: z.string(),
+    /** When the photo was taken; places it on the page, never shown. */
+    date: z.coerce.date(),
+    published,
+  }),
+});
+
+const presidentWord = defineCollection({
+  loader: glob({ pattern: "mot-presidente.yaml", base: "./src/content/reglages" }),
+  schema: z.object({
+    text: z.string(),
+    name: z.string(),
+    role: z.string(),
+    year: z.string(),
+    photo: imagePath.optional(),
+    published,
+  }),
+});
+
+export const collections = { members, poles, history, partners, events, gallery, presidentWord };

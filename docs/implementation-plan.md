@@ -35,7 +35,9 @@ Dès que le bloc événement est clair, définir les données que le bureau devr
 3. Un aperçu, la publication et le retrait ou la suppression d’un événement et de ses photos. Vérifier que la page Événements affiche le bon prochain événement et que les événements passés restent consultables selon la règle retenue.
 4. Les réglages de la vitrine que le bureau demande en priorité. Établir une courte liste à partir d’un besoin réel avant de les développer.
 
-Le chantier est prêt quand une personne du bureau réalise avec un événement de démonstration le parcours « ajouter → prévisualiser → publier → modifier → retirer » et constate le résultat sur la page Événements. Les choix de stockage et d’accès se font après avoir défini ce parcours.
+Le chantier est prêt quand une personne du bureau réalise avec un événement de démonstration le parcours « ajouter → prévisualiser → publier → modifier → retirer » et constate le résultat sur la page Événements.
+
+**Avancement (décembre 2026).** Les points 1 à 3 sont en place avec l’[espace bureau](espace-bureau.md) : Sveltia CMS sur `/admin`, connexion par jeton GitHub, contenu en fiches dans le dépôt, sans base de données. L’aperçu est le site de revue sur GitHub Pages, republié à chaque enregistrement. Il reste à faire le test du parcours avec la personne du bureau, puis le point 4 (textes des pages).
 
 ### 4. Ajouter le contact et la demande de partenariat
 

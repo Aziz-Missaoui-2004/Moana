@@ -1,0 +1,49 @@
+# Espace bureau : modifier le contenu du site
+
+Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au code. Le développeur n’intervient que pour une nouvelle section, un changement de design ou une nouvelle fonctionnalité.
+
+## Ce qui se modifie
+
+| Rubrique de l’espace bureau | Ce qu’elle change sur le site |
+|---|---|
+| Événements | Le prochain événement (accueil et Événements) et les listes d’événements |
+| Équipe | Les cartes « Rencontrez l’équipe » de L’asso : prénom, rôle, photo, ordre, carte de la présidence |
+| Pôles | La section « Nos pôles » de L’asso |
+| Notre histoire | La frise de L’asso, la plus récente étape en haut |
+| Partenaires | La bande de l’accueil et la page Partenaires |
+| Galerie | Les photos de la page Galerie |
+| Page L’asso › Mot de la présidente | Le texte, la signature et le portrait |
+
+Les textes fixes des pages (accroches, introductions, « Nos formats », « Retour sur… ») ne sont pas encore modifiables ici : ce sera la prochaine étape.
+
+## Comment ça marche
+
+- **Ouvrir l’espace bureau** : [aziz-missaoui-2004.github.io/Moana/admin/](https://aziz-missaoui-2004.github.io/Moana/admin/index.html).
+- **Se connecter** : « Se connecter avec un jeton d’accès ». Le jeton se crée une seule fois sur GitHub (voir plus bas). Il reste enregistré dans le navigateur utilisé.
+- **Enregistrer** : chaque enregistrement est sauvegardé dans le dépôt GitHub, puis le site se republie tout seul en 1 à 2 minutes. L’historique garde chaque version : une erreur se rattrape.
+- **Publié ou brouillon** : chaque fiche a une case « Publié ». Décochée, la fiche reste en brouillon. Tant que le site est en mode revue sur GitHub Pages, les brouillons et les contenus de démonstration restent visibles, pour la relecture du bureau. Sur le site public, seules les fiches publiées apparaîtront.
+- **Photos** : envoyer la photo depuis le champ « Photo ». Le site la redimensionne et la compresse tout seul. Publier seulement des photos autorisées par les personnes reconnaissables et par leur auteur.
+- **Événements passés** : un événement passe de lui-même dans « Passé » le lendemain de sa date. Le site est republié chaque nuit pour cela.
+- **Prochain événement** : celui qui est coché « À l’affiche », sinon le plus proche à venir.
+
+## Créer le jeton d’accès (une fois)
+
+Il faut un compte GitHub qui a les droits d’écriture sur le dépôt `Aziz-Missaoui-2004/Moana`.
+
+1. Sur GitHub : *Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token*. La fenêtre de connexion de l’espace bureau propose aussi un lien direct.
+2. Nom : « Espace bureau MOANA ». Expiration : jusqu’à la fin du mandat.
+3. *Repository access* : seulement `Aziz-Missaoui-2004/Moana`.
+4. *Permissions › Contents* : « Read and write ». Rien d’autre.
+5. Copier le jeton et le coller dans l’espace bureau. Ne le partager avec personne. En cas de doute, le supprimer sur GitHub et en créer un autre.
+
+## Pour le développeur
+
+- Les fiches sont des fichiers YAML dans `frontend/src/content/<rubrique>/`, un par élément. Leurs champs sont définis dans `frontend/src/content.config.ts` et doivent correspondre à `frontend/public/admin/config.yml` (Sveltia CMS).
+- `frontend/src/lib/content.ts` lit les fiches pour les composants et masque hors mode revue celles qui ne sont pas publiées.
+- Les photos envoyées vont dans `frontend/src/assets/uploads/` et sont notées `/uploads/<fichier>` dans les fiches. Une photo absente fait échouer la compilation, avec le nom de la fiche concernée.
+- Ajouter une rubrique : un dossier dans `src/content`, une collection dans `content.config.ts`, la même dans `config.yml`, puis la lecture dans `lib/content.ts`.
+- Essai en local, dans Chrome ou Edge : `npm run dev`, ouvrir `http://localhost:4321/admin/index.html` et choisir « Travailler avec un dépôt local ». Les fichiers sont modifiés sur le disque, sans commit.
+
+## Pas prévu pour l’instant
+
+Il n’y a ni base de données ni serveur : le contenu est petit, change peu et n’a qu’une personne pour le modifier. Les adhésions et les paiements restent sur HelloAsso. Une base de données deviendra utile si le site doit enregistrer des données envoyées par les visiteurs, par exemple des inscriptions ou un espace adhérent. Les fiches étant déjà structurées, elles pourront alors y être importées.

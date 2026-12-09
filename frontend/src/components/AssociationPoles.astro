@@ -1,11 +1,11 @@
 ---
 import SectionWave from "./SectionWave.astro";
-import { demoPoles } from "../data/asso-sections";
+import { poles } from "../lib/content";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-{demoPoles.length > 0 && (
+{poles.length > 0 && (
   <section class="asso-poles wave-edge" id="poles" aria-labelledby="poles-title">
     <div class="in">
       <div class="poles-head">
@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </div>
 
       <ul class="poles-grid">
-        {demoPoles.map(({ name, arabic, summary }) => (
+        {poles.map(({ name, arabic, summary }) => (
           <li class="pole">
             <p class="pole-arabic ar" lang="ar" dir="rtl" translate="no">{arabic}</p>
             <h3>{name}</h3>
