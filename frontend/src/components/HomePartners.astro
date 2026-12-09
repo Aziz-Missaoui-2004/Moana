@@ -1,8 +1,9 @@
 ---
-import { demoPartners, partnerMarks as marks } from "../data/partners";
+import { partnerMarks as marks } from "../data/partners";
+import { partners } from "../lib/content";
 ---
 
-{demoPartners.length > 0 && (
+{partners.length > 0 && (
   <section class="home-partners" aria-labelledby="partners-title">
     <div class="in partners-head">
       <h2 id="partners-title">Ils nous soutiennent</h2>
@@ -12,7 +13,7 @@ import { demoPartners, partnerMarks as marks } from "../data/partners";
       <div class="partners-track">
         {[0, 1].map((copy) => (
           <ul class="partners-list" aria-hidden={copy === 1 ? "true" : undefined}>
-            {demoPartners.map(({ name, mark }) => (
+            {partners.map(({ name, mark }) => (
               <li class="partner">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={marks[mark]} />
                 <span>{name}</span>

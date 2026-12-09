@@ -3,6 +3,9 @@ name: Publish MOANA to GitHub Pages
 on:
   push:
     branches: [main]
+  # Daily rebuild so events move from upcoming to past without an edit.
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:

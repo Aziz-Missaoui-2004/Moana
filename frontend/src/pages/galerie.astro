@@ -1,7 +1,7 @@
 ---
 import GalleryGrid from "../components/GalleryGrid.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { galleryNote, galleryPhotos } from "../data/gallery";
+import { galleryHasDemo, galleryPhotos } from "../lib/content";
 ---
 
 <SiteLayout title="Galerie — Moana">
@@ -18,7 +18,7 @@ import { galleryNote, galleryPhotos } from "../data/gallery";
           <>
             <p class="gallery-intro">Des moments partagés lors des rencontres MOANA. Sélectionner une photo pour l’agrandir.</p>
             <GalleryGrid />
-            <p class="gallery-note">{galleryNote}</p>
+            {galleryHasDemo && <p class="gallery-note">Photos de démonstration, en attendant les photos des événements MOANA.</p>}
           </>
         ) : (
           <div class="gallery-empty">

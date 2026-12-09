@@ -1,8 +1,6 @@
 ---
-import { showReviewContent } from "../data/review-mode";
 import UpcomingEvent from "./UpcomingEvent.astro";
-import { demoEvent, demoUpcomingEvents } from "../data/demo-event";
-import { demoPastEvents } from "../data/demo-past-events";
+import { eventCards, eventsIncludeDemo, nextEvent } from "../lib/content";
 import CalligraphyWatermark from "./CalligraphyWatermark.astro";
 import MoanaText from "./MoanaText.astro";
 import SectionWave from "./SectionWave.astro";
@@ -12,10 +10,7 @@ interface Props {
 }
 
 const { fullList = false } = Astro.props;
-const illustratedEvents = [
-  ...demoUpcomingEvents.filter((event) => event.image !== undefined).map((event) => ({ ...event, image: event.image?.src, credit: undefined })),
-  ...demoPastEvents,
-];
+const illustratedEvents = eventCards;
 const years = [...new Set(illustratedEvents.map(({ startsAt }) => startsAt.slice(0, 4)))].sort().reverse();
 const groups = fullList
   ? years.map((year) => ({
@@ -40,7 +35,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </header>
   )}
   <main id="contenu" tabindex="-1">
-    {!fullList && <UpcomingEvent event={demoEvent} />}
+    {!fullList && <UpcomingEvent event={nextEvent} />}
     <section class:list={["events-band", "wave-edge", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
       <CalligraphyWatermark layout={fullList ? "tall" : "band"} />
       <div class="in">
@@ -57,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             </a>
           )}
           {illustratedEvents.length === 0 && <p>Aucun événement à afficher pour le moment.</p>}
-          {showReviewContent && import.meta.env.PROD && illustratedEvents.length > 0 && <p>Événements fictifs</p>}
+          {eventsIncludeDemo && import.meta.env.PROD && <p>Événements fictifs</p>}
         </div>
         {illustratedEvents.length > 0 && (
           groups.map(({ year, events }) => (

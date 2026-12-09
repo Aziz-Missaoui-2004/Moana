@@ -1,6 +1,6 @@
 ---
 import SectionWave from "./SectionWave.astro";
-import { demoHistory } from "../data/asso-sections";
+import { history } from "../lib/content";
 
 // The timeline runs along a wave, like the waves of the logo. In a 1000 by 80 box the wave
 // y = 40 + 24 sin(2πx / 400) peaks at x = 100, 500, 900 (low) and 300, 700 (high), the centres of five
@@ -15,7 +15,7 @@ const points = Array.from({ length: 201 }, (_, index) => {
 const path = `M${points.join(" L")}`;
 // Newest first: the latest milestone opens the timeline (top on phones, left on computers) and the
 // founding closes it.
-const milestones = [...demoHistory].reverse();
+const milestones = [...history].reverse();
 const columns = milestones.length;
 const markers = milestones.map((_, index) => {
   const x = ((index + 0.5) / columns) * WIDTH;

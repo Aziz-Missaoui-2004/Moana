@@ -35,7 +35,7 @@ import MoanaText from "./MoanaText.astro";
             </div>
             <p class="event-summary">{event.summary}</p>
             <div class="action">
-              <a class="btn btn-beige" href={event.participationUrl}>Participer</a>
+              {event.participationUrl && <a class="btn btn-beige" href={event.participationUrl}>Participer</a>}
               {event.demo && <p class="demo" id="participation-demo" tabindex="-1">Événement fictif. Les inscriptions sont fermées.</p>}
             </div>
           </>

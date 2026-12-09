@@ -2,13 +2,13 @@
 import { Image } from "astro:assets";
 import MemberAvatar from "./MemberAvatar.astro";
 import SectionWave from "./SectionWave.astro";
-import { demoBureau } from "../data/asso-sections";
+import { bureau } from "../lib/content";
 
 // Three copies of the list: the track loops by one list width, and the copies keep both sides of the band filled.
 const copies = [0, 1, 2];
 ---
 
-{demoBureau.length > 0 && (
+{bureau.length > 0 && (
   <section class="asso-bureau wave-edge" id="bureau" aria-labelledby="bureau-title">
     <div class="in bureau-head">
       <h2 id="bureau-title">Rencontrez l’équipe</h2>
@@ -25,7 +25,7 @@ const copies = [0, 1, 2];
       <div class="bureau-track">
         {copies.map((copy) => (
           <ul class="bureau-list" aria-hidden={copy > 0 ? "true" : undefined}>
-            {demoBureau.map(({ name, role, photo, lead }, index) => (
+            {bureau.map(({ name, role, photo, lead }, index) => (
               <li class:list={["member-card", { "member-card-lead": lead }]} data-index={index}>
                 <div class="member-card-body">
                   {photo
@@ -44,7 +44,7 @@ const copies = [0, 1, 2];
     </div>
 
     <div class="bureau-dots" data-bureau-dots>
-      {demoBureau.map(({ name, role }, index) => (
+      {bureau.map(({ name, role }, index) => (
         <button type="button" class="bureau-dot" data-index={index} aria-label={`Afficher ${name}, ${role}`} aria-current={index === 0 ? "true" : undefined}></button>
       ))}
     </div>
