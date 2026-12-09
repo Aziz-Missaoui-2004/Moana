@@ -15,7 +15,7 @@
 - Buffer (à revoir)
 - Resend pour l’envoi automatique des e-mails
 
-**Espace administrateur.** Choisir qui pourra se connecter, modifier le site et publier. Définir ce qui doit être modifiable en premier, en partant d’une fiche événement.
+**Espace administrateur.** Décidé en décembre 2026 : une seule personne du bureau modifie le site depuis l’[espace bureau](espace-bureau.md) (Sveltia CMS), avec son compte GitHub. Pas de base de données ni de serveur : le contenu est enregistré dans le dépôt et le site se republie à chaque modification. Reste à choisir cette personne et à tester le parcours avec elle.
 
 **Publication coordonnée.** Choisir un événement pilote pour tester la publication sur le site, Instagram et TikTok, ainsi que les rappels et contenus à dévoiler plus tard. La mise en avant des événements majeurs reste à discuter.
 
