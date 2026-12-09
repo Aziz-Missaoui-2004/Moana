@@ -34,6 +34,7 @@ Les skills Visual Review et Color Expert sont dans le projet. Claude Code lit `.
 | Structure des pages et règles de contenu | [Structure du site](docs/site-structure.md) |
 | Informations, décisions et validations attendues du bureau | [Préparer le site avec le bureau](docs/bureau-site.md) |
 | Règles visuelles | [Système de design](design/DESIGN.md) |
+| Modifier le contenu du site (espace bureau) | [Espace bureau](docs/espace-bureau.md) |
 | État du code et recette du portage Astro | [Reprise dans la VM](docs/handoff.md) |
 | Consignes de développement et de vérification | [AGENTS.md](AGENTS.md) |
 | Modèles pour le bureau | [Fiche événement](templates/event.md), [fiche membre](templates/member.md) et [fiche tâche](templates/task.md) |
@@ -43,4 +44,4 @@ Le code actif se trouve dans [frontend/](frontend/). L’[export HTML d’origin
 
 ## Publication du site
 
-Chaque push sur `main` lance le build Astro et publie son résultat via GitHub Actions. Le bureau peut suivre l’avancement dans l’historique GitHub et consulter le site à jour après la réussite du workflow. Le déploiement GitHub Pages active le mode revue pour le bureau. Les événements fictifs sont signalés et le formulaire de démonstration ne transmet aucun message. [Historique de main](https://github.com/Aziz-Missaoui-2004/Moana/commits/main/) · [Publications](https://github.com/Aziz-Missaoui-2004/Moana/actions/workflows/pages.yml) · [Site](https://aziz-missaoui-2004.github.io/Moana/)
+Chaque push sur `main` lance le build Astro et publie son résultat via GitHub Actions. Le bureau peut suivre l’avancement dans l’historique GitHub et consulter le site à jour après la réussite du workflow. Le workflow tourne aussi chaque nuit, pour que les événements passent d’eux-mêmes dans les événements passés. Le déploiement GitHub Pages active le mode revue pour le bureau. Les événements fictifs sont signalés et le formulaire de démonstration ne transmet aucun message. [Historique de main](https://github.com/Aziz-Missaoui-2004/Moana/commits/main/) · [Publications](https://github.com/Aziz-Missaoui-2004/Moana/actions/workflows/pages.yml) · [Site](https://aziz-missaoui-2004.github.io/Moana/)

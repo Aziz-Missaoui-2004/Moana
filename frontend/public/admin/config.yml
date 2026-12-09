@@ -1,0 +1,196 @@
+# Sveltia CMS: the board's editor at /admin. Each save is a commit on main, which republishes the site.
+# Paths are relative to the repository root. Keep the fields in step with frontend/src/content.config.ts.
+
+backend:
+  name: github
+  repo: Aziz-Missaoui-2004/Moana
+  branch: main
+  # Sign in with a GitHub personal access token (Contents: read and write on this repository only).
+  auth_methods: [token]
+  commit_messages:
+    create: "content: add {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: remove {{collection}} “{{slug}}”"
+    uploadMedia: "content: upload “{{path}}”"
+    deleteMedia: "content: delete “{{path}}”"
+
+site_url: https://aziz-missaoui-2004.github.io/Moana/
+display_url: https://aziz-missaoui-2004.github.io/Moana/
+
+# Uploaded photos go to src/assets/uploads, where the build resizes and compresses them.
+# Image fields store "/uploads/<file>", resolved by frontend/src/lib/content.ts.
+media_folder: /frontend/src/assets/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: events
+    label: Événements
+    label_singular: Événement
+    folder: frontend/src/content/evenements
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, type: date, format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { label: Heure, name: time, widget: string, required: false, pattern: ['^\d{1,2}:\d{2}$', "Format 18:00"], hint: "Par exemple 18:00. Laisser vide si l’heure n’est pas encore fixée." }
+      - { label: Lieu, name: venue, widget: string, required: false }
+      - { label: Description, name: summary, widget: text, hint: "Une ou deux phrases." }
+      - { label: Photo, name: image, widget: image, required: false, hint: "Sans photo, l’événement peut être à l’affiche mais n’apparaît pas dans la liste des événements." }
+      - label: Crédit photo
+        name: credit
+        widget: object
+        required: false
+        collapsed: true
+        hint: Seulement pour une photo qui n’appartient pas à MOANA.
+        fields:
+          - { label: Auteur, name: author, widget: string }
+          - { label: Page de la photo, name: source, widget: string }
+          - { label: Licence, name: license, widget: string }
+          - { label: Lien de la licence, name: licenseUrl, widget: string }
+      - { label: À l’affiche, name: featured, widget: boolean, default: false, hint: "Montré comme « Prochain événement » sur l’accueil tant qu’il n’est pas passé. Sinon, le prochain événement est choisi par date." }
+      - { label: Lien d’inscription, name: participationUrl, widget: string, required: false, hint: "Lien HelloAsso ou formulaire. Sans lien, le bouton Participer est masqué." }
+      - { label: Événement fictif, name: demo, widget: boolean, default: false, hint: "Contenu de démonstration, à supprimer avant le lancement." }
+      # Shared with the other collections through YAML anchors.
+      - &published
+        label: Publié
+        name: published
+        widget: boolean
+        default: true
+        hint: Décoché, la fiche reste en brouillon et n’apparaît que sur le site de relecture.
+
+  - name: members
+    label: Équipe
+    label_singular: Membre
+    folder: frontend/src/content/membres
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{slug}}"
+    summary: "{{name}} · {{role}}"
+    sortable_fields: [order, name]
+    fields:
+      - { label: Prénom, name: name, widget: string }
+      - { label: Rôle, name: role, widget: string, hint: "Par exemple Trésorière ou Pôle communication." }
+      - { label: Carte de la présidence, name: lead, widget: boolean, default: false, hint: "Une seule carte mise en valeur." }
+      - { label: Photo, name: photo, widget: image, required: false, hint: "Seulement avec l’accord de la personne. Sans photo, une silhouette s’affiche." }
+      - &order
+        label: Ordre d’affichage
+        name: order
+        widget: number
+        value_type: int
+        default: 100
+        hint: Les plus petits nombres passent en premier.
+      - *published
+
+  - name: poles
+    label: Pôles
+    label_singular: Pôle
+    folder: frontend/src/content/poles
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{slug}}"
+    sortable_fields: [order, name]
+    fields:
+      - { label: Nom, name: name, widget: string }
+      - { label: Nom en arabe, name: arabic, widget: string, hint: "À faire relire par une personne arabophone." }
+      - { label: Description, name: summary, widget: text, hint: "Une phrase." }
+      - *order
+      - *published
+
+  - name: history
+    label: Notre histoire
+    label_singular: Étape
+    folder: frontend/src/content/histoire
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{label}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Période affichée, name: label, widget: string, hint: "Par exemple Printemps 2024." }
+      - { label: Date pour le classement, name: date, widget: datetime, type: date, format: "YYYY-MM-DD", time_format: false, picker_utc: true, hint: "N’est pas affichée ; sert à ranger les étapes, la plus récente en haut." }
+      - { label: Description, name: summary, widget: text, hint: "Une phrase." }
+      - *published
+
+  - name: partners
+    label: Partenaires
+    label_singular: Partenaire
+    folder: frontend/src/content/partenaires
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{slug}}"
+    sortable_fields: [order, name]
+    fields:
+      - { label: Nom, name: name, widget: string }
+      - label: Motif
+        name: mark
+        widget: select
+        hint: Motif dessiné pour le site, en attendant l’autorisation d’utiliser le logo du partenaire.
+        options:
+          - { label: Colonnes, value: columns }
+          - { label: Arche, value: arch }
+          - { label: Triangle, value: triangle }
+          - { label: Cercles, value: circle }
+          - { label: Vagues, value: waves }
+          - { label: Étoile, value: star }
+          - { label: Note de musique, value: note }
+          - { label: Losange, value: diamond }
+          - { label: Feuille, value: leaf }
+      - *order
+      - *published
+
+  - name: gallery
+    label: Galerie
+    label_singular: Photo
+    folder: frontend/src/content/galerie
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    identifier_field: caption
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{date}} · {{caption}}"
+    sortable_fields: [date, caption]
+    fields:
+      - { label: Photo, name: image, widget: image, hint: "Avec l’accord des personnes reconnaissables." }
+      - { label: Légende, name: caption, widget: string }
+      - { label: Description pour les lecteurs d’écran, name: alt, widget: string, hint: "Ce que montre la photo, en une phrase." }
+      - { label: Date de la photo, name: date, widget: datetime, type: date, format: "YYYY-MM-DD", time_format: false, picker_utc: true, hint: "N’est pas affichée ; place la photo dans la galerie." }
+      - *published
+
+  - name: settings
+    label: Page L’asso
+    files:
+      - name: president-word
+        label: Mot de la présidente
+        file: frontend/src/content/reglages/mot-presidente.yaml
+        format: yaml
+        fields:
+          - { label: Texte, name: text, widget: text, hint: "60 à 80 mots, sans guillemets." }
+          - { label: Prénom, name: name, widget: string }
+          - { label: Rôle, name: role, widget: string }
+          - { label: Année, name: year, widget: string, hint: "Par exemple 2025-2026." }
+          - { label: Portrait, name: photo, widget: image, required: false }
+          - *published
