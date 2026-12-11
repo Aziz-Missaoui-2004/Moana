@@ -26,7 +26,7 @@ const helloAsso = "https://www.helloasso.com/associations/moana/adhesions/moana"
       <a class="btn btn-paper membership-action" href={helloAsso} target="_blank" rel="noopener">Adhérer sur HelloAsso</a>
     </div>
     {joinPhoto && (
-      <figure class="join-photo" data-reveal>
+      <figure class="join-photo" data-reveal="photo">
         <ArchFrame class="join-door" arch={horseshoe}>
           <Image class="join-image" src={joinPhoto.image} alt="" widths={[400, 640, 960]} sizes="(max-width: 760px) 66vw, 24rem" loading="lazy" />
         </ArchFrame>

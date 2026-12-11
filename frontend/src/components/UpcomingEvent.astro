@@ -20,7 +20,7 @@ import MoanaText from "./MoanaText.astro";
   <div class="in">
     <div class:list={["feature", { "with-photo": event?.image }]}>
       {event?.image && (
-        <div class="event-visual" data-reveal>
+        <div class="event-visual" data-reveal="photo">
           <img src={event.image} alt="" />
         </div>
       )}

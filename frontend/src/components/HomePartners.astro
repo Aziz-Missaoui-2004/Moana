@@ -9,7 +9,7 @@ import { partners } from "../lib/content";
       <h2 id="partners-title">Ils nous soutiennent</h2>
       <p class="demo-note">Logos et noms fictifs, en attendant les partenaires confirmés.</p>
     </div>
-    <div class="partners-band" data-reveal role="region" tabindex="0" data-partners-band aria-label="Partenaires, défilement en boucle. Survoler ou donner le focus pour l’arrêter ; faire glisser ou utiliser les flèches pour parcourir.">
+    <div class="partners-band" data-reveal="band" role="region" tabindex="0" data-partners-band aria-label="Partenaires, défilement en boucle. Survoler ou donner le focus pour l’arrêter ; faire glisser ou utiliser les flèches pour parcourir.">
       <div class="partners-track">
         {[0, 1].map((copy) => (
           <ul class="partners-list" aria-hidden={copy === 1 ? "true" : undefined}>

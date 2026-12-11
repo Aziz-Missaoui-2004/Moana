@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <p>Chaque membre peut rejoindre le pôle qui lui ressemble, le temps d’un événement ou de toute l’année.</p>
       </div>
 
-      <ul class="poles-grid" data-reveal-group>
+      <ul class="poles-grid" data-reveal-group="cards">
         {poles.map(({ name, arabic, summary }) => (
           <li class="pole">
             <p class="pole-arabic ar" lang="ar" dir="rtl" translate="no">{arabic}</p>
