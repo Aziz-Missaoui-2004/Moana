@@ -293,3 +293,26 @@ details p{margin-top:.6rem;color:var(--muted)}
 
 .skip-link{position:absolute;inset-block-start:1rem;inset-inline-start:1rem;z-index:11;background:var(--beige);color:#1e3a2b}
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
+
+/* Reveal on scroll (DESIGN.md, « Apparition au défilement »). The layout script only hides blocks that
+   start below the first screen, so nothing is hidden without JavaScript, above the fold, or with reduced
+   motion. data-reveal moves one block; data-reveal-group moves its children one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].reveal-pending,
+  [data-reveal-group].reveal-pending > * {
+    opacity: 0;
+  }
+
+  [data-reveal].reveal-in,
+  [data-reveal-group].reveal-in > * {
+    animation: reveal-rise 700ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * 90ms);
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}

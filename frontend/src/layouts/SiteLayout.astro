@@ -70,3 +70,69 @@ const { title } = Astro.props;
     });
   });
 </script>
+
+<script>
+  // Reveal on scroll: blocks marked data-reveal, data-reveal-group or data-reveal-custom that start below
+  // the first screen wait hidden (reveal-pending) and play their entrance once (reveal-in) when they come
+  // into view. Styles live in site.css, and in the component for data-reveal-custom.
+  const targets = document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-group], [data-reveal-custom]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (targets.length > 0 && !reduced && "IntersectionObserver" in window) {
+    const reveal = (element: HTMLElement) => {
+      element.classList.replace("reveal-pending", "reveal-in");
+      if (element.hasAttribute("data-reveal-custom")) return;
+      // Drop the class once played, so the entrance never overrides the element's own animations.
+      const last = element.hasAttribute("data-reveal-group") ? element.lastElementChild : element;
+      const done = (event: AnimationEvent) => {
+        if (event.target !== last || event.animationName !== "reveal-rise") return;
+        element.classList.remove("reveal-in");
+        element.removeEventListener("animationend", done);
+      };
+      element.addEventListener("animationend", done);
+    };
+
+    const pending = new Set<HTMLElement>();
+    const settle = (element: HTMLElement) => {
+      if (!pending.delete(element)) return;
+      observer.unobserve(element);
+      reveal(element);
+      if (pending.size === 0) window.removeEventListener("scroll", onScroll);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) settle(entry.target as HTMLElement);
+      }
+    }, { rootMargin: "0px 0px -12% 0px" });
+
+    // A fast fling, the End key or an anchor can jump past a block between two frames, and the observer
+    // never sees it cross the screen: on scroll, also reveal every block already reached.
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        for (const element of pending) {
+          // Same line as the observer: 12 % above the bottom of the screen.
+          if (element.getBoundingClientRect().top < window.innerHeight * 0.88) settle(element);
+        }
+      });
+    };
+
+    for (const element of targets) {
+      if (element.getBoundingClientRect().top < window.innerHeight) continue;
+      if (element.hasAttribute("data-reveal-group")) {
+        // Children enter one after the other; beyond eight they share the last delay.
+        Array.from(element.children).forEach((child, index) => {
+          (child as HTMLElement).style.setProperty("--reveal-index", String(Math.min(index, 8)));
+        });
+      }
+      element.classList.add("reveal-pending");
+      pending.add(element);
+      observer.observe(element);
+    }
+    if (pending.size > 0) window.addEventListener("scroll", onScroll, { passive: true });
+  }
+</script>
+
