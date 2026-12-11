@@ -111,10 +111,10 @@ const questions = [
     </section>
     <section class="faq wave-edge" id="faq">
       <div class="in">
-        <div class="head">
+        <div class="head" data-reveal-group>
           <h2>Questions fréquentes</h2>
         </div>
-        <div class="qa">
+        <div class="qa" data-reveal-group>
           {questions.map(({ question, answer }, index) => (
             <details class="faq-card circle-reveal" open={index === 0}>
               <summary class="faq-question">

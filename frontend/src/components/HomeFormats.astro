@@ -12,7 +12,7 @@ import { demoFormats } from "../data/home-sections";
   <section class="home-formats wave-edge" id="formats" aria-labelledby="formats-title">
     <CalligraphyWatermark layout="tall" />
     <div class="in">
-      <div class="formats-head">
+      <div class="formats-head" data-reveal-group>
         <svg class="formats-mark" viewBox="-12 -12 24 24" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
           <rect x="-7" y="-7" width="14" height="14" />
           <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
@@ -21,7 +21,7 @@ import { demoFormats } from "../data/home-sections";
         <h2 id="formats-title">Quelle ambiance&#8239;?</h2>
         <p>Atelier, projection ou scène&#8239;: trois façons de vivre la culture arabe sur le campus.</p>
       </div>
-      <ul class="format-list">
+      <ul class="format-list" data-reveal-group>
         {demoFormats.map(({ title, arabic, summary, image }) => (
           <li class="format">
             <div class="format-text">

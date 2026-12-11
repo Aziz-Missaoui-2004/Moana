@@ -8,7 +8,7 @@ import { presidentWord as word } from "../lib/content";
 {word && (
   <section class="president-word wave-edge" id="mot-presidente" aria-labelledby="president-title">
     <div class="in president-grid">
-      <figure class="president-quote">
+      <figure class="president-quote" data-reveal-group>
         <h2 id="president-title">Le mot de la présidente</h2>
         <blockquote>
           <p><span class="quote-mark" aria-hidden="true">“</span>{word.text}<span class="quote-mark quote-mark-end" aria-hidden="true">”</span></p>
@@ -18,7 +18,7 @@ import { presidentWord as word } from "../lib/content";
           <span class="president-role">{word.role}, {word.year}</span>
         </figcaption>
       </figure>
-      <div class="president-portrait">
+      <div class="president-portrait" data-reveal>
         {word.photo
           ? <Image class="president-photo" src={word.photo} alt={`Portrait de ${word.name}`} widths={[400, 640, 900]} sizes="(max-width: 760px) 70vw, 24rem" loading="lazy" />
           : <MemberAvatar class="president-photo" fit="meet" />}
