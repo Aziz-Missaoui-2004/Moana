@@ -272,9 +272,19 @@ Le pied de page commun conserve le vert de la palette en fond. Le lien FAQ et le
 
 ### Apparition au défilement
 
-Les titres, textes, photos et cartes des sections montent de 1,25 rem en fondu, en 700 ms avec un départ vif et une fin douce (`cubic-bezier(.22, 1, .36, 1)`), quand leur bord haut passe 12 % au-dessus du bas de l'écran. Un bloc marqué `data-reveal` entre seul ; dans un bloc `data-reveal-group`, les enfants entrent l'un après l'autre, à 90 ms d'écart, jusqu'au neuvième, qui partage ensuite le même délai : le titre précède sa phrase, les cartes se suivent. Les bandes défilantes (équipe, partenaires) entrent d'un seul bloc. Chaque entrée ne joue qu'une fois par visite de page.
+Les sections entrent à l'écran quand leur bord haut passe 12 % au-dessus du bas de l'écran. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, les enfants entrent l'un après l'autre, à 120 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. Le titre précède ainsi sa phrase, et les cartes se suivent. La valeur de l'attribut choisit l'entrée selon le contenu, pour varier le mouvement d'une section à l'autre :
 
-Ce qui est déjà à l'écran au chargement ne bouge pas : seuls les blocs placés plus bas attendent, pour ne jamais retarder le premier affichage ni faire clignoter la page. Un bloc dépassé d'un coup (défilement rapide, touche Fin, lien vers une ancre) s'affiche aussitôt. Sans JavaScript ou en mouvement réduit, tout est visible immédiatement. La bande de chiffres reste à l'écart, ses valeurs s'affichent directement. Le comportement est dans le script du gabarit commun (`SiteLayout`) et les styles dans [la feuille commune](../frontend/src/styles/site.css) ; une entrée propre à une section, comme celle de la frise, utilise `data-reveal-custom` et garde ses styles dans le composant.
+| Valeur | Pour | Mouvement |
+|---|---|---|
+| aucune | titres, textes, boutons | montée de 2,5 rem en fondu, 900 ms, départ vif et fin douce (`cubic-bezier(.22, 1, .36, 1)`) |
+| `photo` | photos et portraits (encart, adhésion, prochain événement, mot de la présidente, galerie) | le cadre s'ouvre du bas vers le haut tandis que l'image passe d'un cadrage plus serré (× 1,18) à sa taille, 1,2 s. Dans la galerie, la photo de droite suit celle de gauche de 120 ms |
+| `rows` (groupe) | rangées alternées de « Quelle ambiance ? » | chaque rangée glisse de 5 rem depuis le côté de sa porte, la photo passe du cadrage serré à sa taille, 1,1 s |
+| `cards` (groupe) | pôles, événements, partenaires | chaque carte monte de 3 rem en grandissant depuis 88 %, avec un léger dépassement (`cubic-bezier(.34, 1.3, .64, 1)`), 800 ms |
+| `band` | bandes défilantes de l'équipe et des partenaires | la bande arrive de 9 rem par la droite, côté d'où elle défile, 1,1 s |
+| `seal` | logo de la mission | le sceau se pose en tournant de −24° et en grandissant depuis 55 %, avec un dépassement, 1,1 s |
+| `script` (groupe) | mot arabe de « Le nom et le logo » | les lettres apparaissent de droite à gauche, dans le sens de l'écriture, en 1,4 s ; la translittération et le sens montent dessous |
+
+Ce qui est déjà à l'écran au chargement ne bouge pas. Seuls les blocs placés plus bas attendent, pour ne jamais retarder le premier affichage ni faire clignoter la page. Un bloc dépassé d'un coup (défilement rapide, touche Fin, lien vers une ancre) s'affiche aussitôt. Les entrées latérales ne créent jamais de défilement horizontal : `main` coupe ce qui dépasse (`overflow-x: clip`). Sans JavaScript ou en mouvement réduit, tout est visible immédiatement. La bande de chiffres reste à l'écart : ses valeurs s'affichent directement. Le comportement est dans le script du gabarit commun (`SiteLayout`), et les styles dans [la feuille commune](../frontend/src/styles/site.css). Une entrée propre à une section, comme celle de la frise, utilise `data-reveal-custom` et garde ses styles dans le composant.
 
 ### Header public au défilement
 

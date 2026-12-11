@@ -82,14 +82,11 @@ const { title } = Astro.props;
     const reveal = (element: HTMLElement) => {
       element.classList.replace("reveal-pending", "reveal-in");
       if (element.hasAttribute("data-reveal-custom")) return;
-      // Drop the class once played, so the entrance never overrides the element's own animations.
-      const last = element.hasAttribute("data-reveal-group") ? element.lastElementChild : element;
-      const done = (event: AnimationEvent) => {
-        if (event.target !== last || event.animationName !== "reveal-rise") return;
-        element.classList.remove("reveal-in");
-        element.removeEventListener("animationend", done);
-      };
-      element.addEventListener("animationend", done);
+      // Drop the class once every entrance inside has played, so it never overrides the element's own animations.
+      const entrances = element
+        .getAnimations({ subtree: true })
+        .filter((animation) => (animation as CSSAnimation).animationName?.startsWith("reveal-"));
+      Promise.allSettled(entrances.map((animation) => animation.finished)).then(() => element.classList.remove("reveal-in"));
     };
 
     const pending = new Set<HTMLElement>();
