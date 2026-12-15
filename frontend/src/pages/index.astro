@@ -264,8 +264,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       caret = character;
       index += 1;
       const next = characters[index];
-      const pause = character.textContent === "," || (next && next.parentElement !== character.parentElement) ? 320 : 0;
-      window.setTimeout(typeNext, 45 + Math.random() * 55 + pause);
+      const pause = character.textContent === "," || (next && next.parentElement !== character.parentElement) ? 210 : 0;
+      window.setTimeout(typeNext, 30 + Math.random() * 37 + pause);
     };
     window.setTimeout(typeNext, 350);
   }
