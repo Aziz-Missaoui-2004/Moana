@@ -20,7 +20,7 @@ const cropStyle = crop ? `--crop-w: ${crop.width}%; --crop-x: ${crop.left}%; --c
           : <p class="highlight-quote highlight-quote-pending">Une citation d’une personne présente prendra place ici.</p>}
         <p class="demo-note">{demoHighlight.note}</p>
       </div>
-      <figure class="highlight-media" data-reveal="photo">
+      <figure class="highlight-media">
         <ArchFrame class="highlight-frame" arch={rectangle} style={cropStyle}>
           <Image class:list={["highlight-photo", { "is-cropped": crop }]} src={demoHighlight.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 140vw, 40rem" loading="lazy" />
         </ArchFrame>

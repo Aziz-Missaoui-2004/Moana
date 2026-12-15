@@ -297,7 +297,7 @@ details p{margin-top:.6rem;color:var(--muted)}
 /* Reveal on scroll (DESIGN.md, « Apparition au défilement »). The layout script only hides blocks that
    start below the first screen, so nothing is hidden without JavaScript, above the fold, or with reduced
    motion. data-reveal moves one block; data-reveal-group moves its children one after the other. The
-   attribute's value picks the entrance: none (text rises), photo, script, seal, band, cards or rows. */
+   attribute's value picks the entrance: none (text rises), script, band, cards or rows. Photos do not move. */
 @media (prefers-reduced-motion: no-preference) {
   /* Sideways entrances must never widen the page. On main rather than body, whose overflow would pass
      to the viewport as hidden; clip keeps sticky elements working. */
@@ -306,26 +306,13 @@ details p{margin-top:.6rem;color:var(--muted)}
   }
 
   [data-reveal].reveal-pending,
-  [data-reveal-group].reveal-pending > * {
+  [data-reveal-group] > .reveal-pending {
     opacity: 0;
   }
 
   [data-reveal].reveal-in,
-  [data-reveal-group].reveal-in > * {
+  [data-reveal-group] > .reveal-in {
     animation: var(--reveal-name, reveal-rise) var(--reveal-duration, 900ms) var(--reveal-ease, cubic-bezier(.22, 1, .36, 1)) backwards;
-    animation-delay: calc(var(--reveal-index, 0) * 120ms);
-  }
-
-  /* Photo: the frame opens from the bottom while the picture settles from a closer crop */
-  [data-reveal="photo"] {
-    --reveal-name: reveal-unveil;
-    --reveal-duration: 1200ms;
-    --reveal-ease: cubic-bezier(.65, 0, .25, 1);
-  }
-
-  [data-reveal="photo"].reveal-in img,
-  [data-reveal-group="rows"].reveal-in > * img {
-    animation: reveal-zoom var(--reveal-duration, 900ms) cubic-bezier(.22, 1, .36, 1) backwards;
     animation-delay: calc(var(--reveal-index, 0) * 120ms);
   }
 
@@ -335,13 +322,6 @@ details p{margin-top:.6rem;color:var(--muted)}
     --reveal-name: reveal-script;
     --reveal-duration: 1400ms;
     --reveal-ease: cubic-bezier(.45, 0, .2, 1);
-  }
-
-  /* Seal: the logo turns into place like a stamp, with a slight overshoot */
-  [data-reveal="seal"] {
-    --reveal-name: reveal-seal;
-    --reveal-duration: 1100ms;
-    --reveal-ease: cubic-bezier(.34, 1.45, .64, 1);
   }
 
   /* Band: a looping strip slides in from the side it scrolls from */
@@ -357,17 +337,37 @@ details p{margin-top:.6rem;color:var(--muted)}
     --reveal-ease: cubic-bezier(.34, 1.3, .64, 1);
   }
 
-  /* Rows: alternating rows come in from the side their picture sits on */
-  [data-reveal-group="rows"] > :nth-child(odd) {
-    --reveal-name: reveal-from-end;
+  /* Rows: the picture of each alternating row stays still; its description comes in from the outer
+     side towards it, or rises beneath it on phones, where it sits below */
+  [data-reveal-group="rows"] > .reveal-pending {
+    opacity: 1;
   }
 
-  [data-reveal-group="rows"] > :nth-child(even) {
-    --reveal-name: reveal-from-start;
+  [data-reveal-group="rows"] > .reveal-pending > :not(:has(img)) {
+    opacity: 0;
   }
 
-  [data-reveal-group="rows"] > * {
-    --reveal-duration: 1100ms;
+  [data-reveal-group="rows"] > .reveal-in {
+    animation: none;
+  }
+
+  [data-reveal-group="rows"] > .reveal-in > :not(:has(img)) {
+    animation: var(--reveal-part) 1000ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * 120ms);
+  }
+
+  [data-reveal-group="rows"] > :nth-child(odd) > :not(:has(img)) {
+    --reveal-part: reveal-from-start;
+  }
+
+  [data-reveal-group="rows"] > :nth-child(even) > :not(:has(img)) {
+    --reveal-part: reveal-from-end;
+  }
+
+  @media (width <= 760px) {
+    [data-reveal-group="rows"] > :nth-child(n) > :not(:has(img)) {
+      --reveal-part: reveal-rise;
+    }
   }
 }
 
@@ -375,23 +375,6 @@ details p{margin-top:.6rem;color:var(--muted)}
   from {
     opacity: 0;
     translate: 0 2.5rem;
-  }
-}
-
-/* clip-path only interpolates between two inset() shapes, so both ends are written out */
-@keyframes reveal-unveil {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@keyframes reveal-zoom {
-  from {
-    scale: 1.18;
   }
 }
 
@@ -403,14 +386,6 @@ details p{margin-top:.6rem;color:var(--muted)}
 
   to {
     clip-path: inset(-30% -10% -30% 0);
-  }
-}
-
-@keyframes reveal-seal {
-  from {
-    opacity: 0;
-    scale: .55;
-    rotate: -24deg;
   }
 }
 
