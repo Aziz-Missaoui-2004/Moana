@@ -272,19 +272,19 @@ Le pied de page commun conserve le vert de la palette en fond. Le lien FAQ et le
 
 ### Apparition au défilement
 
-Les sections entrent à l'écran quand leur bord haut passe 12 % au-dessus du bas de l'écran. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, les enfants entrent l'un après l'autre, à 120 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. Le titre précède ainsi sa phrase, et les cartes se suivent. La valeur de l'attribut choisit l'entrée selon le contenu, pour varier le mouvement d'une section à l'autre :
+Les textes et les cartes entrent à l'écran quand leur bord haut passe un quart d'écran au-dessus du bas de l'écran : chaque élément attend sa propre apparition, pour qu'on le voie bouger. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, chaque enfant entre quand il arrive à cette ligne ; ceux qui l'atteignent ensemble, comme les cartes d'une même rangée, se suivent à 120 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. La valeur de l'attribut choisit l'entrée selon le contenu :
 
 | Valeur | Pour | Mouvement |
 |---|---|---|
 | aucune | titres, textes, boutons | montée de 2,5 rem en fondu, 900 ms, départ vif et fin douce (`cubic-bezier(.22, 1, .36, 1)`) |
-| `photo` | photos et portraits (encart, adhésion, mot de la présidente, galerie) | le cadre s'ouvre du bas vers le haut tandis que l'image passe d'un cadrage plus serré (× 1,18) à sa taille, 1,2 s. Dans la galerie, la photo de droite suit celle de gauche de 120 ms |
-| `rows` (groupe) | rangées alternées de « Quelle ambiance ? » | chaque rangée glisse de 5 rem depuis le côté de sa porte, la photo passe du cadrage serré à sa taille, 1,1 s |
+| `rows` (groupe) | rangées alternées de « Quelle ambiance ? » | la porte reste immobile ; la description arrive de 5 rem depuis l'extérieur et rejoint sa porte, en 1 s. Jusqu'à 760 px, où elle est sous la porte, elle monte |
 | `cards` (groupe) | pôles, événements, partenaires | chaque carte monte de 3 rem en grandissant depuis 88 %, avec un léger dépassement (`cubic-bezier(.34, 1.3, .64, 1)`), 800 ms |
-| `band` | bandes défilantes de l'équipe et des partenaires | la bande arrive de 9 rem par la droite, côté d'où elle défile, 1,1 s |
-| `seal` | logo de la mission | le sceau se pose en tournant de −24° et en grandissant depuis 55 %, avec un dépassement, 1,1 s |
+| `band` | bande défilante de l'équipe | la bande arrive de 9 rem par la droite, côté d'où elle défile, 1,1 s |
 | `script` (groupe) | mot arabe de « Le nom et le logo » | les lettres apparaissent de droite à gauche, dans le sens de l'écriture, en 1,4 s ; la translittération et le sens montent dessous |
 
-Ce qui est déjà à l'écran au chargement ne bouge pas. Seuls les blocs placés plus bas attendent, pour ne jamais retarder le premier affichage ni faire clignoter la page. Un bloc dépassé d'un coup (défilement rapide, touche Fin, lien vers une ancre) s'affiche aussitôt. Les entrées latérales ne créent jamais de défilement horizontal : `main` coupe ce qui dépasse (`overflow-x: clip`). Sans JavaScript ou en mouvement réduit, tout est visible immédiatement. La bande de chiffres et le bloc « Prochain événement » restent à l'écart : ils s'affichent directement, sans entrée. Le comportement est dans le script du gabarit commun (`SiteLayout`), et les styles dans [la feuille commune](../frontend/src/styles/site.css). Une entrée propre à une section, comme celle de la frise, utilise `data-reveal-custom` et garde ses styles dans le composant.
+Les photos, le logo de la mission et la bande des partenaires ne s'animent pas : ils sont là dès que la section arrive. La bande de chiffres et le bloc « Prochain événement » restent aussi à l'écart, sans entrée.
+
+Ce qui est déjà à l'écran au chargement ne bouge pas. Seuls les éléments placés plus bas attendent, pour ne jamais retarder le premier affichage ni faire clignoter la page. Un élément dépassé d'un coup (défilement rapide, touche Fin, lien vers une ancre, saut au bout d'une rangée horizontale) s'affiche aussitôt, comme les derniers éléments quand on atteint le bas de la page. Dans une rangée qui défile horizontalement, une carte encore hors champ entre quand on la fait défiler jusqu'à elle. Les entrées latérales ne créent jamais de défilement horizontal : `main` coupe ce qui dépasse (`overflow-x: clip`). Sans JavaScript ou en mouvement réduit, tout est visible immédiatement. Le comportement est dans le script du gabarit commun (`SiteLayout`), et les styles dans [la feuille commune](../frontend/src/styles/site.css). Une entrée propre à une section, comme celle de la frise, utilise `data-reveal-custom` et garde ses styles dans le composant.
 
 ### Titre tapé au clavier
 
