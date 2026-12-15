@@ -194,3 +194,117 @@ collections:
           - { label: Année, name: year, widget: string, hint: "Par exemple 2025-2026." }
           - { label: Portrait, name: photo, widget: image, required: false }
           - *published
+
+  # Page texts: titles, introductions and buttons. Each file is one page, see frontend/src/content/pages.
+  # In every text, مُعاوَنة is set in the calligraphic font, and the spaces before ? ! : ; » are handled.
+  - name: pages
+    label: Textes des pages
+    description: Titres, phrases d’introduction et boutons de chaque page. Les listes (événements, équipe…) se modifient dans leurs propres rubriques.
+    editor: { preview: false }
+    files:
+      - name: links
+        label: Liens et coordonnées
+        file: frontend/src/content/pages/liens.yaml
+        format: yaml
+        fields:
+          - { label: Instagram, name: instagram, widget: string, hint: "Adresse complète du compte, commençant par https://" }
+          - { label: Adhésion (HelloAsso), name: membership, widget: string, hint: "Lien du bouton « Adhérer » du menu et de l’accueil." }
+          - { label: Don (HelloAsso), name: donation, widget: string, hint: "Lien « Faire un don » du pied de page." }
+          - { label: Page HelloAsso, name: helloasso, widget: string, hint: "Lien HelloAsso de la page Contact." }
+          - { label: Adresse postale, name: address, widget: text, hint: "Une ligne par ligne d’adresse." }
+          - { label: Phrase du pied de page, name: footerTagline, widget: string }
+
+      - name: home
+        label: Accueil
+        file: frontend/src/content/pages/accueil.yaml
+        format: yaml
+        fields:
+          - { label: Titre du bandeau, name: heroTitle, widget: text, hint: "Un retour à la ligne commence la deuxième ligne du titre. Il se tape lettre par lettre à l’ouverture." }
+          - { label: Phrase du bandeau, name: heroText, widget: text }
+          - { label: Lien du bandeau, name: heroLink, widget: string, hint: "Mène à la page L’asso." }
+          - { label: Titre « Nos formats », name: formatsTitle, widget: string }
+          - { label: Phrase « Nos formats », name: formatsIntro, widget: text }
+          - { label: Titre « Adhérer », name: joinTitle, widget: string }
+          - { label: Texte « Adhérer », name: joinText, widget: text }
+          - { label: Avantages, name: joinPerks, widget: list, field: { label: Avantage, name: perk, widget: string }, hint: "Une phrase courte par avantage, cochée à l’écran." }
+          - { label: Bouton « Adhérer », name: joinButton, widget: string }
+          - { label: Titre des partenaires, name: partnersTitle, widget: string }
+
+      - name: asso
+        label: L’asso
+        file: frontend/src/content/pages/asso.yaml
+        format: yaml
+        fields:
+          - { label: Titre d’ouverture, name: missionTitle, widget: string, hint: "Se tape lettre par lettre à l’ouverture." }
+          - { label: Signature, name: missionSignature, widget: string }
+          - { label: Phrase d’ouverture, name: missionText, widget: text }
+          - { label: Titre « Le nom et le logo », name: nameTitle, widget: string }
+          - { label: Texte « Le nom et le logo », name: nameText, widget: text }
+          - label: Symboles du logo
+            name: symbols
+            widget: list
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: text, widget: text }
+          - { label: Titre « Mot de la présidente », name: presidentTitle, widget: string }
+          - { label: Titre « Notre histoire », name: historyTitle, widget: string }
+          - { label: Phrase « Notre histoire », name: historyIntro, widget: text }
+          - { label: Titre « Nos pôles », name: polesTitle, widget: string }
+          - { label: Phrase « Nos pôles », name: polesIntro, widget: text }
+          - { label: Question sous les pôles, name: polesQuestion, widget: string }
+          - { label: Bouton sous les pôles, name: polesButton, widget: string, hint: "Mène à la page Contact." }
+          - { label: Titre « L’équipe », name: teamTitle, widget: string }
+          - { label: Phrase « L’équipe », name: teamIntro, widget: text }
+
+      - name: events
+        label: Événements
+        file: frontend/src/content/pages/evenements.yaml
+        format: yaml
+        fields:
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Titre du prochain événement, name: upcomingLabel, widget: string, hint: "Aussi sur l’accueil." }
+          - { label: Texte sans événement annoncé, name: noUpcoming, widget: text }
+          - { label: Bouton vers les annonces, name: announcementsButton, widget: string, hint: "Mène à Instagram." }
+          - { label: Titre de la liste, name: listTitle, widget: string }
+          - { label: Titre de la page « Tous les événements », name: fullListTitle, widget: string }
+          - { label: Texte sans événement, name: emptyList, widget: string }
+          - { label: Bouton « Voir tous », name: seeAllButton, widget: string }
+
+      - name: gallery
+        label: Galerie
+        file: frontend/src/content/pages/galerie.yaml
+        format: yaml
+        fields:
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Phrase d’introduction, name: intro, widget: text }
+          - { label: Texte sans photo, name: empty, widget: text }
+          - { label: Bouton sans photo, name: emptyButton, widget: string, hint: "Mène à Instagram." }
+
+      - name: partners
+        label: Partenaires
+        file: frontend/src/content/pages/partenaires.yaml
+        format: yaml
+        fields:
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Titre de la liste, name: listTitle, widget: string }
+          - { label: Phrase d’introduction, name: intro, widget: text }
+          - { label: Texte sans partenaire, name: empty, widget: string }
+          - { label: Question en bas de page, name: proposeQuestion, widget: string }
+          - { label: Bouton en bas de page, name: proposeButton, widget: string, hint: "Mène à la page Contact." }
+
+      - name: contact
+        label: Contact
+        file: frontend/src/content/pages/contact.yaml
+        format: yaml
+        fields:
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Titre « Nous trouver », name: findUsTitle, widget: string }
+          - { label: Titre des questions, name: faqTitle, widget: string }
+          - label: Questions et réponses
+            name: faq
+            widget: list
+            summary: "{{fields.question}}"
+            hint: "La première question est ouverte à l’arrivée sur la page. Glisser pour changer l’ordre."
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Réponse, name: answer, widget: text }

@@ -1,13 +1,15 @@
 ---
+import MoanaText from "../components/MoanaText.astro";
+import { gallery, links } from "../lib/pages";
 import GalleryGrid from "../components/GalleryGrid.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { galleryHasDemo, galleryPhotos } from "../lib/content";
 ---
 
-<SiteLayout title="Galerie — Moana">
+<SiteLayout title={`${gallery.title} — Moana`}>
   <header class="hero title-band" id="top">
     <div class="in">
-      <h1>Galerie</h1>
+      <h1><MoanaText text={gallery.title} /></h1>
     </div>
   </header>
 
@@ -16,14 +18,14 @@ import { galleryHasDemo, galleryPhotos } from "../lib/content";
       <div class="in">
         {galleryPhotos.length > 0 ? (
           <>
-            <p class="gallery-intro">Des moments partagés lors des rencontres MOANA. Sélectionner une photo pour l’agrandir.</p>
+            <p class="gallery-intro"><MoanaText text={gallery.intro} /></p>
             <GalleryGrid />
             {galleryHasDemo && <p class="gallery-note">Photos de démonstration, en attendant les photos des événements MOANA.</p>}
           </>
         ) : (
           <div class="gallery-empty">
-            <p>Les photos des rencontres arrivent bientôt. En attendant, elles sont sur Instagram.</p>
-            <a class="btn btn-paper" href="https://www.instagram.com/moana_uga/">Voir les photos sur Instagram</a>
+            <p><MoanaText text={gallery.empty} /></p>
+            <a class="btn btn-paper" href={links.instagram}><MoanaText text={gallery.emptyButton} /></a>
           </div>
         )}
       </div>

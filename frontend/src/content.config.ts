@@ -110,4 +110,83 @@ const presidentWord = defineCollection({
   }),
 });
 
-export const collections = { members, poles, history, partners, events, gallery, presidentWord };
+// Page texts: one YAML file per page in src/content/pages, edited as « Textes des pages » in the editor.
+const text = z.string().trim().min(1);
+const page = <T extends z.ZodRawShape>(file: string, shape: T) =>
+  defineCollection({ loader: glob({ pattern: `${file}.yaml`, base: "./src/content/pages" }), schema: z.object(shape) });
+
+const siteLinks = page("liens", {
+  instagram: z.string().url(),
+  membership: z.string().url(),
+  donation: z.string().url(),
+  helloasso: z.string().url(),
+  /** One line per address line. */
+  address: text,
+  footerTagline: text,
+});
+
+const homePage = page("accueil", {
+  /** A line break starts the title's second line. */
+  heroTitle: text,
+  heroText: text,
+  heroLink: text,
+  formatsTitle: text,
+  formatsIntro: text,
+  joinTitle: text,
+  joinText: text,
+  joinPerks: z.array(text),
+  joinButton: text,
+  partnersTitle: text,
+});
+
+const assoPage = page("asso", {
+  missionTitle: text,
+  missionSignature: text,
+  missionText: text,
+  nameTitle: text,
+  nameText: text,
+  symbols: z.array(z.object({ title: text, text })),
+  presidentTitle: text,
+  historyTitle: text,
+  historyIntro: text,
+  polesTitle: text,
+  polesIntro: text,
+  polesQuestion: text,
+  polesButton: text,
+  teamTitle: text,
+  teamIntro: text,
+});
+
+const eventsPage = page("evenements", {
+  title: text,
+  upcomingLabel: text,
+  noUpcoming: text,
+  announcementsButton: text,
+  listTitle: text,
+  fullListTitle: text,
+  emptyList: text,
+  seeAllButton: text,
+});
+
+const galleryPage = page("galerie", { title: text, intro: text, empty: text, emptyButton: text });
+
+const partnersPage = page("partenaires", {
+  title: text,
+  listTitle: text,
+  intro: text,
+  empty: text,
+  proposeQuestion: text,
+  proposeButton: text,
+});
+
+const contactPage = page("contact", {
+  title: text,
+  findUsTitle: text,
+  faqTitle: text,
+  faq: z.array(z.object({ question: text, answer: text })),
+});
+
+export const collections = {
+  members, poles, history, partners, events, gallery, presidentWord,
+  siteLinks, homePage, assoPage, eventsPage, galleryPage, partnersPage, contactPage,
+};

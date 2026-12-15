@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { asso } from "../lib/pages";
 import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
 import { showReviewContent } from "../data/review-mode";
@@ -11,9 +13,9 @@ const teamPhoto = showReviewContent ? (await import("../assets/home/team-demo.pn
 <section id="asso" class="mission wave-edge" aria-labelledby="mission-title">
   <div class:list={["in", "mission-grid", { "has-photo": teamPhoto }]}>
     <div class="mission-text" data-reveal-group>
-      <h2 id="mission-title" data-typed>La culture arabe sur le campus</h2>
-      <p class="mission-founder">Présidente &amp; Fondatrice&#8239;: Aïsha</p>
-      <p class="mission-lede">Des étudiantes et étudiants de l’UGA ont créé Moana en 2023 pour faire découvrir la culture arabe sur le campus.</p>
+      <h2 id="mission-title" data-typed><MoanaText text={asso.missionTitle} /></h2>
+      <p class="mission-founder"><MoanaText text={asso.missionSignature} /></p>
+      <p class="mission-lede"><MoanaText text={asso.missionText} /></p>
     </div>
     {teamPhoto && (
       <figure class="mission-photo">
