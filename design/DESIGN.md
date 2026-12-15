@@ -272,15 +272,15 @@ Le pied de page commun conserve le vert de la palette en fond. Le lien FAQ et le
 
 ### Apparition au défilement
 
-Les textes et les cartes entrent à l'écran quand leur bord haut passe un tiers d'écran au-dessus du bas de l'écran, donc bien en vue : chaque élément attend sa propre apparition, pour qu'on le voie bouger. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, chaque enfant entre quand il arrive à cette ligne ; ceux qui l'atteignent ensemble, comme les cartes d'une même rangée, se suivent à 120 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. La valeur de l'attribut choisit l'entrée selon le contenu :
+Les textes et les cartes entrent à l'écran quand leur bord haut atteint 55 % de la hauteur de l'écran, près du milieu, donc bien en vue ; l'entrée démarre 150 ms plus tard : chaque élément attend sa propre apparition, pour qu'on le voie bouger. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, chaque enfant entre quand il arrive à cette ligne ; ceux qui l'atteignent ensemble, comme les cartes d'une même rangée, se suivent à 160 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. La valeur de l'attribut choisit l'entrée selon le contenu :
 
 | Valeur | Pour | Mouvement |
 |---|---|---|
-| aucune | titres, textes, boutons | montée de 2,5 rem en fondu, 900 ms, départ vif et fin douce (`cubic-bezier(.22, 1, .36, 1)`) |
-| `rows` (groupe) | rangées alternées de « Quelle ambiance ? » | la porte reste immobile ; la description arrive de 5 rem depuis l'extérieur et rejoint sa porte, en 1 s. Jusqu'à 760 px, où elle est sous la porte, elle monte |
-| `cards` (groupe) | pôles, événements, partenaires | chaque carte monte de 3 rem en grandissant depuis 88 %, avec un léger dépassement (`cubic-bezier(.34, 1.3, .64, 1)`), 800 ms |
-| `band` | bande défilante de l'équipe | la bande arrive de 9 rem par la droite, côté d'où elle défile, 1,1 s |
-| `script` (groupe) | mot arabe de « Le nom et le logo » | les lettres apparaissent de droite à gauche, dans le sens de l'écriture, en 1,4 s ; la translittération et le sens montent dessous |
+| aucune | titres, textes, boutons | montée de 2,5 rem en fondu, 1,3 s, départ vif et fin douce (`cubic-bezier(.22, 1, .36, 1)`) |
+| `rows` (groupe) | rangées alternées de « Quelle ambiance ? » | la porte reste immobile ; la description arrive de 5 rem depuis l'extérieur et rejoint sa porte, en 1,4 s. Jusqu'à 760 px, où elle est sous la porte, elle monte |
+| `cards` (groupe) | pôles, événements, partenaires | chaque carte monte de 3 rem en grandissant depuis 88 %, avec un léger dépassement (`cubic-bezier(.34, 1.3, .64, 1)`), 1,15 s |
+| `band` | bande défilante de l'équipe | la bande arrive de 9 rem par la droite, côté d'où elle défile, 1,5 s |
+| `script` (groupe) | mot arabe de « Le nom et le logo » | les lettres apparaissent de droite à gauche, dans le sens de l'écriture, en 1,9 s ; la translittération et le sens montent dessous |
 
 Les photos, le logo de la mission et la bande des partenaires ne s'animent pas : ils sont là dès que la section arrive. La bande de chiffres et le bloc « Prochain événement » restent aussi à l'écart, sans entrée.
 
