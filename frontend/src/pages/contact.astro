@@ -116,13 +116,10 @@ const questions = [
         </div>
         <div class="qa">
           {questions.map(({ question, answer }, index) => (
-            <details class="faq-card circle-reveal" open={index === 0}>
+            <details class="faq-item" open={index === 0}>
               <summary class="faq-question">
-                <span class="faq-question-content">{question}</span>
-                <span class="faq-card-fill circle-reveal-fill" aria-hidden="true" hidden>
-                  <span class="faq-question-content">{question}</span>
-                  <span class="faq-answer-copy">{answer}</span>
-                </span>
+                <span>{question}</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" /></svg>
               </summary>
               <div class="faq-answer"><p>{answer}</p></div>
             </details>
@@ -162,14 +159,13 @@ const questions = [
   }
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Each answer unfolds and folds over 280 ms; the chevron turns with it (styles below).
   document.querySelectorAll<HTMLDetailsElement>(".faq details").forEach((item) => {
     const summary = item.querySelector("summary");
     const answer = item.querySelector<HTMLElement>(".faq-answer");
-    const answerCopy = item.querySelector<HTMLElement>(".faq-answer-copy");
-    if (!summary || !answer || !answerCopy || typeof answer.animate !== "function") return;
+    if (!summary || !answer || typeof answer.animate !== "function") return;
 
     let animation: Animation | undefined;
-    let copyAnimation: Animation | undefined;
     let opening = item.open;
 
     summary.addEventListener("click", (event) => {
@@ -178,36 +174,21 @@ const questions = [
 
       const height = item.open ? parseFloat(getComputedStyle(answer).height) : 0;
       const opacity = item.open ? getComputedStyle(answer).opacity : "0";
-      const answerColor = item.open ? getComputedStyle(answer).color : "var(--faq-answer-resting)";
-      const copyColor = item.open ? getComputedStyle(answerCopy).color : "var(--green-2)";
       opening = animation ? !opening : !item.open;
       item.toggleAttribute("data-closing", !opening);
       animation?.cancel();
-      copyAnimation?.cancel();
       if (opening) item.open = true;
 
-      const endOpacity = opening ? 1 : 0;
-      const timing = { duration: 280, easing: "ease", fill: "both" } as const;
       animation = answer.animate([
-        { height: `${height}px`, opacity, color: answerColor },
-        {
-          height: opening ? `${answer.scrollHeight}px` : "0px",
-          opacity: endOpacity,
-          color: opening ? "var(--faq-answer-open)" : "var(--faq-answer-resting)",
-        },
-      ], timing);
-      copyAnimation = answerCopy.animate([
-        { opacity, color: copyColor },
-        { opacity: endOpacity, color: "var(--faq-copy-color)" },
-      ], timing);
+        { height: `${height}px`, opacity },
+        { height: opening ? `${answer.scrollHeight}px` : "0px", opacity: opening ? 1 : 0 },
+      ], { duration: 280, easing: "ease", fill: "both" });
 
       animation.onfinish = () => {
         item.open = opening;
         item.removeAttribute("data-closing");
         animation?.cancel();
-        copyAnimation?.cancel();
         animation = undefined;
-        copyAnimation = undefined;
       };
     });
 
@@ -249,58 +230,64 @@ const questions = [
     text-align: center;
   }
 
-  .faq-card {
-    --faq-answer-resting: var(--green-2);
-    --faq-answer-open: var(--green);
+  /* A plain list: no cards, only a thin rule under each question. The question is large and semibold,
+     a thin chevron on its right points down when closed and up when open, and the answer reads as
+     ordinary text beneath it. */
+  .faq .qa {
+    gap: 0;
+    inline-size: 100%;
+    max-inline-size: 52rem;
+  }
+
+  .faq-item {
     padding: 0;
+    border: 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--green) 18%, transparent);
+    border-radius: 0;
+    background: none;
   }
 
   .faq-question {
-    display: block;
-    border-radius: inherit;
-  }
-
-  .faq-question:focus-visible {
-    outline-color: var(--green);
-    outline-offset: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-block-size: calc(44px / var(--site-scale));
+    padding-block: clamp(1.4rem, 3vw, 2rem);
+    font-size: clamp(1.15rem, calc(1rem + .6vw), 1.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--green);
   }
 
   .faq-question::after {
     content: none;
   }
 
-  .faq-question-content {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
+  .faq-question:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
   }
 
-  .faq-question-content::after {
-    content: "+";
-    font-family: var(--f-display);
-    font-size: 1.4rem;
-    line-height: 1;
-    color: var(--olive);
+  .faq-chevron {
+    flex: none;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  details[open] .faq-question-content::after {
-    content: "−";
+  details[open]:not([data-closing]) .faq-chevron {
+    rotate: 180deg;
   }
 
-  .faq-card-fill {
-    display: block;
-    background: var(--on-green);
-    color: var(--green);
-  }
-
-  .faq-card-fill .faq-question-content::after {
-    color: inherit;
-  }
-
-  .faq-question:focus-visible .faq-card-fill {
-    box-shadow: inset 0 0 0 2px var(--green);
-    border-radius: inherit;
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-chevron {
+      transition: rotate 280ms ease;
+    }
   }
 
   .faq-answer {
@@ -308,47 +295,13 @@ const questions = [
     overflow: clip;
   }
 
-  .faq-answer p, .faq-answer-copy {
-    margin: 0;
-    padding: 0 1.25rem 1rem;
-    font-weight: 400;
-  }
-
-  .faq-answer {
-    color: var(--faq-answer-open);
-  }
-
   .faq-answer p {
-    color: inherit;
-  }
-
-  .faq-answer-copy {
-    --faq-copy-color: var(--green-2);
-    color: var(--faq-copy-color);
-  }
-
-  .faq-card:not([data-closing]):has(> summary:focus-visible) .faq-answer-copy {
-    --faq-copy-color: var(--green);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .faq-card:not([data-closing]):hover .faq-answer-copy {
-      --faq-copy-color: var(--green);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .faq-answer-copy {
-      transition: color .28s ease;
-    }
-  }
-
-  .faq-answer-copy {
-    display: none;
-  }
-
-  details[open] .faq-answer-copy {
-    display: block;
+    max-inline-size: 62ch;
+    margin: 0;
+    padding-block-end: clamp(1.4rem, 3vw, 2rem);
+    font-size: clamp(1rem, calc(.95rem + .25vw), 1.15rem);
+    line-height: 1.65;
+    color: var(--ink);
   }
 
   .contact-options {
