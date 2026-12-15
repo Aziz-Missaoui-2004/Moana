@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { asso } from "../lib/pages";
 import SectionWave from "./SectionWave.astro";
 import { history } from "../lib/content";
 
@@ -39,8 +41,8 @@ const markers = milestones.map((_, index) => {
   <section class="asso-history wave-edge" id="histoire" aria-labelledby="history-title">
     <div class="in">
       <div class="history-head" data-reveal-group>
-        <h2 id="history-title">Notre histoire</h2>
-        <p>Des soirées d’aujourd’hui à la première réunion, les moments qui ont fait Moana.</p>
+        <h2 id="history-title"><MoanaText text={asso.historyTitle} /></h2>
+        <p><MoanaText text={asso.historyIntro} /></p>
       </div>
 
       <ol class="history" data-reveal-custom style={`--columns: ${columns}; --draw: ${DRAW_MS}ms`}>

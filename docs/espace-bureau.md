@@ -13,8 +13,12 @@ Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au c
 | Partenaires | La bande de l’accueil et la page Partenaires |
 | Galerie | Les photos de la page Galerie |
 | Page L’asso › Mot de la présidente | Le texte, la signature et le portrait |
+| Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), l’adresse postale de Contact et la phrase du pied de page |
+| Textes des pages › Accueil, L’asso, Événements, Galerie, Partenaires, Contact | Les titres, phrases d’introduction et boutons de chaque page, les avantages de l’adhésion, les symboles du logo et les questions-réponses de Contact |
 
-Les textes fixes des pages (accroches, introductions, « Nos formats », « Retour sur… ») ne sont pas encore modifiables ici : ce sera la prochaine étape.
+Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d’écran, les mentions de démonstration et le contenu de démonstration de « Nos formats », « Retour sur… » et des chiffres, en attendant les vraies données.
+
+**Écrire les textes.** Le mot مُعاوَنة, avec ou sans voyelles, prend tout seul la police calligraphique. Il suffit de taper une espace normale avant `?`, `!`, `:`, `;` et `»` : le site la remplace par une espace fine insécable, pour que le signe ne passe jamais seul à la ligne. Dans le titre du bandeau de l’accueil, un retour à la ligne commence la deuxième ligne. Un champ ne peut pas rester vide : l’enregistrement est alors refusé.
 
 ## Comment ça marche
 
@@ -38,7 +42,7 @@ Il faut un compte GitHub qui a les droits d’écriture sur le dépôt `Aziz-Mis
 
 ## Pour le développeur
 
-- Les fiches sont des fichiers YAML dans `frontend/src/content/<rubrique>/`, un par élément. Leurs champs sont définis dans `frontend/src/content.config.ts` et doivent correspondre à `frontend/public/admin/config.yml` (Sveltia CMS).
+- Les fiches sont des fichiers YAML dans `frontend/src/content/<rubrique>/`, un par élément. Les textes des pages sont dans `frontend/src/content/pages/`, un fichier par page, lus par `frontend/src/lib/pages.ts` et affichés avec le composant `MoanaText` (police de مُعاوَنة, espaces fines, retours à la ligne). Leurs champs sont définis dans `frontend/src/content.config.ts` et doivent correspondre à `frontend/public/admin/config.yml` (Sveltia CMS).
 - `frontend/src/lib/content.ts` lit les fiches pour les composants et masque hors mode revue celles qui ne sont pas publiées.
 - Les photos envoyées vont dans `frontend/src/assets/uploads/` et sont notées `/uploads/<fichier>` dans les fiches. Une photo absente fait échouer la compilation, avec le nom de la fiche concernée.
 - Ajouter une rubrique : un dossier dans `src/content`, une collection dans `content.config.ts`, la même dans `config.yml`, puis la lecture dans `lib/content.ts`.

@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { links } from "../lib/pages";
 const year = new Date().getUTCFullYear();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
@@ -7,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <div class="in footer-content">
     <div class="footer-information">
       <div class="footer-directory">
-        <a class="footer-resource link-underline link-underline-from-left" href="https://www.helloasso.com/associations/moana/formulaires/1">
+        <a class="footer-resource link-underline link-underline-from-left" href={links.donation}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20 4.5 13a4.5 4.5 0 0 1 6.4-6.4L12 7.7l1.1-1.1a4.5 4.5 0 0 1 6.4 6.4Z"/>
           </svg>
@@ -27,11 +29,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           <img src={`${base}/moana-logo.webp`} alt="" width="44" height="44" loading="lazy">
           <bdi class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</bdi>
         </a>
-        <p>Association étudiante de culture arabe à l’Université Grenoble Alpes.</p>
+        <p><MoanaText text={links.footerTagline} /></p>
       </div>
     </div>
     <div class="footer-actions" id="suivre">
-      <a class="btn footer-pill circle-reveal" href="https://www.instagram.com/moana_uga/">
+      <a class="btn footer-pill circle-reveal" href={links.instagram}>
         {[false, true].map((isFill) => (
           <span class:list={["footer-pill-content", { "footer-pill-fill circle-reveal-fill": isFill }]} aria-hidden={isFill ? "true" : undefined} hidden={isFill}>
             <span class="footer-pill-icon">

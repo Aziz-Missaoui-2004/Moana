@@ -1,4 +1,5 @@
 ---
+import { links as siteLinks } from "../lib/pages";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pathname = Astro.url.pathname.slice(base.length).replace(/\/$/, "");
 const links = [
@@ -8,7 +9,7 @@ const links = [
   { label: "Nos partenaires", href: `${base}/partenaires` },
   { label: "Contact", href: `${base}/contact/` },
   // Membership opens the HelloAsso membership form directly.
-  { label: "Adhérer", href: "https://www.helloasso.com/associations/moana/adhesions/moana" },
+  { label: "Adhérer", href: siteLinks.membership },
 ];
 ---
 

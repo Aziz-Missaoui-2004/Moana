@@ -14,6 +14,7 @@ interface Props {
 
 const { event } = Astro.props;
 import MoanaText from "./MoanaText.astro";
+import { eventsTexts, links } from "../lib/pages";
 ---
 
 <section class:list={["upcoming", { "upcoming-featured": event }]} id="prochain-evenement" aria-labelledby="upcoming-title">
@@ -25,7 +26,7 @@ import MoanaText from "./MoanaText.astro";
         </div>
       )}
       <div class="event-information">
-        <h2 class="label" id="upcoming-title">Prochain événement</h2>
+        <h2 class="label" id="upcoming-title"><MoanaText text={eventsTexts.upcomingLabel} /></h2>
         {event ? (
           <>
             <h3><MoanaText text={event.title} /></h3>
@@ -41,9 +42,9 @@ import MoanaText from "./MoanaText.astro";
           </>
         ) : (
           <>
-            <p>Aucune nouvelle date n’est annoncée pour le moment.</p>
+            <p><MoanaText text={eventsTexts.noUpcoming} /></p>
             <div class="action">
-              <a class="btn btn-beige" href="https://www.instagram.com/moana_uga/">Voir les annonces</a>
+              <a class="btn btn-beige" href={links.instagram}><MoanaText text={eventsTexts.announcementsButton} /></a>
             </div>
           </>
         )}
