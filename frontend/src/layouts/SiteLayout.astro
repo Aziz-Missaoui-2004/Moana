@@ -28,6 +28,21 @@ const { title } = Astro.props;
 </html>
 
 <script>
+  // Scroll restoration. The browser's own restoration misplaces the page under the site-wide CSS zoom
+  // (a reload at the top lands 65 px down on phones), so the site keeps the position itself, per page, for
+  // the browser session: saved when leaving, put back exactly on a reload or a back/forward visit only.
+  // Runs before the reveal setup, which depends on what is on screen.
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+    const key = `moana-scroll:${location.pathname}`;
+    const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const saved = Number(sessionStorage.getItem(key));
+    if ((entry?.type === "reload" || entry?.type === "back_forward") && saved > 0 && !location.hash) {
+      window.scrollTo({ top: saved, behavior: "instant" });
+    }
+    window.addEventListener("pagehide", () => sessionStorage.setItem(key, String(window.scrollY)));
+  }
+
   document.querySelectorAll<HTMLElement>(".circle-reveal").forEach((button) => {
     let origin: { x: number; y: number } | undefined;
 

@@ -8,7 +8,7 @@ L’[accueil de travail](../frontend/src/pages/index.astro) est le modèle visue
 
 Les sections « Palette », « Typographie » et « Accueil » s’appuient sur la page livrée. Les layouts des futures pages et du bureau sont des règles de prolongement. Les écarts identifiés en fin de document guident les corrections lorsqu’on intervient sur les éléments concernés.
 
-Le site public utilise une échelle d’affichage de 88 % sur ordinateur et sur téléphone. Le zoom du navigateur reste disponible.
+Le site public utilise une échelle d’affichage de 88 % sur ordinateur et sur téléphone. Le zoom du navigateur reste disponible. Avec cette échelle, le navigateur replace mal la page au rechargement (65 px trop bas sur téléphone) : le site garde lui-même la position de chaque page pendant la session et la remet exactement au rechargement ou au retour arrière ; une page ouverte par un lien commence en haut, ou à son ancre.
 
 ## Direction artistique
 
