@@ -321,14 +321,6 @@ details p{margin-top:.6rem;color:var(--muted)}
     animation-delay: var(--reveal-wait);
   }
 
-  /* Script: in the group, the Arabic lettering appears from right to left, in its writing direction,
-     while its transliteration and meaning rise beneath it */
-  [data-reveal-group="script"] > [lang="ar"] {
-    --reveal-name: reveal-script;
-    --reveal-duration: 1900ms;
-    --reveal-ease: cubic-bezier(.45, 0, .2, 1);
-  }
-
   /* Band: a looping strip slides in from the side it scrolls from */
   [data-reveal="band"] {
     --reveal-name: reveal-band;
@@ -383,17 +375,6 @@ details p{margin-top:.6rem;color:var(--muted)}
   }
 }
 
-/* Negative insets leave room for the vowel marks above and below the letters */
-@keyframes reveal-script {
-  from {
-    clip-path: inset(-30% -10% -30% 100%);
-  }
-
-  to {
-    clip-path: inset(-30% -10% -30% 0);
-  }
-}
-
 @keyframes reveal-band {
   from {
     opacity: 0;
@@ -421,4 +402,48 @@ details p{margin-top:.6rem;color:var(--muted)}
     opacity: 0;
     translate: 5rem 0;
   }
+}
+
+/* Typed titles (DESIGN.md, « Titre tapé au clavier »): the real text is kept for assistive technology,
+   the typed copy shows each character once it is typed. The script only runs without reduced motion. */
+[data-typed] .title-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-typed] .typed-char:not(.is-typed) {
+  visibility: hidden;
+}
+
+[data-typed] .typed-char.is-caret {
+  position: relative;
+}
+
+/* Caret just after the last typed character, on its reading side (left of an Arabic letter) */
+[data-typed] .typed-char.is-caret::after {
+  content: "";
+  position: absolute;
+  inset-block: .12em .08em;
+  inset-inline-start: calc(100% + .04em);
+  inline-size: .07em;
+  background: currentColor;
+}
+
+/* Arabic lines are tall to leave room for the vowel marks: a shorter caret keeps to the letters */
+[data-typed] .typed-char.is-caret:lang(ar)::after {
+  inset-block: .55em .45em;
+  inline-size: .05em;
+}
+
+[data-typed] .typed-done .is-caret::after {
+  animation: caret-blink 1s steps(1) 3 forwards;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+  to { opacity: 0; }
 }

@@ -94,7 +94,9 @@ const { title } = Astro.props;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const units = [
     ...document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-custom]"),
-    ...Array.from(document.querySelectorAll<HTMLElement>("[data-reveal-group]"), (group) => Array.from(group.children) as HTMLElement[]).flat(),
+    ...Array.from(document.querySelectorAll<HTMLElement>("[data-reveal-group]"), (group) => Array.from(group.children) as HTMLElement[])
+      .flat()
+      .filter((element) => !element.hasAttribute("data-typed")),
   ];
 
   if (units.length > 0 && !reduced && "IntersectionObserver" in window) {
@@ -144,6 +146,103 @@ const { title } = Astro.props;
       observer.observe(element);
     }
     if (pending.size > 0) document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+  }
+</script>
+
+<script>
+  // Typed titles (DESIGN.md, « Titre tapé au clavier »). Each title marked data-typed keeps its real text
+  // for assistive technology and types an aria-hidden copy whose characters already hold their final place,
+  // so the layout never moves. A title on the first screen starts 350 ms after load; any other starts once
+  // it appears on screen, after the same 500 ms wait as the scroll entrances. Skipped with reduced motion.
+  const titles = Array.from(document.querySelectorAll<HTMLElement>("[data-typed]"));
+  if (titles.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const segmenter = "Segmenter" in Intl ? new Intl.Segmenter("fr", { granularity: "grapheme" }) : undefined;
+
+    const prepare = (title: HTMLElement) => {
+      const typed = document.createElement("span");
+      typed.className = "typed";
+      typed.setAttribute("aria-hidden", "true");
+      typed.append(...Array.from(title.childNodes, (node) => node.cloneNode(true)));
+
+      // One span per grapheme, so Arabic letters keep their vowel marks.
+      const walker = document.createTreeWalker(typed, NodeFilter.SHOW_TEXT);
+      const textNodes: Text[] = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
+      const characters: HTMLSpanElement[] = [];
+      for (const node of textNodes) {
+        const parts = segmenter ? Array.from(segmenter.segment(node.data), (part) => part.segment) : Array.from(node.data);
+        const spans = parts.map((part) => {
+          const span = document.createElement("span");
+          span.className = "typed-char";
+          span.textContent = part;
+          return span;
+        });
+        characters.push(...spans);
+        node.replaceWith(...spans);
+      }
+
+      const real = document.createElement("span");
+      real.className = "title-text";
+      real.append(...Array.from(title.childNodes));
+      title.append(real, typed);
+      return { typed, characters };
+    };
+
+    // A human rhythm: uneven keystrokes, a breath after a comma and when the text changes element or line.
+    const type = ({ typed, characters }: ReturnType<typeof prepare>) => {
+      let index = 0;
+      let caret: HTMLSpanElement | undefined;
+      const typeNext = () => {
+        const character = characters[index];
+        if (!character) {
+          typed.classList.add("typed-done");
+          return;
+        }
+        caret?.classList.remove("is-caret");
+        character.classList.add("is-typed", "is-caret");
+        caret = character;
+        index += 1;
+        const next = characters[index];
+        const pause = character.textContent === "," || (next && next.parentElement !== character.parentElement) ? 210 : 0;
+        window.setTimeout(typeNext, 30 + Math.random() * 37 + pause);
+      };
+      typeNext();
+    };
+
+    const wait = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--reveal-wait")) || 500;
+    const waiting = new Map<HTMLElement, ReturnType<typeof prepare>>();
+    const start = (title: HTMLElement) => {
+      const parts = waiting.get(title);
+      if (!parts) return;
+      waiting.delete(title);
+      observer.unobserve(title);
+      window.setTimeout(() => type(parts), wait);
+      if (waiting.size === 0) document.removeEventListener("scroll", onScroll, { capture: true });
+    };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) start(entry.target as HTMLElement);
+    });
+    // Same fallback as the scroll entrances, for jumps the observer cannot see.
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        for (const title of waiting.keys()) if (title.getBoundingClientRect().top < window.innerHeight) start(title);
+      });
+    };
+
+    for (const title of titles) {
+      const onFirstScreen = title.getBoundingClientRect().top < window.innerHeight;
+      const parts = prepare(title);
+      if (onFirstScreen) {
+        window.setTimeout(() => type(parts), 350);
+      } else {
+        waiting.set(title, parts);
+        observer.observe(title);
+      }
+    }
+    if (waiting.size > 0) document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   }
 </script>
 
