@@ -69,7 +69,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             )}
             <div class="event-year-panel" id={year ? `events-${year}-panel` : undefined}>
             <div class="event-year-panel-inner">
-            <ul class:list={["event-row", { "event-grid": fullList }]} data-reveal-group="cards" tabindex={fullList ? undefined : 0} aria-labelledby={year ? `events-${year}` : "event-list-title"}>
+            <ul class:list={["event-row", { "event-grid": fullList }]} tabindex={fullList ? undefined : 0} aria-labelledby={year ? `events-${year}` : "event-list-title"}>
               {events.map(({ title, startsAt, image, past, summary, credit }, index) => (
                 <li class="event">
                   {image && <img class="event-photo" src={image} alt="" loading="lazy" />}
