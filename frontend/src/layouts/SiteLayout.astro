@@ -89,8 +89,8 @@ const { title } = Astro.props;
 <script>
   // Reveal on scroll. Each block marked data-reveal or data-reveal-custom, and each child of a
   // data-reveal-group, that starts below the first screen waits hidden (reveal-pending) and plays its
-  // entrance once (reveal-in) when it is itself well into view. Children of a group that arrive together
-  // enter one after the other. Styles live in site.css, and in the component for data-reveal-custom.
+  // entrance once (reveal-in), on its own, as soon as it appears on screen, after the wait set in site.css
+  // (--reveal-wait). Styles live in site.css, and in the component for data-reveal-custom.
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const units = [
     ...document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-custom]"),
@@ -98,9 +98,6 @@ const { title } = Astro.props;
   ];
 
   if (units.length > 0 && !reduced && "IntersectionObserver" in window) {
-    // Entrance line: near the middle of the screen, so the element is plainly in view before it moves.
-    const LINE = 0.55;
-
     const reveal = (element: HTMLElement) => {
       element.classList.replace("reveal-pending", "reveal-in");
       if (element.hasAttribute("data-reveal-custom")) return;
@@ -111,29 +108,11 @@ const { title } = Astro.props;
       Promise.allSettled(entrances.map((animation) => animation.finished)).then(() => element.classList.remove("reveal-in"));
     };
 
-    // Elements reached in the same frame enter together; within a group they follow each other, and
-    // beyond eight they share the last delay.
-    let batch: HTMLElement[] = [];
-    const flush = () => {
-      const counts = new Map<Element, number>();
-      for (const element of batch) {
-        const group = element.parentElement?.hasAttribute("data-reveal-group") ? element.parentElement : undefined;
-        if (group) {
-          const index = counts.get(group) ?? 0;
-          counts.set(group, index + 1);
-          element.style.setProperty("--reveal-index", String(Math.min(index, 8)));
-        }
-        reveal(element);
-      }
-      batch = [];
-    };
-
     const pending = new Set<HTMLElement>();
     const settle = (element: HTMLElement) => {
       if (!pending.delete(element)) return;
       observer.unobserve(element);
-      if (batch.length === 0) requestAnimationFrame(flush);
-      batch.push(element);
+      reveal(element);
       if (pending.size === 0) document.removeEventListener("scroll", onScroll, { capture: true });
     };
 
@@ -141,22 +120,19 @@ const { title } = Astro.props;
       for (const entry of entries) {
         if (entry.isIntersecting) settle(entry.target as HTMLElement);
       }
-    }, { rootMargin: `0px 0px -${Math.round((1 - LINE) * 100)}% 0px` });
+    });
 
     // A fast fling, the End key or an anchor can jump past an element between two frames, and the observer
-    // never sees it cross the line; at the very bottom of the page, the last elements can never reach it.
-    // On any scroll, the page's or a horizontal row's (caught on the way down), reveal those too. Elements
-    // still ahead in a horizontal row wait until they are reached.
+    // never sees it come into view. On any scroll, the page's or a horizontal row's (caught on the way
+    // down), reveal those too; elements still ahead in a horizontal row wait until they are reached.
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
         for (const element of pending) {
           const box = element.getBoundingClientRect();
-          const reached = box.top < window.innerHeight * (atBottom ? 1 : LINE);
-          if (reached && box.left < window.innerWidth) settle(element);
+          if (box.top < window.innerHeight && box.left < window.innerWidth) settle(element);
         }
       });
     };

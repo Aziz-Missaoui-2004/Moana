@@ -272,7 +272,7 @@ Le pied de page commun conserve le vert de la palette en fond. Le lien FAQ et le
 
 ### Apparition au défilement
 
-Les textes et les cartes entrent à l'écran quand leur bord haut atteint 55 % de la hauteur de l'écran, près du milieu, donc bien en vue ; l'entrée démarre 150 ms plus tard : chaque élément attend sa propre apparition, pour qu'on le voie bouger. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, chaque enfant entre quand il arrive à cette ligne ; ceux qui l'atteignent ensemble, comme les cartes d'une même rangée, se suivent à 160 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. La valeur de l'attribut choisit l'entrée selon le contenu :
+Chaque texte, carte ou bloc animé s'anime seul, dès qu'il apparaît en bas de l'écran : il attend alors 500 ms (`--reveal-wait`), puis joue son entrée. Les éléments ne s'enchaînent pas entre eux, même dans une rangée. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul ; dans un bloc `data-reveal-group`, chaque enfant est traité comme un élément à part. La valeur de l'attribut choisit l'entrée selon le contenu :
 
 | Valeur | Pour | Mouvement |
 |---|---|---|
@@ -284,7 +284,7 @@ Les textes et les cartes entrent à l'écran quand leur bord haut atteint 55 % d
 
 Les photos, le logo de la mission et la bande des partenaires ne s'animent pas : ils sont là dès que la section arrive. La bande de chiffres et le bloc « Prochain événement » restent aussi à l'écart, sans entrée.
 
-Ce qui est déjà à l'écran au chargement ne bouge pas. Seuls les éléments placés plus bas attendent, pour ne jamais retarder le premier affichage ni faire clignoter la page. Un élément dépassé d'un coup (défilement rapide, touche Fin, lien vers une ancre, saut au bout d'une rangée horizontale) s'affiche aussitôt, comme les derniers éléments quand on atteint le bas de la page. Dans une rangée qui défile horizontalement, une carte encore hors champ entre quand on la fait défiler jusqu'à elle. Les entrées latérales ne créent jamais de défilement horizontal : `main` coupe ce qui dépasse (`overflow-x: clip`). Sans JavaScript ou en mouvement réduit, tout est visible immédiatement. Le comportement est dans le script du gabarit commun (`SiteLayout`), et les styles dans [la feuille commune](../frontend/src/styles/site.css). Une entrée propre à une section, comme celle de la frise, utilise `data-reveal-custom` et garde ses styles dans le composant.
+Ce qui est déjà à l'écran au chargement ne bouge pas. Seuls les éléments placés plus bas attendent, pour ne jamais retarder le premier affichage ni faire clignoter la page. Un élément dépassé d'un coup (défilement rapide, touche Fin, lien vers une ancre, saut au bout d'une rangée horizontale) s'affiche aussitôt, comme les derniers éléments quand on atteint le bas de la page. Dans une rangée qui défile horizontalement, une carte encore hors champ entre quand on la fait défiler jusqu'à elle. Les entrées latérales ne créent jamais de défilement horizontal : `main` coupe ce qui dépasse (`overflow-x: clip`). Sans JavaScript ou en mouvement réduit, tout est visible immédiatement. Le comportement est dans le script du gabarit commun (`SiteLayout`), et les styles dans [la feuille commune](../frontend/src/styles/site.css). Une entrée propre à une section, comme celle de la frise, utilise `data-reveal-custom` et garde ses styles dans le composant. Elle respecte la même attente de 500 ms avant de commencer.
 
 ### Titre tapé au clavier
 
