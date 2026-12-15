@@ -1,4 +1,6 @@
 ---
+import MoanaText from "../components/MoanaText.astro";
+import { home } from "../lib/pages";
 import { Image } from "astro:assets";
 import HomeFormats from "../components/HomeFormats.astro";
 import HomeHighlight from "../components/HomeHighlight.astro";
@@ -22,9 +24,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="in">
         <div class="hero-grid">
           <div class="hero-text">
-            <h1 data-typed>Moana, <span class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</span><br>la culture arabe en partage</h1>
-            <p class="lede">À l’Université Grenoble Alpes, notre association étudiante fait découvrir les arts, le cinéma et les traditions arabes lors de rencontres ouvertes à toutes et tous.</p>
-            <a class="hero-link" href={`${base}/asso`}>Découvrir l’asso</a>
+            <h1 data-typed><MoanaText text={home.heroTitle} /></h1>
+            <p class="lede"><MoanaText text={home.heroText} /></p>
+            <a class="hero-link" href={`${base}/asso`}><MoanaText text={home.heroLink} /></a>
           </div>
           {teamPhoto ? (
             <figure class="team-photo">

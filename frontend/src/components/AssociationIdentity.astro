@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { asso } from "../lib/pages";
 import SectionWave from "./SectionWave.astro";
 import { bureau, history, poles, presidentWord } from "../lib/content";
 
@@ -18,12 +20,13 @@ const nextFill = presidentWord ? "var(--green)" : history.length > 0 ? "var(--bg
     <div class="name-text" data-reveal-group>
       <div class="name-head">
         <img class="name-logo" src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues" width="480" height="480" loading="lazy">
-        <h2>Le nom et le logo de Moana</h2>
+        <h2><MoanaText text={asso.nameTitle} /></h2>
       </div>
-      <p>Notre nom vient du mot arabe <span class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</span>, qui signifie « entraide ». Dans le logo, le rameau d’olivier et les vagues entourent le mot.</p>
+      <p><MoanaText text={asso.nameText} /></p>
       <div class="symbols">
-        <div class="symbol"><h3>Le rameau d'olivier</h3><p>Un arbre emblématique des terres arabes et méditerranéennes, symbole de paix et de transmission.</p></div>
-        <div class="symbol"><h3>Les vagues</h3><p>Le mouvement, les échanges et les traversées qui relient les cultures entre elles.</p></div>
+        {asso.symbols.map(({ title, text }) => (
+          <div class="symbol"><h3><MoanaText text={title} /></h3><p><MoanaText text={text} /></p></div>
+        ))}
       </div>
     </div>
   </div>

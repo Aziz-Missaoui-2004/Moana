@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { home } from "../lib/pages";
 import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
 import ArchFrame from "./ArchFrame.astro";
@@ -18,8 +20,8 @@ import { demoFormats } from "../data/home-sections";
           <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
           <circle r="2.2" />
         </svg>
-        <h2 id="formats-title">Quelle ambiance&#8239;?</h2>
-        <p>Atelier, projection ou scène&#8239;: trois façons de vivre la culture arabe sur le campus.</p>
+        <h2 id="formats-title"><MoanaText text={home.formatsTitle} /></h2>
+        <p><MoanaText text={home.formatsIntro} /></p>
       </div>
       <ul class="format-list" data-reveal-group="rows">
         {demoFormats.map(({ title, arabic, summary, image }) => (

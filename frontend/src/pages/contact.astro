@@ -1,23 +1,18 @@
 ---
+import MoanaText from "../components/MoanaText.astro";
+import { contact, links } from "../lib/pages";
 import SectionWave from "../components/SectionWave.astro";
 import { showReviewContent } from "../data/review-mode";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 const messageLimit = 2000;
 
-const questions = [
-  { question: "Faut-il parler arabe pour venir ?", answer: "Non. Nos événements sont en français et ouverts à tous. Si tu veux découvrir quelques mots, tu seras bien accueilli." },
-  { question: "Faut-il être adhérent pour participer aux événements ?", answer: "Nos événements sont gratuits. L'adhésion est un moyen de soutenir l'asso et de t'impliquer davantage." },
-  { question: "Où ont lieu les événements ?", answer: "Surtout sur le campus de Saint-Martin-d'Hères, notamment au bâtiment Stendhal, et parfois à l'extérieur pour des sorties." },
-  { question: "Comment être au courant des prochaines dates ?", answer: "Suis notre compte Instagram @moana_uga : on y annonce tous nos événements." },
-  { question: "Je veux m'investir dans l'organisation, comment faire ?", answer: "Envoie-nous un message sur Instagram. On cherche toujours des personnes motivées pour proposer et monter des projets." },
-];
 ---
 
 <SiteLayout title="Contact — Moana">
   <header class="hero title-band" id="top">
     <div class="in">
-      <h1>Contacter MOANA</h1>
+      <h1><MoanaText text={contact.title} /></h1>
     </div>
   </header>
 
@@ -26,13 +21,13 @@ const questions = [
       <div class="in">
         <div class:list={["contact-options", { "has-preview": showReviewContent }]}>
           <div class="contact-channels">
-            <h2>Nous trouver</h2>
+            <h2><MoanaText text={contact.findUsTitle} /></h2>
             <address class="contact-address">
               <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
                 <path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 1 1 16 0Z"/>
                 <circle cx="12" cy="10" r="2.5"/>
               </svg>
-              <span><strong>Adresse postale</strong><br>7 rue Émile Combes<br>38400 Saint-Martin-d’Hères</span>
+              <span><strong>Adresse postale</strong><br><MoanaText text={links.address} /></span>
             </address>
             {showReviewContent && (
               <p class="pending-contact">
@@ -45,7 +40,7 @@ const questions = [
             )}
             <ul class="contact-links" aria-label="MOANA en ligne">
               <li>
-                <a href="https://www.instagram.com/moana_uga/">
+                <a href={links.instagram}>
                   <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
                     <rect x="3" y="3" width="18" height="18" rx="5"/>
                     <circle cx="12" cy="12" r="4"/>
@@ -63,7 +58,7 @@ const questions = [
                 </li>
               )}
               <li>
-                <a href="https://www.helloasso.com/associations/moana">
+                <a href={links.helloasso}>
                   <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
                     <path d="M12 20 4.5 13a4.5 4.5 0 0 1 6.4-6.4L12 7.7l1.1-1.1a4.5 4.5 0 0 1 6.4 6.4Z"/>
                   </svg>
@@ -112,16 +107,16 @@ const questions = [
     <section class="faq wave-edge" id="faq">
       <div class="in">
         <div class="head">
-          <h2>Tu te demandes peut-être…</h2>
+          <h2><MoanaText text={contact.faqTitle} /></h2>
         </div>
         <div class="qa">
-          {questions.map(({ question, answer }, index) => (
+          {contact.faq.map(({ question, answer }, index) => (
             <details class="faq-item" open={index === 0}>
               <summary class="faq-question">
-                <span>{question}</span>
+                <span><MoanaText text={question} /></span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" /></svg>
               </summary>
-              <div class="faq-answer"><p>{answer}</p></div>
+              <div class="faq-answer"><p><MoanaText text={answer} /></p></div>
             </details>
           ))}
         </div>

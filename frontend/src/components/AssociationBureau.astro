@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { asso } from "../lib/pages";
 import { Image } from "astro:assets";
 import MemberAvatar from "./MemberAvatar.astro";
 import SectionWave from "./SectionWave.astro";
@@ -11,8 +13,8 @@ const copies = [0, 1, 2];
 {bureau.length > 0 && (
   <section class="asso-bureau wave-edge" id="bureau" aria-labelledby="bureau-title">
     <div class="in bureau-head" data-reveal-group>
-      <h2 id="bureau-title">Rencontrez l’équipe</h2>
-      <p>Les étudiantes et étudiants qui organisent les activités de MOANA cette année.</p>
+      <h2 id="bureau-title"><MoanaText text={asso.teamTitle} /></h2>
+      <p><MoanaText text={asso.teamIntro} /></p>
     </div>
 
     <div

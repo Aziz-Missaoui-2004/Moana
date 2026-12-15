@@ -1,4 +1,6 @@
 ---
+import MoanaText from "./MoanaText.astro";
+import { asso } from "../lib/pages";
 import { Image } from "astro:assets";
 import MemberAvatar from "./MemberAvatar.astro";
 import SectionWave from "./SectionWave.astro";
@@ -9,7 +11,7 @@ import { presidentWord as word } from "../lib/content";
   <section class="president-word wave-edge" id="mot-presidente" aria-labelledby="president-title">
     <div class="in president-grid">
       <figure class="president-quote" data-reveal-group>
-        <h2 id="president-title">Le mot de la présidente</h2>
+        <h2 id="president-title"><MoanaText text={asso.presidentTitle} /></h2>
         <blockquote>
           <p><span class="quote-mark" aria-hidden="true">“</span>{word.text}<span class="quote-mark quote-mark-end" aria-hidden="true">”</span></p>
         </blockquote>
