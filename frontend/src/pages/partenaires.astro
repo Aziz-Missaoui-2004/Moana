@@ -1,4 +1,6 @@
 ---
+import MoanaText from "../components/MoanaText.astro";
+import { partnersTexts } from "../lib/pages";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { partnerMarks } from "../data/partners";
 import { partners } from "../lib/content";
@@ -6,18 +8,18 @@ import { partners } from "../lib/content";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<SiteLayout title="Nos partenaires — Moana">
+<SiteLayout title={`${partnersTexts.title} — Moana`}>
   <header class="hero title-band" id="top">
     <div class="in">
-      <h1>Nos partenaires</h1>
+      <h1><MoanaText text={partnersTexts.title} /></h1>
     </div>
   </header>
 
   <main id="contenu" tabindex="-1">
     <section class="partners-page" aria-labelledby="partners-list-title">
       <div class="in">
-        <h2 id="partners-list-title" class="partners-intro-title">Ils nous accompagnent</h2>
-        <p class="partners-intro">Université, associations, commerces et artistes&#8239;: celles et ceux qui rendent possibles les rencontres de Moana.</p>
+        <h2 id="partners-list-title" class="partners-intro-title"><MoanaText text={partnersTexts.listTitle} /></h2>
+        <p class="partners-intro"><MoanaText text={partnersTexts.intro} /></p>
 
         {partners.length > 0 ? (
           <div class="partners-scroller" role="region" tabindex="0" aria-label="Liste des partenaires, à faire défiler horizontalement">
@@ -31,12 +33,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             </ul>
           </div>
         ) : (
-          <p class="partners-empty">La liste de nos partenaires arrive bientôt.</p>
+          <p class="partners-empty"><MoanaText text={partnersTexts.empty} /></p>
         )}
 
         <div class="partners-propose" id="proposer" data-reveal-group>
-          <p>Vous souhaitez soutenir les rencontres de Moana&#8239;?</p>
-          <a class="btn btn-paper" href={`${base}/contact/`}>Proposer un partenariat</a>
+          <p><MoanaText text={partnersTexts.proposeQuestion} /></p>
+          <a class="btn btn-paper" href={`${base}/contact/`}><MoanaText text={partnersTexts.proposeButton} /></a>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@ import UpcomingEvent from "./UpcomingEvent.astro";
 import { eventCards, eventsIncludeDemo, nextEvent } from "../lib/content";
 import CalligraphyWatermark from "./CalligraphyWatermark.astro";
 import MoanaText from "./MoanaText.astro";
+import { eventsTexts } from "../lib/pages";
 import SectionWave from "./SectionWave.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 interface Props {
@@ -26,11 +27,11 @@ const eventDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<SiteLayout title={fullList ? "Tous les événements — Moana" : "Événements — Moana"}>
+<SiteLayout title={`${fullList ? eventsTexts.fullListTitle : eventsTexts.title} — Moana`}>
   {!fullList && (
     <header class="hero title-band" id="top">
       <div class="in">
-        <h1>Événements</h1>
+        <h1><MoanaText text={eventsTexts.title} /></h1>
       </div>
     </header>
   )}
@@ -41,8 +42,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="in">
         <div class:list={["head", { "event-list-heading": fullList }]} data-reveal-group>
           {fullList
-            ? <h1 id="event-list-title" tabindex="-1">Tous les événements</h1>
-            : <h2 id="event-list-title">Nos événements</h2>}
+            ? <h1 id="event-list-title" tabindex="-1"><MoanaText text={eventsTexts.fullListTitle} /></h1>
+            : <h2 id="event-list-title"><MoanaText text={eventsTexts.listTitle} /></h2>}
           {fullList && (
             <a class="btn btn-beige event-list-back" href={`${base}/evenements/#archives`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -51,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
               <span>Retour</span>
             </a>
           )}
-          {illustratedEvents.length === 0 && <p>Aucun événement à afficher pour le moment.</p>}
+          {illustratedEvents.length === 0 && <p><MoanaText text={eventsTexts.emptyList} /></p>}
           {eventsIncludeDemo && import.meta.env.PROD && <p>Événements fictifs</p>}
         </div>
         {illustratedEvents.length > 0 && (
@@ -99,7 +100,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         {!fullList && (
           <div class="event-row-actions">
             <a class="btn btn-beige" href={`${base}/evenements/tous/`}>
-              <span>Voir tous les événements</span>
+              <span><MoanaText text={eventsTexts.seeAllButton} /></span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m9 6 6 6-6 6" />
               </svg>
