@@ -262,7 +262,8 @@ const markers = milestones.map((_, index) => {
   /* Entrance, played once when the timeline comes into view (reveal script in SiteLayout). Desktop: the
      wave is uncovered from the founding (right) to today (left), each star pops as the line reaches it and
      its text slides out of the star, then the latest star fills. Phones: the timeline is taller than the
-     screen, so the rule grows from the top in reading order, the milestones follow it, and the latest star
+     screen, so the rule grows from the top in reading order, the milestones follow it, each sliding in from the right,
+     and the latest star
      pulses once the rule is complete. Nothing moves with reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     .history.reveal-pending .milestone,
@@ -309,7 +310,7 @@ const markers = milestones.map((_, index) => {
 
       .history.reveal-in .milestone,
       .history.reveal-in .milestone-above {
-        animation: reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
+        animation: history-from-right 800ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
       }
 
       .history.reveal-in .milestone-latest::before {
@@ -337,6 +338,10 @@ const markers = milestones.map((_, index) => {
 
   @keyframes history-from-star-above {
     from { opacity: 0; translate: 0 .75rem; }
+  }
+
+  @keyframes history-from-right {
+    from { opacity: 0; translate: 3rem 0; }
   }
 
   @keyframes history-grow {
