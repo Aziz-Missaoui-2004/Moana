@@ -272,7 +272,7 @@ Le pied de page commun conserve le vert de la palette en fond. Le lien FAQ et le
 
 ### Apparition au défilement
 
-Les textes et les cartes entrent à l'écran quand leur bord haut passe un quart d'écran au-dessus du bas de l'écran : chaque élément attend sa propre apparition, pour qu'on le voie bouger. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, chaque enfant entre quand il arrive à cette ligne ; ceux qui l'atteignent ensemble, comme les cartes d'une même rangée, se suivent à 120 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. La valeur de l'attribut choisit l'entrée selon le contenu :
+Les textes et les cartes entrent à l'écran quand leur bord haut passe un tiers d'écran au-dessus du bas de l'écran, donc bien en vue : chaque élément attend sa propre apparition, pour qu'on le voie bouger. Chaque entrée ne joue qu'une fois par visite de page. Un bloc marqué `data-reveal` entre seul. Dans un bloc `data-reveal-group`, chaque enfant entre quand il arrive à cette ligne ; ceux qui l'atteignent ensemble, comme les cartes d'une même rangée, se suivent à 120 ms d'écart, jusqu'au neuvième ; les suivants partagent ce dernier délai. La valeur de l'attribut choisit l'entrée selon le contenu :
 
 | Valeur | Pour | Mouvement |
 |---|---|---|

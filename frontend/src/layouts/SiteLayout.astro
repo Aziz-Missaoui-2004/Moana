@@ -98,8 +98,8 @@ const { title } = Astro.props;
   ];
 
   if (units.length > 0 && !reduced && "IntersectionObserver" in window) {
-    // Entrance line: a quarter of the screen above its bottom edge.
-    const LINE = 0.75;
+    // Entrance line: a third of the screen above its bottom edge, so the element is plainly in view.
+    const LINE = 2 / 3;
 
     const reveal = (element: HTMLElement) => {
       element.classList.replace("reveal-pending", "reveal-in");
