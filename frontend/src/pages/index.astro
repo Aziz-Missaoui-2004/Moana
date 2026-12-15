@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="in">
         <div class="hero-grid">
           <div class="hero-text">
-            <h1>Moana, <span class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</span><br>la culture arabe en partage</h1>
+            <h1 data-typed>Moana, <span class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</span><br>la culture arabe en partage</h1>
             <p class="lede">À l’Université Grenoble Alpes, notre association étudiante fait découvrir les arts, le cinéma et les traditions arabes lors de rencontres ouvertes à toutes et tous.</p>
             <a class="hero-link" href={`${base}/asso`}>Découvrir l’asso</a>
           </div>
@@ -118,6 +118,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     font-size: .85rem;
   }
 
+  /* On phones the hero fills the whole first screen, so the stats band never peeks in underneath. The
+     large viewport (toolbars hidden) is used so it stays covered once the browser bar slides away. */
+  @media (width <= 760px) {
+    .home-hero .in {
+      min-block-size: calc(100lvh / var(--site-scale) - var(--navigation-height, 5rem));
+    }
+
+    .home-hero-with-photo .hero-grid {
+      grid-template-rows: auto minmax(16rem, 1fr);
+    }
+
+    .team-photo {
+      margin-inline-end: 0;
+    }
+
+    .team-photo img {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
   @media (width > 760px) {
     .home-hero .in {
       min-block-size: calc(100svh / var(--site-scale) - var(--navigation-height, 5rem));
@@ -155,3 +178,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     text-underline-offset: .25em;
   }
 </style>
+
+

@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <section class:list={["events-band", "wave-edge", { "events-full-list": fullList }]} id="archives" aria-labelledby="event-list-title">
       <CalligraphyWatermark layout={fullList ? "tall" : "band"} />
       <div class="in">
-        <div class:list={["head", { "event-list-heading": fullList }]}>
+        <div class:list={["head", { "event-list-heading": fullList }]} data-reveal-group>
           {fullList
             ? <h1 id="event-list-title" tabindex="-1">Tous les événements</h1>
             : <h2 id="event-list-title">Nos événements</h2>}

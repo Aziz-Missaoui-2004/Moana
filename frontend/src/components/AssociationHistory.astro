@@ -17,9 +17,16 @@ const path = `M${points.join(" L")}`;
 // founding closes it.
 const milestones = [...history].reverse();
 const columns = milestones.length;
+// Entrance (DESIGN.md, « Notre histoire »): the line is drawn from the founding to today, each milestone
+// appears when the line reaches it, and the latest star fills last. `reach` is that moment, in ms.
+const DRAW_MS = 1800;
+const reachDesktop = (index: number) => Math.round((1 - (index + 0.5) / columns) * DRAW_MS);
+// On phones the timeline is taller than the screen, so it is drawn in reading order, from the top.
+const reachPhone = (index: number) => Math.round(columns > 1 ? (index / (columns - 1)) * DRAW_MS * 0.9 : 0);
 const markers = milestones.map((_, index) => {
   const x = ((index + 0.5) / columns) * WIDTH;
   return {
+    reach: reachDesktop(index),
     left: (x / WIDTH) * 100,
     top: (waveY(x) / HEIGHT) * 100,
     above: waveY(x) < HEIGHT / 2,
@@ -31,14 +38,14 @@ const markers = milestones.map((_, index) => {
 {milestones.length > 0 && (
   <section class="asso-history wave-edge" id="histoire" aria-labelledby="history-title">
     <div class="in">
-      <div class="history-head">
+      <div class="history-head" data-reveal-group>
         <h2 id="history-title">Notre histoire</h2>
         <p>Des soirées d’aujourd’hui à la première réunion, les moments qui ont fait Moana.</p>
       </div>
 
-      <ol class="history" style={`--columns: ${columns}`}>
+      <ol class="history" data-reveal-custom style={`--columns: ${columns}; --draw: ${DRAW_MS}ms`}>
         {milestones.map(({ date, title, summary }, index) => (
-          <li class:list={["milestone", { "milestone-above": markers[index].above, "milestone-latest": markers[index].latest }]} style={`--column: ${index + 1}`}>
+          <li class:list={["milestone", { "milestone-above": markers[index].above, "milestone-latest": markers[index].latest }]} style={`--column: ${index + 1}; --reach: ${reachDesktop(index)}ms; --reach-phone: ${reachPhone(index)}ms`}>
             <p class="milestone-date">{date}</p>
             <h3>{title}</h3>
             <p class="milestone-summary">{summary}</p>
@@ -48,8 +55,8 @@ const markers = milestones.map((_, index) => {
           <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" focusable="false">
             <path d={path} />
           </svg>
-          {markers.map(({ left, top, latest }) => (
-            <span class:list={["history-marker", { "history-marker-latest": latest }]} style={`left: ${left}%; top: ${top}%`}>
+          {markers.map(({ left, top, latest, reach }) => (
+            <span class:list={["history-marker", { "history-marker-latest": latest }]} style={`left: ${left}%; top: ${top}%; --reach: ${reach}ms`}>
               <svg viewBox="-12 -12 24 24" focusable="false">
                 <rect x="-7" y="-7" width="14" height="14" />
                 <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" />
@@ -250,5 +257,109 @@ const markers = milestones.map((_, index) => {
     .milestone-summary {
       max-inline-size: 34ch;
     }
+  }
+
+  /* Entrance, played once when the timeline comes into view (reveal script in SiteLayout). Desktop: the
+     wave is uncovered from the founding (right) to today (left), each star pops as the line reaches it and
+     its text slides out of the star, then the latest star fills. Phones: the timeline is taller than the
+     screen, so the rule grows from the top in reading order, the milestones follow it (each star rises,
+     its text slides in from the right), and the latest star
+     pulses once the rule is complete. Nothing moves with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .history.reveal-pending .milestone,
+    .history.reveal-pending .history-marker {
+      opacity: 0;
+    }
+
+    .history.reveal-pending .history-wave > svg {
+      clip-path: inset(-10% -2px -10% 100%);
+    }
+
+    .history.reveal-in .history-wave > svg {
+      animation: history-draw var(--draw) linear var(--reveal-wait, 0ms) backwards;
+    }
+
+    .history.reveal-in .history-marker {
+      animation: history-pop 450ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-wait, 0ms) + var(--reach)) backwards;
+    }
+
+    .history.reveal-in .history-marker-latest rect {
+      animation: history-fill 600ms ease-out calc(var(--reveal-wait, 0ms) + var(--draw) + 150ms) backwards;
+    }
+
+    .history.reveal-in .milestone {
+      animation: history-from-star-below 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach) + 80ms) backwards;
+    }
+
+    .history.reveal-in .milestone-above {
+      animation-name: history-from-star-above;
+    }
+
+    @media (width <= 760px) {
+      .history::before {
+        transform-origin: 50% 0;
+      }
+
+      .history.reveal-pending::before {
+        scale: 1 0;
+      }
+
+      .history.reveal-in::before {
+        animation: history-grow var(--draw) cubic-bezier(.45, 0, .2, 1) var(--reveal-wait, 0ms) backwards;
+      }
+
+      /* The star keeps its short rise on the rule; only the text beside it slides in from the right */
+      .history.reveal-in .milestone,
+      .history.reveal-in .milestone-above {
+        animation: none;
+      }
+
+      .history.reveal-in .milestone::before {
+        animation: reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
+      }
+
+      .history.reveal-in .milestone > * {
+        animation: history-from-right 800ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
+      }
+
+      .history.reveal-in .milestone-latest::before {
+        animation:
+          reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards,
+          history-pulse 600ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-wait, 0ms) + var(--draw) + 150ms) backwards;
+      }
+    }
+  }
+
+  @keyframes history-draw {
+    from { clip-path: inset(-10% -2px -10% 100%); }
+    to { clip-path: inset(-10% -2px -10% -2px); }
+  }
+
+  @keyframes history-pop {
+    from { opacity: 0; scale: 0; }
+  }
+
+  @keyframes history-fill {
+    from { fill: var(--bg); }
+  }
+
+  @keyframes history-from-star-below {
+    from { opacity: 0; translate: 0 -.75rem; }
+  }
+
+  @keyframes history-from-star-above {
+    from { opacity: 0; translate: 0 .75rem; }
+  }
+
+  @keyframes history-from-right {
+    from { opacity: 0; translate: 3rem 0; }
+  }
+
+  @keyframes history-grow {
+    from { scale: 1 0; }
+  }
+
+  @keyframes history-pulse {
+    from { scale: .4; }
   }
 </style>

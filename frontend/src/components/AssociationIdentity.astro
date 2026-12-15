@@ -4,18 +4,22 @@ import { bureau, history, poles, presidentWord } from "../lib/content";
 
 // The wave takes the colour of the next band: the president's word (green), the history (beige), the poles (green), the team (beige),
 // otherwise the footer.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nextFill = presidentWord ? "var(--green)" : history.length > 0 ? "var(--bg)" : poles.length > 0 ? "var(--green)" : bureau.length > 0 ? "var(--bg)" : "var(--green)";
 ---
 
 <section class="name wave-edge" id="nom">
   <div class="in name-grid">
-    <div class="word">
-      <span class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</span>
+    <div class="word" data-reveal-group>
+      <span class="ar moana-word" data-typed lang="ar" dir="rtl" translate="no">مُعاوَنة</span>
       <span class="translit">mu‘āwana</span>
       <span class="meaning">l'entraide</span>
     </div>
-    <div class="name-text">
-      <h2>Le nom et le logo de Moana</h2>
+    <div class="name-text" data-reveal-group>
+      <div class="name-head">
+        <img class="name-logo" src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues" width="480" height="480" loading="lazy">
+        <h2>Le nom et le logo de Moana</h2>
+      </div>
       <p>Notre nom vient du mot arabe <span class="ar moana-word" lang="ar" dir="rtl" translate="no">مُعاوَنة</span>, qui signifie « entraide ». Dans le logo, le rameau d’olivier et les vagues entourent le mot.</p>
       <div class="symbols">
         <div class="symbol"><h3>Le rameau d'olivier</h3><p>Un arbre emblématique des terres arabes et méditerranéennes, symbole de paix et de transmission.</p></div>
