@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
         {partners.length > 0 ? (
           <div class="partners-scroller" role="region" tabindex="0" aria-label="Liste des partenaires, à faire défiler horizontalement">
-            <ul class="partners-cards">
+            <ul class="partners-cards" data-reveal-group="cards">
               {partners.map(({ name, mark }) => (
                 <li class="partner-card" tabindex="0" aria-label={name}>
                   <svg class="partner-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={partnerMarks[mark]} />
@@ -34,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           <p class="partners-empty">La liste de nos partenaires arrive bientôt.</p>
         )}
 
-        <div class="partners-propose" id="proposer">
+        <div class="partners-propose" id="proposer" data-reveal-group>
           <p>Vous souhaitez soutenir les rencontres de Moana&#8239;?</p>
           <a class="btn btn-paper" href={`${base}/contact/`}>Proposer un partenariat</a>
         </div>

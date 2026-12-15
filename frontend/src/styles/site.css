@@ -229,11 +229,14 @@ section .in{padding-block:4.5rem}
 .name{background:var(--paper-grain) var(--surface)}
 .name-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:3rem;align-items:center}
 .word{text-align:center;display:grid;gap:.4rem}
-.word .ar{font-size:clamp(4rem,12vw,7rem);line-height:1.3;color:var(--green-2)}
+.word .ar{justify-self:center;font-size:clamp(4rem,12vw,7rem);line-height:1.3;color:var(--green-2)}
 :root .word .ar{color:var(--ink)}
 .word .translit{font-size:1.05rem;letter-spacing:.08em;color:var(--muted)}
 .word .meaning{font-family:var(--f-display);font-size:1.5rem;color:var(--olive)}
 .name-text{display:grid;gap:1rem;max-width:36rem}
+/* The logo sits beside the title it names: a small round seal with one thin deep-green ring */
+.name-head{display:flex;align-items:center;gap:clamp(1rem,2.5vw,1.5rem)}
+.name-logo{flex:none;inline-size:clamp(4.5rem,9vw,6rem);block-size:auto;aspect-ratio:1;padding:.3rem;border:1.5px solid var(--green);border-radius:50%;background:var(--bg);box-sizing:border-box}
 .symbols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.6rem}
 .symbol{display:grid;gap:.25rem;padding-top:.9rem;border-top:1px solid var(--line)}
 .symbol h3{font-size:1.15rem}
@@ -293,3 +296,157 @@ details p{margin-top:.6rem;color:var(--muted)}
 
 .skip-link{position:absolute;inset-block-start:1rem;inset-inline-start:1rem;z-index:11;background:var(--beige);color:#1e3a2b}
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
+
+/* Reveal on scroll (DESIGN.md, « Apparition au défilement »). The layout script only hides blocks that
+   start below the first screen, so nothing is hidden without JavaScript, above the fold, or with reduced
+   motion. data-reveal moves one block; in a data-reveal-group, each child moves on its own. The
+   attribute's value picks the entrance: none (text rises), script, band, cards or rows. Photos do not move. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Sideways entrances must never widen the page. On main rather than body, whose overflow would pass
+     to the viewport as hidden; clip keeps sticky elements working. */
+  main {
+    overflow-x: clip;
+  }
+
+  /* Every element waits this long, once it has appeared on screen, before its entrance plays */
+  :root {
+    --reveal-wait: 500ms;
+  }
+
+  [data-reveal].reveal-pending,
+  [data-reveal-group] > .reveal-pending {
+    opacity: 0;
+  }
+
+  [data-reveal].reveal-in,
+  [data-reveal-group] > .reveal-in {
+    animation: var(--reveal-name, reveal-rise) var(--reveal-duration, 1300ms) var(--reveal-ease, cubic-bezier(.22, 1, .36, 1)) backwards;
+    animation-delay: var(--reveal-wait);
+  }
+
+  /* Band: a looping strip slides in from the side it scrolls from */
+  [data-reveal="band"] {
+    --reveal-name: reveal-band;
+    --reveal-duration: 1500ms;
+  }
+
+  /* Cards: each card rises and settles to its size, one after the other */
+  [data-reveal-group="cards"] > * {
+    --reveal-name: reveal-card;
+    --reveal-duration: 1150ms;
+    --reveal-ease: cubic-bezier(.34, 1.3, .64, 1);
+  }
+
+  /* Rows: the picture of each alternating row stays still; its description comes in from the outer
+     side towards it, or rises beneath it on phones, where it sits below */
+  [data-reveal-group="rows"] > .reveal-pending {
+    opacity: 1;
+  }
+
+  [data-reveal-group="rows"] > .reveal-pending > :not(:has(img)) {
+    opacity: 0;
+  }
+
+  [data-reveal-group="rows"] > .reveal-in {
+    animation: none;
+  }
+
+  [data-reveal-group="rows"] > .reveal-in > :not(:has(img)) {
+    animation: var(--reveal-part) 1400ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: var(--reveal-wait);
+  }
+
+  [data-reveal-group="rows"] > :nth-child(odd) > :not(:has(img)) {
+    --reveal-part: reveal-from-start;
+  }
+
+  [data-reveal-group="rows"] > :nth-child(even) > :not(:has(img)) {
+    --reveal-part: reveal-from-end;
+  }
+
+  @media (width <= 760px) {
+    [data-reveal-group="rows"] > :nth-child(n) > :not(:has(img)) {
+      --reveal-part: reveal-rise;
+    }
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes reveal-band {
+  from {
+    opacity: 0;
+    translate: 9rem 0;
+  }
+}
+
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+    scale: .88;
+  }
+}
+
+@keyframes reveal-from-start {
+  from {
+    opacity: 0;
+    translate: -5rem 0;
+  }
+}
+
+@keyframes reveal-from-end {
+  from {
+    opacity: 0;
+    translate: 5rem 0;
+  }
+}
+
+/* Typed titles (DESIGN.md, « Titre tapé au clavier »): the real text is kept for assistive technology,
+   the typed copy shows each character once it is typed. The script only runs without reduced motion. */
+[data-typed] .title-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-typed] .typed-char:not(.is-typed) {
+  visibility: hidden;
+}
+
+[data-typed] .typed-char.is-caret {
+  position: relative;
+}
+
+/* Caret just after the last typed character, on its reading side (left of an Arabic letter) */
+[data-typed] .typed-char.is-caret::after {
+  content: "";
+  position: absolute;
+  inset-block: .12em .08em;
+  inset-inline-start: calc(100% + .04em);
+  inline-size: .07em;
+  background: currentColor;
+}
+
+/* Arabic lines are tall to leave room for the vowel marks: a shorter caret keeps to the letters */
+[data-typed] .typed-char.is-caret:lang(ar)::after {
+  inset-block: .55em .45em;
+  inline-size: .05em;
+}
+
+[data-typed] .typed-done .is-caret::after {
+  animation: caret-blink 1s steps(1) 3 forwards;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+  to { opacity: 0; }
+}

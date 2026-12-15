@@ -1,19 +1,32 @@
 ---
+import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
+import { showReviewContent } from "../data/review-mode";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Same demo group photo as the home hero, shown wherever review content is shown. The logo lives in the
+// next section, beside the name's title.
+const teamPhoto = showReviewContent ? (await import("../assets/home/team-demo.png")).default : undefined;
 ---
 
 <section id="asso" class="mission wave-edge" aria-labelledby="mission-title">
-  <div class="in mission-grid">
-    <div class="mission-text">
-      <h2 id="mission-title">La culture arabe sur le campus</h2>
+  <div class:list={["in", "mission-grid", { "has-photo": teamPhoto }]}>
+    <div class="mission-text" data-reveal-group>
+      <h2 id="mission-title" data-typed>La culture arabe sur le campus</h2>
       <p class="mission-founder">Présidente &amp; Fondatrice&#8239;: Aïsha</p>
       <p class="mission-lede">Des étudiantes et étudiants de l’UGA ont créé Moana en 2023 pour faire découvrir la culture arabe sur le campus.</p>
     </div>
-    <div class="mission-seal">
-      <img src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues" width="480" height="480" loading="lazy">
-    </div>
+    {teamPhoto && (
+      <figure class="mission-photo">
+        <Image
+          src={teamPhoto}
+          alt="Portrait de groupe sous une colonnade"
+          widths={[480, 768, 1200]}
+          sizes="(max-width: 760px) 100vw, 46vw"
+          loading="lazy"
+        />
+        <figcaption>Photo de démonstration</figcaption>
+      </figure>
+    )}
   </div>
   <SectionWave fill="var(--surface)" />
 </section>
@@ -27,12 +40,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     padding-block: clamp(4rem, 8vw, 6.5rem) calc(clamp(4rem, 8vw, 6.5rem) + 1.25rem);
   }
 
-  /* Text on the left, the logo as a seal on the right, both centred on the same line */
+  /* Text on the left, the group photo on the right, both centred on the same line. Without the photo, the
+     text stands alone. */
   .mission-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 7vw, 6rem);
+    gap: clamp(2.5rem, 6vw, 5rem);
     align-items: center;
+  }
+
+  .mission-grid.has-photo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
 
   .mission-text {
@@ -80,30 +97,39 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     text-wrap: pretty;
   }
 
-  /* The logo as a seal: a round medallion with two thin deep-green rings around it */
-  .mission-seal {
-    justify-self: center;
-    inline-size: min(100%, 21rem);
-    padding: clamp(.9rem, 1.6vw, 1.3rem);
-    border: 1.5px solid var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 0 clamp(.6rem, 1.2vw, .9rem) var(--bg), 0 0 0 calc(clamp(.6rem, 1.2vw, .9rem) + 1px) color-mix(in srgb, var(--green) 35%, transparent);
+  /* The group photo, framed like the home hero's: a plain rectangle, cropped from the centre */
+  .mission-photo {
+    position: relative;
+    margin: 0;
   }
 
-  .mission-seal img {
+  .mission-photo img {
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--green) 28%, transparent);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
-  /* Phones: one centred column, the seal under the text */
+  .mission-photo figcaption {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    padding: .25rem .6rem;
+    background: var(--green);
+    color: var(--on-green);
+    font-size: .85rem;
+  }
+
+  /* Phones: one centred column, the photo under the text, from edge to edge */
   @media (width <= 760px) {
-    .mission-grid {
+    .mission-grid.has-photo {
       grid-template-columns: minmax(0, 1fr);
       gap: 3rem;
+    }
+
+    .mission-photo {
+      margin-inline: calc(-1 * var(--section-gutter));
     }
 
     .mission-text {
@@ -120,10 +146,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       inline-size: 2.5rem;
       block-size: 1.5px;
       background: var(--olive);
-    }
-
-    .mission-seal {
-      inline-size: min(72%, 15rem);
     }
   }
 </style>
