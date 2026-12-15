@@ -296,13 +296,18 @@ details p{margin-top:.6rem;color:var(--muted)}
 
 /* Reveal on scroll (DESIGN.md, « Apparition au défilement »). The layout script only hides blocks that
    start below the first screen, so nothing is hidden without JavaScript, above the fold, or with reduced
-   motion. data-reveal moves one block; data-reveal-group moves its children one after the other. The
+   motion. data-reveal moves one block; in a data-reveal-group, each child moves on its own. The
    attribute's value picks the entrance: none (text rises), script, band, cards or rows. Photos do not move. */
 @media (prefers-reduced-motion: no-preference) {
   /* Sideways entrances must never widen the page. On main rather than body, whose overflow would pass
      to the viewport as hidden; clip keeps sticky elements working. */
   main {
     overflow-x: clip;
+  }
+
+  /* Every element waits this long, once it has appeared on screen, before its entrance plays */
+  :root {
+    --reveal-wait: 500ms;
   }
 
   [data-reveal].reveal-pending,
@@ -313,7 +318,7 @@ details p{margin-top:.6rem;color:var(--muted)}
   [data-reveal].reveal-in,
   [data-reveal-group] > .reveal-in {
     animation: var(--reveal-name, reveal-rise) var(--reveal-duration, 1300ms) var(--reveal-ease, cubic-bezier(.22, 1, .36, 1)) backwards;
-    animation-delay: calc(150ms + var(--reveal-index, 0) * 160ms);
+    animation-delay: var(--reveal-wait);
   }
 
   /* Script: in the group, the Arabic lettering appears from right to left, in its writing direction,
@@ -353,7 +358,7 @@ details p{margin-top:.6rem;color:var(--muted)}
 
   [data-reveal-group="rows"] > .reveal-in > :not(:has(img)) {
     animation: var(--reveal-part) 1400ms cubic-bezier(.22, 1, .36, 1) backwards;
-    animation-delay: calc(150ms + var(--reveal-index, 0) * 160ms);
+    animation-delay: var(--reveal-wait);
   }
 
   [data-reveal-group="rows"] > :nth-child(odd) > :not(:has(img)) {

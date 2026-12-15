@@ -275,19 +275,19 @@ const markers = milestones.map((_, index) => {
     }
 
     .history.reveal-in .history-wave > svg {
-      animation: history-draw var(--draw) linear backwards;
+      animation: history-draw var(--draw) linear var(--reveal-wait, 0ms) backwards;
     }
 
     .history.reveal-in .history-marker {
-      animation: history-pop 450ms cubic-bezier(.34, 1.56, .64, 1) var(--reach) backwards;
+      animation: history-pop 450ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-wait, 0ms) + var(--reach)) backwards;
     }
 
     .history.reveal-in .history-marker-latest rect {
-      animation: history-fill 600ms ease-out calc(var(--draw) + 150ms) backwards;
+      animation: history-fill 600ms ease-out calc(var(--reveal-wait, 0ms) + var(--draw) + 150ms) backwards;
     }
 
     .history.reveal-in .milestone {
-      animation: history-from-star-below 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reach) + 80ms) backwards;
+      animation: history-from-star-below 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach) + 80ms) backwards;
     }
 
     .history.reveal-in .milestone-above {
@@ -304,16 +304,16 @@ const markers = milestones.map((_, index) => {
       }
 
       .history.reveal-in::before {
-        animation: history-grow var(--draw) cubic-bezier(.45, 0, .2, 1) backwards;
+        animation: history-grow var(--draw) cubic-bezier(.45, 0, .2, 1) var(--reveal-wait, 0ms) backwards;
       }
 
       .history.reveal-in .milestone,
       .history.reveal-in .milestone-above {
-        animation: reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) var(--reach-phone) backwards;
+        animation: reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
       }
 
       .history.reveal-in .milestone-latest::before {
-        animation: history-pulse 600ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--draw) + 150ms) backwards;
+        animation: history-pulse 600ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-wait, 0ms) + var(--draw) + 150ms) backwards;
       }
     }
   }
