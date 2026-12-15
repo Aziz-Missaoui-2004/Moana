@@ -20,11 +20,11 @@ import MoanaText from "./MoanaText.astro";
   <div class="in">
     <div class:list={["feature", { "with-photo": event?.image }]}>
       {event?.image && (
-        <div class="event-visual" data-reveal="photo">
+        <div class="event-visual">
           <img src={event.image} alt="" />
         </div>
       )}
-      <div class="event-information" data-reveal-group>
+      <div class="event-information">
         <h2 class="label" id="upcoming-title">Prochain événement</h2>
         {event ? (
           <>
