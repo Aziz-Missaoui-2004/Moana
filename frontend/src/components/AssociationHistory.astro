@@ -262,8 +262,8 @@ const markers = milestones.map((_, index) => {
   /* Entrance, played once when the timeline comes into view (reveal script in SiteLayout). Desktop: the
      wave is uncovered from the founding (right) to today (left), each star pops as the line reaches it and
      its text slides out of the star, then the latest star fills. Phones: the timeline is taller than the
-     screen, so the rule grows from the top in reading order, the milestones follow it, each sliding in from the right,
-     and the latest star
+     screen, so the rule grows from the top in reading order, the milestones follow it (each star rises,
+     its text slides in from the right), and the latest star
      pulses once the rule is complete. Nothing moves with reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     .history.reveal-pending .milestone,
@@ -308,13 +308,24 @@ const markers = milestones.map((_, index) => {
         animation: history-grow var(--draw) cubic-bezier(.45, 0, .2, 1) var(--reveal-wait, 0ms) backwards;
       }
 
+      /* The star keeps its short rise on the rule; only the text beside it slides in from the right */
       .history.reveal-in .milestone,
       .history.reveal-in .milestone-above {
+        animation: none;
+      }
+
+      .history.reveal-in .milestone::before {
+        animation: reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
+      }
+
+      .history.reveal-in .milestone > * {
         animation: history-from-right 800ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards;
       }
 
       .history.reveal-in .milestone-latest::before {
-        animation: history-pulse 600ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-wait, 0ms) + var(--draw) + 150ms) backwards;
+        animation:
+          reveal-rise 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--reveal-wait, 0ms) + var(--reach-phone)) backwards,
+          history-pulse 600ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-wait, 0ms) + var(--draw) + 150ms) backwards;
       }
     }
   }
