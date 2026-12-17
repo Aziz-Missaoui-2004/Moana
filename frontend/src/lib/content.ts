@@ -117,21 +117,29 @@ export const eventsIncludeDemo = eventEntries.some(({ data }) => data.demo);
 
 const scheduleDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "UTC" });
 
-// The highlighted event: the one marked as featured, else the next one, as long as it has not happened yet.
-const upcoming = eventEntries
-  .filter(({ data }) => isoDay(data.date) >= today)
-  .sort((first, second) => first.data.date.getTime() - second.data.date.getTime());
-const featured = upcoming.find(({ data }) => data.featured) ?? upcoming[0];
+// The major event: the board ticks « Événement majeur » on one event and only that one fills the big block,
+// past or upcoming. With no tick, the block shows its empty state. If several are ticked by mistake, the one
+// with the latest date wins and the build says so.
+const majorEvents = eventEntries
+  .filter(({ data }) => data.featured)
+  .sort((first, second) => second.data.date.getTime() - first.data.date.getTime());
+if (majorEvents.length > 1) {
+  console.warn(`[moana] Several events are marked as major (${majorEvents.map(({ id }) => id).join(", ")}); showing ${majorEvents[0].id}.`);
+}
+const major = majorEvents[0];
+const majorIsPast = major && isoDay(major.data.date) < today;
 
-export const nextEvent = featured && {
-  title: featured.data.title,
-  image: featured.data.image && imageUrl(featured.data.image, `event ${featured.id}`),
-  startsAt: `${isoDay(featured.data.date)}${featured.data.time ? `T${featured.data.time.padStart(5, "0")}:00+01:00` : ""}`,
-  schedule: `${scheduleDate.format(featured.data.date)}${featured.data.time ? ` à ${featured.data.time.replace(":00", " h").replace(":", " h ")}` : ""}`,
-  venue: featured.data.venue ?? "Lieu à venir",
-  summary: featured.data.summary,
-  participationUrl: featured.data.participationUrl ?? "",
-  demo: featured.data.demo,
+export const nextEvent = major && {
+  title: major.data.title,
+  image: major.data.image && imageUrl(major.data.image, `event ${major.id}`),
+  startsAt: `${isoDay(major.data.date)}${major.data.time ? `T${major.data.time.padStart(5, "0")}:00+01:00` : ""}`,
+  schedule: `${scheduleDate.format(major.data.date)}${major.data.time ? ` à ${major.data.time.replace(":00", " h").replace(":", " h ")}` : ""}`,
+  venue: major.data.venue ?? "Lieu à venir",
+  summary: major.data.summary,
+  // Registration closes once the event has happened.
+  participationUrl: majorIsPast ? "" : major.data.participationUrl ?? "",
+  past: Boolean(majorIsPast),
+  demo: major.data.demo,
 };
 
 // Gallery ------------------------------------------------------------------------------------------------
