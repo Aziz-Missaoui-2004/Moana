@@ -3,8 +3,8 @@ instagram: https://www.instagram.com/moana_uga/
 membership: https://www.helloasso.com/associations/moana/adhesions/moana
 donation: https://www.helloasso.com/associations/moana/formulaires/1
 helloasso: https://www.helloasso.com/associations/moana
-# Mailbox that receives the contact form's messages.
-email: Moana.uga@hotmail.com
+# Web3Forms access key for the contact form, tied to Moana.uga@hotmail.com (public by design).
+contactFormKey: ''
 address: |-
   7 rue Émile Combes
   38400 Saint-Martin-d’Hères

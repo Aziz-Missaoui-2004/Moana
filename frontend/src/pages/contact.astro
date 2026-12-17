@@ -59,13 +59,23 @@ const messageLimit = 2000;
             </ul>
           </div>
 
-          <form class="contact-preview" action={`mailto:${links.email}`} method="post" enctype="text/plain" data-mailbox={links.email} aria-labelledby="form-title" aria-describedby="form-status">
+          <form class="contact-preview" action="https://api.web3forms.com/submit" method="post" data-contact-form aria-labelledby="form-title" aria-describedby="form-status">
             <h2 id="form-title">Écrire à MOANA</h2>
-            <p id="form-status">Ton message s’ouvre dans ta messagerie, déjà adressé à MOANA : il part de ta propre adresse, pour qu’on puisse te répondre.</p>
+            <p id="form-status">On lit chaque message et on te répond par e-mail.</p>
+            {/* Web3Forms delivers each message to the association's mailbox (docs/espace-bureau.md). The key is public by design. */}
+            <input type="hidden" name="access_key" value={links.contactFormKey ?? ""}>
+            <input type="hidden" name="subject" value="Nouveau message depuis le site MOANA">
+            <input type="hidden" name="from_name" value="Site MOANA">
+            {/* Left empty by people; robots that tick it are dropped by Web3Forms */}
+            <input class="contact-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="short-fields">
               <div class="field floating-field">
-                <input id="contact-first-name" name="prenom" type="text" autocomplete="given-name" placeholder=" ">
+                <input id="contact-first-name" name="name" type="text" autocomplete="given-name" placeholder=" ">
                 <label for="contact-first-name">Prénom (facultatif)</label>
+              </div>
+              <div class="field floating-field">
+                <input id="contact-email" name="email" type="email" autocomplete="email" placeholder=" " required>
+                <label for="contact-email">Adresse e-mail</label>
               </div>
             </div>
             <div class="field">
@@ -80,7 +90,7 @@ const messageLimit = 2000;
             <div class="form-actions">
               <button type="submit" class="btn btn-paper">Envoyer le message</button>
               <label class="organization">
-                <input type="checkbox" name="organisme">
+                <input type="checkbox" name="organisme" value="Oui">
                 <span>Je représente un organisme</span>
               </label>
             </div>
@@ -130,17 +140,37 @@ const messageLimit = 2000;
     updateCount();
   }
 
-  // Sending opens the visitor's mail app with the message ready, addressed to the association's mailbox.
-  // Nothing goes through the site: the message leaves from the visitor's own address.
+  // Sends the message in the background through Web3Forms, which delivers it to the association's mailbox,
+  // and says how it went without leaving the page.
   if (preview && submit && result && message) {
-    preview.addEventListener("submit", (event) => {
+    const label = submit.textContent;
+    preview.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const firstName = preview.querySelector<HTMLInputElement>("#contact-first-name")?.value.trim() ?? "";
-      const organization = preview.querySelector<HTMLInputElement>('input[name="organisme"]')?.checked;
-      const subject = `Message depuis le site${firstName ? ` de ${firstName}` : ""}${organization ? " (organisme)" : ""}`;
-      const body = `${message.value.trim()}${firstName ? `\n\n${firstName}` : ""}`;
-      window.location.href = `mailto:${preview.dataset.mailbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      result.textContent = "Ta messagerie s’ouvre avec le message prêt : il ne reste qu’à l’envoyer.";
+      const data = Object.fromEntries(new FormData(preview));
+      if (!data.access_key) {
+        result.textContent = "Le formulaire n’est pas encore relié à la boîte de MOANA. Écris-nous sur Instagram en attendant.";
+        return;
+      }
+      submit.disabled = true;
+      submit.textContent = "Envoi…";
+      result.textContent = "";
+      try {
+        const response = await fetch(preview.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...data, organisme: data.organisme ? "Oui" : "Non" }),
+        });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok || !answer.success) throw new Error(answer.message || response.statusText);
+        preview.reset();
+        message.dispatchEvent(new Event("input"));
+        result.textContent = "Message envoyé. Merci ! On te répond par e-mail dès que possible.";
+      } catch {
+        result.textContent = "Le message n’a pas pu partir. Réessaie dans un instant, ou écris-nous sur Instagram.";
+      } finally {
+        submit.disabled = false;
+        submit.textContent = label;
+      }
     });
   }
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -361,6 +391,15 @@ const messageLimit = 2000;
     min-block-size: 44px;
     font-weight: 600;
     text-decoration: none;
+  }
+
+  /* The robot trap stays out of sight and out of reach */
+  .contact-trap {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .pending-contact {
@@ -646,6 +685,10 @@ const messageLimit = 2000;
       grid-row: 1;
       margin-block-start: 2rem;
       margin-inline-end: -1.5rem;
+    }
+
+    .short-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .contact-preview {
