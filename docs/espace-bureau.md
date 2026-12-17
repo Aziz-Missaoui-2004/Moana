@@ -35,7 +35,8 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 - **Événements passés** : un événement passe de lui-même dans « Passé » le lendemain de sa date. Le site est republié chaque nuit pour cela.
 - **Événement majeur** (grand bloc « À la une » de l’accueil et de la page Événements) : le seul événement coché « Événement majeur », même s’il est passé ; son bouton Participer disparaît alors. Un seul à la fois : décocher l’ancien en cochant le nouveau (si plusieurs restent cochés, celui à la date la plus récente l’emporte). Sans case cochée, le bloc indique qu’aucun événement n’est à la une.
 - **Fiche événement** : un clic sur une carte d’événement ouvre sa fiche, avec la date, l’heure, le lieu, la « Description détaillée » (ou la courte si elle est vide) et le bouton « Réserver sur HelloAsso » quand l’événement est à venir et a un lien d’inscription.
-- **Champs facultatifs** (heure, lieu, lien, photo, crédit, description détaillée) : on peut les laisser vides, la publication ne bloque pas.
+- **Champs facultatifs** (heure, lieu, lien, photo, crédit, description détaillée) : on peut les laisser vides ou les vider, la publication ne bloque pas.
+- **Liens** : un lien tapé sans `https://` (par exemple `helloasso.com/…`) est complété tout seul.
 
 ## Créer le jeton d’accès (une fois)
 

@@ -8,8 +8,8 @@ import { z } from "astro/zod";
 
 /** Entries with `published: false` are drafts or demo content: they only show in review mode. */
 const published = z.boolean().default(false);
-/** The CMS saves a cleared optional field as "", so treat a blank string as "not set". */
-const blankToUndefined = (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value);
+/** The CMS saves a cleared optional field as "" (or a cleared group as null), so treat both as "not set". */
+const blankToUndefined = (value: unknown) => (value === null || (typeof value === "string" && value.trim() === "") ? undefined : value);
 const optional = <T extends z.ZodTypeAny>(schema: T) => z.preprocess(blankToUndefined, schema.optional());
 const imagePath = z.string().trim().min(1);
 
@@ -77,7 +77,7 @@ const events = defineCollection({
     image: optional(imagePath),
     /** Left empty in the CMS, every subfield is "": treat that as no credit. */
     credit: z.preprocess(
-      (value) => (value && typeof value === "object" && Object.values(value).every((field) => blankToUndefined(field) === undefined) ? undefined : value),
+      (value) => (value === null || (value && typeof value === "object" && Object.values(value).every((field) => blankToUndefined(field) === undefined)) ? undefined : value),
       z.object({
         author: z.string(),
         source: z.string().url(),
@@ -149,16 +149,16 @@ const homePage = page("accueil", {
   joinPerks: z.array(text),
   joinButton: text,
   partnersTitle: text,
-  heroPhoto: sectionPhoto.optional(),
+  heroPhoto: optional(sectionPhoto),
   /** "MOANA en chiffres". No figures: the band is hidden. */
-  stats: z.object({ demo: z.boolean().default(false), items: z.array(figure).default([]) }).optional(),
+  stats: optional(z.object({ demo: z.boolean().default(false), items: z.array(figure).default([]) })),
   /** "Nos formats": each row is a title, its Arabic word, one sentence and a photo. */
-  formats: z.object({
+  formats: optional(z.object({
     demo: z.boolean().default(false),
     items: z.array(z.object({ title: text, arabic: text, summary: text, image: imagePath })).default([]),
-  }).optional(),
+  })),
   /** "Retour sur…": one past event told in a few lines, with figures and a photo. */
-  highlight: z.object({
+  highlight: optional(z.object({
     demo: z.boolean().default(false),
     title: text,
     story: text,
@@ -168,9 +168,9 @@ const homePage = page("accueil", {
     /** Shown under the text while the section is a demo. */
     note: optional(z.string()),
     /** Crop of the photo in its frame, in % of the frame (width, left, top). Leave empty for a plain fill. */
-    crop: z.object({ width: z.number(), left: z.number(), top: z.number() }).optional(),
-  }).optional(),
-  joinPhoto: sectionPhoto.optional(),
+    crop: optional(z.object({ width: z.number(), left: z.number(), top: z.number() })),
+  })),
+  joinPhoto: optional(sectionPhoto),
 });
 
 const assoPage = page("asso", {
@@ -189,7 +189,7 @@ const assoPage = page("asso", {
   polesButton: text,
   teamTitle: text,
   teamIntro: text,
-  missionPhoto: sectionPhoto.optional(),
+  missionPhoto: optional(sectionPhoto),
 });
 
 const eventsPage = page("evenements", {
