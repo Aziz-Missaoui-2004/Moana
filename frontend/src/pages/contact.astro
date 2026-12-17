@@ -475,8 +475,15 @@ const messageLimit = 2000;
     font: inherit;
   }
 
-  .field input:focus {
-    box-shadow: inset 0 0 0 1px var(--field-border);
+  /* Short fields match the Message field: no box, one deep-green rule underneath, and a 2 px rule that
+     draws itself from the left on focus and stays while the field holds text */
+  .floating-field input {
+    min-block-size: 40px;
+    padding: .35rem 0;
+    border: 0;
+    border-block-end: 1px solid var(--field-border);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .field input:focus-visible, textarea:focus-visible {
@@ -489,37 +496,56 @@ const messageLimit = 2000;
     }
   }
 
+  /* The title sits faded inside the empty field, then rises above it, in full ink, once the field is
+     focused or filled */
   .floating-field {
     position: relative;
+    padding-block-start: 1.15rem;
     color: #1c241f;
+  }
+
+  .floating-field::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background: var(--field-border);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .floating-field:has(input:focus, input:not(:placeholder-shown))::after {
+    transform: scaleX(1);
   }
 
   .floating-field label {
     position: absolute;
-    inset-block-start: .7rem;
-    inset-inline-start: .75rem;
-    font-size: .94rem;
+    inset-block-start: calc(1.15rem + .45rem);
+    inset-inline-start: 0;
+    color: color-mix(in srgb, #1c241f 45%, transparent);
+    font-size: .95rem;
+    font-weight: 500;
+    transform-origin: left top;
+    pointer-events: none;
   }
 
   .floating-field input:focus + label,
   .floating-field input:not(:placeholder-shown) + label {
-    transform: translateY(-100%);
-    padding-inline: .25rem;
-    background: var(--paper);
-    font-size: .78rem;
+    color: #1c241f;
+    font-weight: 600;
+    transform: translateY(-1.55rem) scale(.82);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .field input {
-      transition: box-shadow .2s ease;
-    }
-
+    .floating-field::after,
     .message-body::after {
       transition: transform .2s ease;
     }
 
     .floating-field label {
-      transition: transform .2s ease, font-size .2s ease;
+      transition: transform .2s ease, color .2s ease;
     }
   }
 
