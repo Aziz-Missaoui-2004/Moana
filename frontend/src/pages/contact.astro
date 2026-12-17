@@ -77,6 +77,10 @@ const messageLimit = 2000;
                 <input id="contact-email" name="email" type="email" autocomplete="email" placeholder=" " required>
                 <label for="contact-email">Adresse e-mail</label>
               </div>
+              <div class="field floating-field contact-subject">
+                <input id="contact-subject" name="objet" type="text" autocomplete="off" placeholder=" " maxlength="120" required>
+                <label for="contact-subject">Objet</label>
+              </div>
             </div>
             <div class="field">
               <div class="message-heading">
@@ -158,7 +162,8 @@ const messageLimit = 2000;
         const response = await fetch(preview.action, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, organisme: data.organisme ? "Oui" : "Non" }),
+          // The visitor's subject becomes the mail's subject in the association's inbox
+          body: JSON.stringify({ ...data, subject: `Site MOANA : ${String(data.objet ?? "").trim()}`, organisme: data.organisme ? "Oui" : "Non" }),
         });
         const answer = await response.json().catch(() => ({}));
         if (!response.ok || !answer.success) throw new Error(answer.message || response.statusText);
@@ -549,6 +554,28 @@ const messageLimit = 2000;
     }
   }
 
+  /* The Message title behaves like the short fields: faded inside the empty field, then up in its row,
+     in full ink, once the field is focused or filled */
+  .message-heading label {
+    font-size: .95rem;
+    font-weight: 600;
+    transform: translateY(-.1rem) scale(.82);
+    transform-origin: left center;
+  }
+
+  .field:has(textarea:placeholder-shown:not(:focus)) .message-heading label {
+    color: color-mix(in srgb, #1c241f 45%, transparent);
+    font-weight: 500;
+    transform: translateY(calc(100% + .55rem));
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .message-heading label {
+      transition: transform .2s ease, color .2s ease;
+    }
+  }
+
   .message-heading {
     display: flex;
     flex-wrap: wrap;
@@ -715,6 +742,11 @@ const messageLimit = 2000;
 
     .short-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* The subject runs the full width under the first name and email */
+    .contact-subject {
+      grid-column: 1 / -1;
     }
 
     .contact-preview {
