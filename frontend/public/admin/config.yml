@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: Aziz-Missaoui-2004/Moana
+  repo: moana-uga/Moana
   branch: main
   # Sign in with a GitHub personal access token (Contents: read and write on this repository only).
   auth_methods: [token]
@@ -14,8 +14,8 @@ backend:
     uploadMedia: "content: upload “{{path}}”"
     deleteMedia: "content: delete “{{path}}”"
 
-site_url: https://aziz-missaoui-2004.github.io/Moana/
-display_url: https://aziz-missaoui-2004.github.io/Moana/
+site_url: https://moana-uga.github.io/Moana/
+display_url: https://moana-uga.github.io/Moana/
 
 # Uploaded photos go to src/assets/uploads, where the build resizes and compresses them.
 # Image fields store "/uploads/<file>", resolved by frontend/src/lib/content.ts.
