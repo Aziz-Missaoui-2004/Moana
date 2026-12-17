@@ -22,6 +22,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           Proposer un partenariat
         </a>
         <a class="footer-resource footer-resource-text link-underline link-underline-from-left" href={`${base}/contact/#faq`}>FAQ</a>
+        <!-- The board's editor: sign in with a GitHub token, then edit the site (docs/espace-bureau.md) -->
+        <a class="footer-resource link-underline link-underline-from-left" href={`${base}/admin/index.html`} rel="nofollow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+          </svg>
+          Espace bureau
+        </a>
         <span class="copyright"><span class="copyright-mark">©</span>{year} MOANA</span>
       </div>
       <div class="footer-identity">
