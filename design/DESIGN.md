@@ -212,7 +212,7 @@ Première section de `/asso` (`AssociationMission`), sur fond beige avec grain. 
 
 #### Cadre d’enluminure
 
-Cadre inspiré des pages enluminées des manuscrits arabes, utilisé autour de la photo de groupe de L’asso (styles dans `AssociationMission`). À 0,8 à 1,1 rem de la photo, un double filet fait tout le tour : à l’extérieur un filet olive de 1,5 px, à l’intérieur, à mi-distance, un filet vert profond à 55 % de 1 px (les deux divisés par le zoom du site). Sur chacun des quatre angles extérieurs se pose une petite étoile khatam à huit branches, le motif du filigrane du site : deux carrés superposés au trait olive, remplis du beige de la page pour couper les filets, et un point olive au centre, de 1,9 à 2,4 rem. Sur téléphone, la photo garde assez de marge pour que les étoiles ne touchent pas le bord de l’écran. Le cadre est décoratif, masqué aux aides techniques, et ne bouge pas. Il n’utilise que les couleurs de la palette.
+Cadre inspiré des pages enluminées des manuscrits arabes, utilisé autour de la photo de groupe de L’asso (styles dans `AssociationMission`). À 0,8 à 1,1 rem de la photo, un double filet fait tout le tour : à l’extérieur un filet olive de 1,5 px, à l’intérieur, à mi-distance, un filet vert profond à 55 % de 1 px (les deux divisés par le zoom du site). Pas d’ornement aux angles. Le cadre est décoratif, masqué aux aides techniques, et ne bouge pas. Il n’utilise que les couleurs de la palette.
 
 #### Le mot de la présidente
 
