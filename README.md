@@ -35,6 +35,7 @@ Les skills Visual Review et Color Expert sont dans le projet. Claude Code lit `.
 | Informations, décisions et validations attendues du bureau | [Préparer le site avec le bureau](docs/bureau-site.md) |
 | Règles visuelles | [Système de design](design/DESIGN.md) |
 | Modifier le contenu du site (espace bureau) | [Espace bureau](docs/espace-bureau.md) |
+| Installer le bouton « Se connecter avec GitHub » | [Connexion GitHub](docs/connexion-github.md) |
 | État du code et recette du portage Astro | [Reprise dans la VM](docs/handoff.md) |
 | Consignes de développement et de vérification | [AGENTS.md](AGENTS.md) |
 | Modèles pour le bureau | [Fiche événement](templates/event.md), [fiche membre](templates/member.md) et [fiche tâche](templates/task.md) |

@@ -23,7 +23,7 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 ## Comment ça marche
 
 - **Ouvrir l’espace bureau** : [moana-uga.github.io/Moana/admin/](https://moana-uga.github.io/Moana/admin/index.html).
-- **Se connecter** : « Se connecter avec un jeton d’accès ». Le jeton se crée une seule fois sur GitHub (voir plus bas). Il reste enregistré dans le navigateur utilisé.
+- **Se connecter** : « Se connecter avec GitHub », avec son propre compte GitHub, membre de l’équipe « Bureau ». À la première connexion, GitHub demande d’autoriser « Espace bureau MOANA ». En secours, « Se connecter avec un jeton d’accès » reste possible (voir plus bas). L’installation du bouton, faite une fois, est décrite dans [connexion-github.md](connexion-github.md).
 - **Enregistrer** : chaque enregistrement est sauvegardé dans le dépôt GitHub, puis le site se republie tout seul en 1 à 2 minutes. L’historique garde chaque version : une erreur se rattrape.
 - **Publié ou brouillon** : chaque fiche a une case « Publié ». Décochée, la fiche reste en brouillon. Tant que le site est en mode revue sur GitHub Pages, les brouillons et les contenus de démonstration restent visibles, pour la relecture du bureau. Sur le site public, seules les fiches publiées apparaîtront.
 - **Photos** : envoyer la photo depuis le champ « Photo ». Le site la redimensionne et la compresse tout seul. Publier seulement des photos autorisées par les personnes reconnaissables et par leur auteur.
@@ -32,9 +32,9 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 - **Événement majeur** (grand bloc « À la une » de l’accueil et de la page Événements) : le seul événement coché « Événement majeur », même s’il est passé ; son bouton Participer disparaît alors. Un seul à la fois : décocher l’ancien en cochant le nouveau (si plusieurs restent cochés, celui à la date la plus récente l’emporte). Sans case cochée, le bloc indique qu’aucun événement n’est à la une.
 - **Champs facultatifs** (heure, lieu, lien, photo, crédit) : on peut les laisser vides, la publication ne bloque pas.
 
-## Créer le jeton d’accès (une fois)
+## Créer un jeton d’accès (secours)
 
-Chaque membre du bureau utilise son propre compte GitHub, jamais un compte partagé. Il doit être membre de l’organisation `moana-uga` et faire partie de l’équipe « Bureau », qui a l’accès *Write* au dépôt `moana-uga/Moana`.
+Inutile avec le bouton « Se connecter avec GitHub ». Le jeton sert seulement si le bouton ne fonctionne pas. Chaque membre du bureau utilise son propre compte GitHub, jamais un compte partagé. Il doit être membre de l’organisation `moana-uga` et faire partie de l’équipe « Bureau », qui a l’accès *Write* au dépôt `moana-uga/Moana`.
 
 1. Sur GitHub : *Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token*. La fenêtre de connexion de l’espace bureau propose aussi un lien direct.
 2. Nom : « Espace bureau MOANA ». Expiration : jusqu’à la fin du mandat.
@@ -45,7 +45,7 @@ Chaque membre du bureau utilise son propre compte GitHub, jamais un compte parta
 
 ## Ajouter ou retirer un membre du bureau
 
-- **Ajouter** : un propriétaire de `moana-uga` invite le compte GitHub de la personne dans *People › Invite member*, puis l’ajoute à l’équipe « Bureau ». La personne accepte l’invitation reçue par e-mail, puis crée son jeton (ci-dessus).
+- **Ajouter** : un propriétaire de `moana-uga` invite le compte GitHub de la personne dans *People › Invite member*, puis l’ajoute à l’équipe « Bureau ». La personne accepte l’invitation reçue par e-mail, puis se connecte à l’espace bureau avec « Se connecter avec GitHub ».
 - **Retirer** : la retirer de l’équipe « Bureau », ou de l’organisation. Son jeton cesse aussitôt de fonctionner.
 - Garder au moins deux propriétaires (*Owner*) dans l’organisation, pour ne jamais dépendre d’une seule personne.
 

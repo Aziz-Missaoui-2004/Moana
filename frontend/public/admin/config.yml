@@ -5,7 +5,10 @@ backend:
   name: github
   repo: moana-uga/Moana
   branch: main
-  # Sign in with a GitHub personal access token (Contents: read and write on this repository only).
+  # Sign-in. Today: a GitHub personal access token (Contents: read and write on this repository only).
+  # Once the authenticator is deployed (docs/connexion-github.md), add its URL as base_url and switch to
+  # [oauth, token] so the board gets a "Sign in with GitHub" button, with the token kept as a fallback.
+  # base_url: https://sveltia-cms-auth.<subdomain>.workers.dev
   auth_methods: [token]
   commit_messages:
     create: "content: add {{collection}} “{{slug}}”"
