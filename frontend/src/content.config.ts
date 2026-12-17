@@ -128,7 +128,7 @@ const siteLinks = page("liens", {
   membership: z.string().url(),
   donation: z.string().url(),
   helloasso: z.string().url(),
-  /** Receives the contact form's messages and is shown on the Contact page. */
+  /** Receives the contact form's messages; not shown on the page. */
   email: z.string().trim().email(),
   /** One line per address line. */
   address: text,

@@ -29,13 +29,6 @@ const messageLimit = 2000;
               </svg>
               <span><strong>Adresse postale</strong><br><MoanaText text={links.address} /></span>
             </address>
-            <p class="contact-email">
-              <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="m4 7 8 6 8-6"/>
-              </svg>
-              <a href={`mailto:${links.email}`}>{links.email}</a>
-            </p>
             <ul class="contact-links" aria-label="MOANA en ligne">
               <li>
                 <a href={links.instagram}>
@@ -329,7 +322,7 @@ const messageLimit = 2000;
     block-size: 1.25rem;
   }
 
-  .contact-address, .contact-email, .pending-contact {
+  .contact-address, .pending-contact {
     display: flex;
     align-items: baseline;
     gap: .6rem;
