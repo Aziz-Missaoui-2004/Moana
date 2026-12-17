@@ -28,7 +28,8 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 - **Publié ou brouillon** : chaque fiche a une case « Publié ». Décochée, la fiche reste en brouillon. Tant que le site est en mode revue sur GitHub Pages, les brouillons et les contenus de démonstration restent visibles, pour la relecture du bureau. Sur le site public, seules les fiches publiées apparaîtront.
 - **Photos** : envoyer la photo depuis le champ « Photo ». Le site la redimensionne et la compresse tout seul. Publier seulement des photos autorisées par les personnes reconnaissables et par leur auteur.
 - **Événements passés** : un événement passe de lui-même dans « Passé » le lendemain de sa date. Le site est republié chaque nuit pour cela.
-- **Prochain événement** : celui qui est coché « À l’affiche », sinon le plus proche à venir.
+- **Événement majeur** (grand bloc « À la une » de l’accueil et de la page Événements) : le seul événement coché « Événement majeur », même s’il est passé ; son bouton Participer disparaît alors. Un seul à la fois : décocher l’ancien en cochant le nouveau (si plusieurs restent cochés, celui à la date la plus récente l’emporte). Sans case cochée, le bloc indique qu’aucun événement n’est à la une.
+- **Champs facultatifs** (heure, lieu, lien, photo, crédit) : on peut les laisser vides, la publication ne bloque pas.
 
 ## Créer le jeton d’accès (une fois)
 
