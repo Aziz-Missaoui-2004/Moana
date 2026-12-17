@@ -1,11 +1,15 @@
-title: "Atelier cuisine au tajine"
+title: Exemple événement fictif
 date: 2025-10-11
-summary: "Cuisiner un tajine et échanger autour des épices."
-image: "https://upload.wikimedia.org/wikipedia/commons/c/cd/Moroccan_food_and_drink_-_tajine_%285367514861%29.jpg"
+time: ''
+venue: Lieu fictif
+summary: description fictive
+image: https://picsum.photos/id/1059/1920/1280.webp
 credit:
-  author: "Michal Osmenda"
-  source: "https://commons.wikimedia.org/wiki/File:Moroccan_food_and_drink_-_tajine_%285367514861%29.jpg"
-  license: "CC BY-SA 2.0"
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  author: Michal Osmenda
+  source: https://commons.wikimedia.org/wiki/File:Moroccan_food_and_drink_-_tajine_%285367514861%29.jpg
+  license: CC BY-SA 2.0
+  licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
+featured: true
+participationUrl: ''
 demo: true
 published: false
