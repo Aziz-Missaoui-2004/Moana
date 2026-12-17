@@ -57,7 +57,7 @@ Chaque membre du bureau utilise son propre compte GitHub, jamais un compte parta
 
 ## Formulaire de contact
 
-Les messages du formulaire de la page Contact arrivent dans la boîte **Moana.uga@hotmail.com**, par le service gratuit [Web3Forms](https://web3forms.com) (250 messages par mois). Chaque message contient le prénom, l’adresse e-mail de l’expéditeur et s’il représente un organisme : répondre directement au message suffit.
+Les messages du formulaire de la page Contact arrivent dans la boîte **Moana.uga@hotmail.com**, par le service gratuit [Web3Forms](https://web3forms.com) (250 messages par mois). Chaque message arrive avec l’objet choisi par l’expéditeur (« Site MOANA : … ») et contient son prénom, son adresse e-mail et s’il représente un organisme : répondre directement au message suffit.
 
 Relier le formulaire, une fois :
 
