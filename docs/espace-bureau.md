@@ -22,7 +22,7 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 
 ## Comment ça marche
 
-- **Ouvrir l’espace bureau** : [aziz-missaoui-2004.github.io/Moana/admin/](https://aziz-missaoui-2004.github.io/Moana/admin/index.html).
+- **Ouvrir l’espace bureau** : [moana-uga.github.io/Moana/admin/](https://moana-uga.github.io/Moana/admin/index.html).
 - **Se connecter** : « Se connecter avec un jeton d’accès ». Le jeton se crée une seule fois sur GitHub (voir plus bas). Il reste enregistré dans le navigateur utilisé.
 - **Enregistrer** : chaque enregistrement est sauvegardé dans le dépôt GitHub, puis le site se republie tout seul en 1 à 2 minutes. L’historique garde chaque version : une erreur se rattrape.
 - **Publié ou brouillon** : chaque fiche a une case « Publié ». Décochée, la fiche reste en brouillon. Tant que le site est en mode revue sur GitHub Pages, les brouillons et les contenus de démonstration restent visibles, pour la relecture du bureau. Sur le site public, seules les fiches publiées apparaîtront.
@@ -34,13 +34,20 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 
 ## Créer le jeton d’accès (une fois)
 
-Il faut un compte GitHub qui a les droits d’écriture sur le dépôt `Aziz-Missaoui-2004/Moana`.
+Chaque membre du bureau utilise son propre compte GitHub, jamais un compte partagé. Il doit être membre de l’organisation `moana-uga` et faire partie de l’équipe « Bureau », qui a l’accès *Write* au dépôt `moana-uga/Moana`.
 
 1. Sur GitHub : *Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token*. La fenêtre de connexion de l’espace bureau propose aussi un lien direct.
 2. Nom : « Espace bureau MOANA ». Expiration : jusqu’à la fin du mandat.
-3. *Repository access* : seulement `Aziz-Missaoui-2004/Moana`.
+3. *Resource owner* : `moana-uga`. *Repository access* : seulement `moana-uga/Moana`.
 4. *Permissions › Contents* : « Read and write ». Rien d’autre.
-5. Copier le jeton et le coller dans l’espace bureau. Ne le partager avec personne. En cas de doute, le supprimer sur GitHub et en créer un autre.
+5. Si l’organisation demande une approbation, un propriétaire de `moana-uga` valide le jeton dans *Settings › Personal access tokens › Pending requests*.
+6. Copier le jeton et le coller dans l’espace bureau. Ne le partager avec personne. En cas de doute, le supprimer sur GitHub et en créer un autre.
+
+## Ajouter ou retirer un membre du bureau
+
+- **Ajouter** : un propriétaire de `moana-uga` invite le compte GitHub de la personne dans *People › Invite member*, puis l’ajoute à l’équipe « Bureau ». La personne accepte l’invitation reçue par e-mail, puis crée son jeton (ci-dessus).
+- **Retirer** : la retirer de l’équipe « Bureau », ou de l’organisation. Son jeton cesse aussitôt de fonctionner.
+- Garder au moins deux propriétaires (*Owner*) dans l’organisation, pour ne jamais dépendre d’une seule personne.
 
 ## Pour le développeur
 
