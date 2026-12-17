@@ -71,6 +71,8 @@ const events = defineCollection({
     time: optional(z.string().regex(/^\d{1,2}:\d{2}$/)),
     venue: optional(z.string()),
     summary: z.string(),
+    /** Longer text for the event sheet; the summary stands in when it is empty. */
+    details: optional(z.string()),
     /** A path under src/assets or a full https:// address. */
     image: optional(imagePath),
     /** Left empty in the CMS, every subfield is "": treat that as no credit. */
