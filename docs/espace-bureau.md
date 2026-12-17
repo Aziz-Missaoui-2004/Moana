@@ -13,7 +13,7 @@ Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au c
 | Partenaires | La bande de l’accueil et la page Partenaires, avec le logo de chaque partenaire (ou son nom s’il n’y a pas de logo) |
 | Galerie | Les photos de la page Galerie |
 | Page L’asso › Mot de la présidente | Le texte, la signature et le portrait |
-| Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), l’adresse postale de Contact et la phrase du pied de page |
+| Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), l’adresse e-mail qui reçoit les messages du formulaire de contact, l’adresse postale de Contact et la phrase du pied de page |
 | Textes des pages › Accueil, L’asso, Événements, Galerie, Partenaires, Contact | Les titres, phrases d’introduction et boutons de chaque page, les avantages de l’adhésion, les symboles du logo et les questions-réponses de Contact |
 | Textes des pages › Accueil | Section par section, dans l’ordre de la page : le bandeau (titre, phrase, lien, photo), les chiffres, « Nos formats » (titre, phrase, et pour chaque format son titre, son mot arabe, sa phrase et sa photo), « Retour sur… » (titre, récit, citation, chiffres, photo), « Adhérer » (titre, texte, avantages, bouton, photo) et le titre des partenaires |
 | Textes des pages › L’asso | L’ouverture (titre, signature, texte, photo de groupe), « Le nom et le logo » (titre, texte, symboles) et les titres et phrases des autres sections |
