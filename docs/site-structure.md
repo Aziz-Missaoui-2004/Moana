@@ -104,6 +104,6 @@ MOANA a peu de partenaires déclarés, en dehors de l’Université Grenoble Alp
 
 ## Page « Contact »
 
-Le panneau « Nous trouver » présente l’adresse postale et les liens Instagram et HelloAsso. L’adresse e-mail publique et le compte TikTok restent à confirmer avec le bureau. Le formulaire de démonstration est visible en développement et sur GitHub Pages pour la revue du bureau. Il ne transmet aucun message. Son envoi sera défini avec le bureau, ainsi que les champs et la destination des demandes de partenariat.
+Le panneau « Nous trouver » présente l’adresse postale et les liens Instagram et HelloAsso. Le compte TikTok reste à confirmer avec le bureau. Le formulaire (prénom facultatif, adresse e-mail, message, case « Je représente un organisme ») envoie chaque message directement dans la boîte de l’association, Moana.uga@hotmail.com, par le service Web3Forms, sans quitter la page.
 
 Les questions fréquentes suivent le formulaire sur Contact. L’ancre directe est `/contact/#faq`.

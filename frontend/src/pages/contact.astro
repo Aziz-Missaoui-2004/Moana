@@ -19,7 +19,7 @@ const messageLimit = 2000;
   <main id="contenu" tabindex="-1">
     <section class="contact" aria-label="Moyens de contact">
       <div class="in">
-        <div class:list={["contact-options", { "has-preview": showReviewContent }]}>
+        <div class="contact-options has-preview">
           <div class="contact-channels">
             <h2><MoanaText text={contact.findUsTitle} /></h2>
             <address class="contact-address">
@@ -29,15 +29,6 @@ const messageLimit = 2000;
               </svg>
               <span><strong>Adresse postale</strong><br><MoanaText text={links.address} /></span>
             </address>
-            {showReviewContent && (
-              <p class="pending-contact">
-                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <rect x="3" y="5" width="18" height="14" rx="2"/>
-                  <path d="m4 7 8 6 8-6"/>
-                </svg>
-                Adresse e-mail à confirmer
-              </p>
-            )}
             <ul class="contact-links" aria-label="MOANA en ligne">
               <li>
                 <a href={links.instagram}>
@@ -68,39 +59,43 @@ const messageLimit = 2000;
             </ul>
           </div>
 
-          {showReviewContent && (
-            <form class="contact-preview" aria-labelledby="form-title" aria-describedby="form-status">
-              <h2 id="form-title">Formulaire de contact</h2>
-              <p id="form-status">Formulaire de démonstration. Aucun message ne sera transmis.</p>
-              <div class="short-fields">
-                <div class="field floating-field">
-                  <input id="contact-first-name" type="text" autocomplete="off" placeholder=" ">
-                  <label for="contact-first-name">Prénom (facultatif)</label>
-                </div>
-                <div class="field floating-field">
-                  <input id="contact-email" type="email" autocomplete="off" placeholder=" " required>
-                  <label for="contact-email">Adresse e-mail</label>
-                </div>
+          <form class="contact-preview" action="https://api.web3forms.com/submit" method="post" data-contact-form aria-labelledby="form-title" aria-describedby="form-status">
+            <h2 id="form-title">Écrire à MOANA</h2>
+            <p id="form-status">On lit chaque message et on te répond par e-mail.</p>
+            {/* Web3Forms delivers each message to the association's mailbox (docs/espace-bureau.md). The key is public by design. */}
+            <input type="hidden" name="access_key" value={links.contactFormKey ?? ""}>
+            <input type="hidden" name="subject" value="Nouveau message depuis le site MOANA">
+            <input type="hidden" name="from_name" value="Site MOANA">
+            {/* Left empty by people; robots that tick it are dropped by Web3Forms */}
+            <input class="contact-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="short-fields">
+              <div class="field floating-field">
+                <input id="contact-first-name" name="name" type="text" autocomplete="given-name" placeholder=" ">
+                <label for="contact-first-name">Prénom (facultatif)</label>
               </div>
-              <div class="field">
-                <div class="message-heading">
-                  <label for="contact-message">Message</label>
-                  <span id="message-count">{messageLimit.toLocaleString("fr-FR")} caractères restants</span>
-                </div>
-                <div class="message-body">
-                  <textarea id="contact-message" placeholder=" " maxlength={messageLimit} aria-describedby="message-count" required></textarea>
-                </div>
+              <div class="field floating-field">
+                <input id="contact-email" name="email" type="email" autocomplete="email" placeholder=" " required>
+                <label for="contact-email">Adresse e-mail</label>
               </div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-paper" disabled>Envoyer le message</button>
-                <label class="organization">
-                  <input type="checkbox">
-                  <span>Je représente un organisme</span>
-                </label>
+            </div>
+            <div class="field">
+              <div class="message-heading">
+                <label for="contact-message">Message</label>
+                <span id="message-count">{messageLimit.toLocaleString("fr-FR")} caractères restants</span>
               </div>
-              <p class="submission-result" role="status"></p>
-            </form>
-          )}
+              <div class="message-body">
+                <textarea id="contact-message" name="message" placeholder=" " maxlength={messageLimit} aria-describedby="message-count" required></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-paper">Envoyer le message</button>
+              <label class="organization">
+                <input type="checkbox" name="organisme" value="Oui">
+                <span>Je représente un organisme</span>
+              </label>
+            </div>
+            <p class="submission-result" role="status"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -145,12 +140,38 @@ const messageLimit = 2000;
     updateCount();
   }
 
-  if (preview && submit && result) {
-    preview.addEventListener("submit", (event) => {
+  // Sends the message in the background through Web3Forms, which delivers it to the association's mailbox,
+  // and says how it went without leaving the page.
+  if (preview && submit && result && message) {
+    const label = submit.textContent;
+    preview.addEventListener("submit", async (event) => {
       event.preventDefault();
-      result.textContent = "Envoi simulé. Aucun message n’a été transmis.";
+      const data = Object.fromEntries(new FormData(preview));
+      if (!data.access_key) {
+        result.textContent = "Le formulaire n’est pas encore relié à la boîte de MOANA. Écris-nous sur Instagram en attendant.";
+        return;
+      }
+      submit.disabled = true;
+      submit.textContent = "Envoi…";
+      result.textContent = "";
+      try {
+        const response = await fetch(preview.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...data, organisme: data.organisme ? "Oui" : "Non" }),
+        });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok || !answer.success) throw new Error(answer.message || response.statusText);
+        preview.reset();
+        message.dispatchEvent(new Event("input"));
+        result.textContent = "Message envoyé. Merci ! On te répond par e-mail dès que possible.";
+      } catch {
+        result.textContent = "Le message n’a pas pu partir. Réessaie dans un instant, ou écris-nous sur Instagram.";
+      } finally {
+        submit.disabled = false;
+        submit.textContent = label;
+      }
     });
-    submit.disabled = false;
   }
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -372,6 +393,15 @@ const messageLimit = 2000;
     text-decoration: none;
   }
 
+  /* The robot trap stays out of sight and out of reach */
+  .contact-trap {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .pending-contact {
     align-items: center;
     color: var(--muted);
@@ -445,8 +475,15 @@ const messageLimit = 2000;
     font: inherit;
   }
 
-  .field input:focus {
-    box-shadow: inset 0 0 0 1px var(--field-border);
+  /* Short fields match the Message field: no box, one deep-green rule underneath, and a 2 px rule that
+     draws itself from the left on focus and stays while the field holds text */
+  .floating-field input {
+    min-block-size: 40px;
+    padding: .35rem 0;
+    border: 0;
+    border-block-end: 1px solid var(--field-border);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .field input:focus-visible, textarea:focus-visible {
@@ -459,37 +496,56 @@ const messageLimit = 2000;
     }
   }
 
+  /* The title sits faded inside the empty field, then rises above it, in full ink, once the field is
+     focused or filled */
   .floating-field {
     position: relative;
+    padding-block-start: 1.15rem;
     color: #1c241f;
+  }
+
+  .floating-field::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background: var(--field-border);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .floating-field:has(input:focus, input:not(:placeholder-shown))::after {
+    transform: scaleX(1);
   }
 
   .floating-field label {
     position: absolute;
-    inset-block-start: .7rem;
-    inset-inline-start: .75rem;
-    font-size: .94rem;
+    inset-block-start: calc(1.15rem + .45rem);
+    inset-inline-start: 0;
+    color: color-mix(in srgb, #1c241f 45%, transparent);
+    font-size: .95rem;
+    font-weight: 500;
+    transform-origin: left top;
+    pointer-events: none;
   }
 
   .floating-field input:focus + label,
   .floating-field input:not(:placeholder-shown) + label {
-    transform: translateY(-100%);
-    padding-inline: .25rem;
-    background: var(--paper);
-    font-size: .78rem;
+    color: #1c241f;
+    font-weight: 600;
+    transform: translateY(-1.55rem) scale(.82);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .field input {
-      transition: box-shadow .2s ease;
-    }
-
+    .floating-field::after,
     .message-body::after {
       transition: transform .2s ease;
     }
 
     .floating-field label {
-      transition: transform .2s ease, font-size .2s ease;
+      transition: transform .2s ease, color .2s ease;
     }
   }
 
@@ -657,14 +713,15 @@ const messageLimit = 2000;
       margin-inline-end: -1.5rem;
     }
 
+    .short-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .contact-preview {
       grid-column: 2;
       grid-row: 1;
       padding-inline-start: calc(1.5rem + clamp(1.25rem, 4vw, 2.5rem));
     }
 
-    .short-fields {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 </style>

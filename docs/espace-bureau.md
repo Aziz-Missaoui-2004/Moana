@@ -13,7 +13,7 @@ Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au c
 | Partenaires | La bande de l’accueil et la page Partenaires, avec le logo de chaque partenaire (ou son nom s’il n’y a pas de logo) |
 | Galerie | Les photos de la page Galerie |
 | Page L’asso › Mot de la présidente | Le texte, la signature et le portrait |
-| Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), l’adresse postale de Contact et la phrase du pied de page |
+| Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), la clé du formulaire de contact, l’adresse postale de Contact et la phrase du pied de page |
 | Textes des pages › Accueil, L’asso, Événements, Galerie, Partenaires, Contact | Les titres, phrases d’introduction et boutons de chaque page, les avantages de l’adhésion, les symboles du logo et les questions-réponses de Contact |
 | Textes des pages › Accueil | Section par section, dans l’ordre de la page : le bandeau (titre, phrase, lien, photo), les chiffres, « Nos formats » (titre, phrase, et pour chaque format son titre, son mot arabe, sa phrase et sa photo), « Retour sur… » (titre, récit, citation, chiffres, photo), « Adhérer » (titre, texte, avantages, bouton, photo) et le titre des partenaires |
 | Textes des pages › L’asso | L’ouverture (titre, signature, texte, photo de groupe), « Le nom et le logo » (titre, texte, symboles) et les titres et phrases des autres sections |
@@ -54,6 +54,18 @@ Chaque membre du bureau utilise son propre compte GitHub, jamais un compte parta
 - **Ajouter** : un propriétaire de `moana-uga` invite le compte GitHub de la personne dans *People › Invite member*, puis l’ajoute à l’équipe « Bureau ». La personne accepte l’invitation reçue par e-mail, puis crée son jeton (ci-dessus).
 - **Retirer** : la retirer de l’équipe « Bureau », ou de l’organisation. Son jeton cesse aussitôt de fonctionner.
 - Garder au moins deux propriétaires (*Owner*) dans l’organisation, pour ne jamais dépendre d’une seule personne.
+
+## Formulaire de contact
+
+Les messages du formulaire de la page Contact arrivent dans la boîte **Moana.uga@hotmail.com**, par le service gratuit [Web3Forms](https://web3forms.com) (250 messages par mois). Chaque message contient le prénom, l’adresse e-mail de l’expéditeur et s’il représente un organisme : répondre directement au message suffit.
+
+Relier le formulaire, une fois :
+
+1. Sur [web3forms.com](https://web3forms.com), saisir `Moana.uga@hotmail.com` et demander une clé (*Create Access Key*).
+2. Ouvrir le mail reçu dans cette boîte et copier la clé (une suite de lettres et de chiffres).
+3. Dans l’espace bureau, *Textes des pages › Liens et coordonnées › Clé du formulaire de contact* : coller la clé, enregistrer.
+
+Cette clé n’est pas un mot de passe : elle sert seulement à désigner la boîte de réception et peut figurer dans le code de la page. Pour changer de boîte, créer une clé pour la nouvelle adresse et remplacer l’ancienne. Sans clé, le formulaire invite à écrire sur Instagram. Vérifier de temps en temps le dossier « Courrier indésirable » de la boîte.
 
 ## Pour le développeur
 

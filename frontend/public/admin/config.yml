@@ -199,6 +199,7 @@ collections:
           - { label: Adhésion (HelloAsso), name: membership, widget: string, hint: "Lien du bouton « Adhérer » du menu et de l’accueil." }
           - { label: Don (HelloAsso), name: donation, widget: string, hint: "Lien « Faire un don » du pied de page." }
           - { label: Page HelloAsso, name: helloasso, widget: string, hint: "Lien HelloAsso de la page Contact." }
+          - { label: Clé du formulaire de contact, name: contactFormKey, widget: string, required: false, hint: "Clé Web3Forms reçue sur Moana.uga@hotmail.com : les messages du formulaire arrivent dans cette boîte. Vide, le formulaire renvoie vers Instagram." }
           - { label: Adresse postale, name: address, widget: text, hint: "Une ligne par ligne d’adresse." }
           - { label: Phrase du pied de page, name: footerTagline, widget: string }
 

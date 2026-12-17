@@ -128,6 +128,8 @@ const siteLinks = page("liens", {
   membership: z.string().url(),
   donation: z.string().url(),
   helloasso: z.string().url(),
+  /** Web3Forms access key: the contact form's messages go to the mailbox it was created for. Public by design. */
+  contactFormKey: optional(z.string()),
   /** One line per address line. */
   address: text,
   footerTagline: text,
