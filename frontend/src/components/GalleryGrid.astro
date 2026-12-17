@@ -1,6 +1,11 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { galleryPhotos } from "../lib/content";
+
+// The full view shows each photo whole, at its own resolution (capped at 2560 px wide), not the small grid copy.
+const FULL_WIDTH = 2560;
+const fullSources = new Map(await Promise.all(galleryPhotos.map(async (photo) =>
+  [photo.image.src, (await getImage({ src: photo.image, width: Math.min(photo.image.width, FULL_WIDTH), format: "webp", quality: 85 })).src] as const)));
 
 // The layout stays the same (one wide photo, then two columns), but each photo's place comes from its
 // date and its proportions:
@@ -32,20 +37,20 @@ while (queue.length > 0) {
 }
 ---
 
-<div class="gallery" data-gallery>
+<div class:list={["gallery", { "gallery-single": groups.length === 1 }]} data-gallery>
   {groups.map(({ wide, columns }) => (
     <div class="gallery-group">
       {wide && (
-        <button class="gallery-item gallery-wide" type="button" data-index={wide.index} aria-label={`Agrandir : ${wide.caption}`}>
-          <Image src={wide.image} alt={wide.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 760px) 100vw, 64rem" loading={wide.index === 0 ? "eager" : "lazy"} />
+        <button class="gallery-item gallery-wide" type="button" data-index={wide.index} data-full={fullSources.get(wide.image.src)} aria-label={`Agrandir : ${wide.caption}`}>
+          <Image src={wide.image} alt={wide.alt} widths={[400, 640, 960, 1280]} sizes="(max-width: 760px) 100vw, 36rem" loading={wide.index === 0 ? "eager" : "lazy"} />
           <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
         </button>
       )}
       {columns.map((column, side) => column.length > 0 && (
         <div class:list={["gallery-column", { "gallery-column-right": side === 1 }]}>
           {column.map((photo) => (
-            <button class="gallery-item" type="button" data-index={photo.index} style={`--order: ${photo.index}`} aria-label={`Agrandir : ${photo.caption}`}>
-              <Image src={photo.image} alt={photo.alt} widths={[400, 640, 960]} sizes="(max-width: 760px) 100vw, 32rem" loading="lazy" />
+            <button class="gallery-item" type="button" data-index={photo.index} data-full={fullSources.get(photo.image.src)} aria-label={`Agrandir : ${photo.caption}`}>
+              <Image src={photo.image} alt={photo.alt} widths={[240, 400, 640]} sizes="(max-width: 760px) 50vw, 18rem" loading="lazy" />
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
             </button>
           ))}
@@ -102,7 +107,8 @@ while (queue.length > 0) {
       current = (index + items.length) % items.length;
       const source = items[current].querySelector("img")!;
       image.classList.remove("is-shown");
-      image.src = source.currentSrc || source.src;
+      // The full-resolution copy, not the small one shown in the grid
+      image.src = items[current].dataset.full || source.currentSrc || source.src;
       // Each new photo fades in once loaded
       image.decode().catch(() => {}).finally(() => image.classList.add("is-shown"));
       image.alt = source.alt;
@@ -137,10 +143,19 @@ while (queue.length > 0) {
 </script>
 
 <style>
+  /* Photos show at half the page's width: the groups go two by two, each one holding a wide photo
+     and two columns. A gallery with a single group keeps it centred. */
   .gallery {
+    --gallery-gap: clamp(.75rem, 1.8vw, 1.4rem);
     display: grid;
-    gap: var(--gallery-gap);
-    --gallery-gap: clamp(1.25rem, 3.4vw, 2.75rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--gallery-gap) * 2) var(--gallery-gap);
+    align-items: start;
+  }
+
+  .gallery-single {
+    grid-template-columns: minmax(0, 36rem);
+    justify-content: center;
   }
 
   /* One wide photo, then two columns that run independently */
@@ -405,19 +420,11 @@ while (queue.length > 0) {
     }
   }
 
-  /* Phones: one column; the wide photo stays first in each group */
+  /* Phones: the groups stack; inside each, the wide photo then two columns, as on a computer */
   @media (width <= 760px) {
-    .gallery-group {
+    /* Phones: one group per row, full width, so each photo is half the screen wide */
+    .gallery {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* The columns dissolve so the photos stack in the same order as the full-size view */
-    .gallery-column {
-      display: contents;
-    }
-
-    .gallery-column .gallery-item {
-      order: var(--order);
     }
 
     /* Phones: the photo takes the full width; the arrows stay round buttons at the bottom, as before,
