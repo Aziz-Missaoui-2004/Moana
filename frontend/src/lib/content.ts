@@ -77,12 +77,15 @@ export const presidentWord: PresidentWord | undefined = presidentEntry && {
 
 // Partners -----------------------------------------------------------------------------------------------
 
-export type Partner = { name: string; logo?: string };
+/** The logo's size is known for local files, so the ribbon keeps its width while logos load. */
+export type Partner = { name: string; logo?: { src: string; width?: number; height?: number } };
 
-export const partners: Partner[] = (await visible("partners")).sort(byOrder).map(({ id, data }) => ({
-  name: data.name,
-  logo: data.logo && imageUrl(data.logo, `partner ${id}`),
-}));
+export const partners: Partner[] = (await visible("partners")).sort(byOrder).map(({ id, data }) => {
+  if (!data.logo) return { name: data.name };
+  if (isRemote(data.logo)) return { name: data.name, logo: { src: data.logo } };
+  const { src, width, height } = localImage(data.logo, `partner ${id}`);
+  return { name: data.name, logo: { src, width, height } };
+});
 
 // Events -------------------------------------------------------------------------------------------------
 

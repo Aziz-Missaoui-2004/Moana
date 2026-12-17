@@ -16,7 +16,7 @@ import { partners } from "../lib/content";
           <ul class="partners-list" aria-hidden={copy === 1 ? "true" : undefined}>
             {partners.map(({ name, logo }) => (
               <li class="partner">
-                {logo ? <img src={logo} alt={name} loading="lazy" decoding="async" draggable="false" /> : <span>{name}</span>}
+                {logo ? <img src={logo.src} width={logo.width} height={logo.height} alt={name} decoding="async" draggable="false" /> : <span>{name}</span>}
               </li>
             ))}
           </ul>
@@ -63,7 +63,10 @@ import { partners } from "../lib/content";
       lastX = NaN;
     };
     measure();
-    new ResizeObserver(measure).observe(band);
+    // The list is watched too: its width changes when a logo without a known size loads.
+    const resized = new ResizeObserver(measure);
+    resized.observe(band);
+    resized.observe(list);
     document.fonts?.ready.then(measure);
     const loopWidth = () => geometry.loop;
     const scale = () => geometry.scale;
