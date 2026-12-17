@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 233 84" width="233" height="84">
+<!-- Fictional demo logo for the MOANA review site, not a real brand. -->
+<g transform="translate(0 0)"><path d="M30 40 L60 34 L60 86 L30 92 Z M60 34 L90 40 L90 92 L60 86" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linejoin="round"/></g>
+<text x="108" y="62" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#1f3a5f">ATLAS</text>
+<text x="108" y="96" font-family="Georgia, serif" font-size="26" fill="#1f3a5f" opacity=".85">LIVRES</text>
+</svg>

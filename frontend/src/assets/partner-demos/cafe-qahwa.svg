@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 200 84" width="200" height="84">
+<!-- Fictional demo logo for the MOANA review site, not a real brand. -->
+<g transform="translate(0 0)"><path d="M30 52 H82 V74 A20 20 0 0 1 62 94 H50 A20 20 0 0 1 30 74 Z M82 58 H90 A8 8 0 0 1 90 74 H82" fill="#6b3e26"/><path d="M46 30 q6 8 0 16 M62 30 q6 8 0 16" stroke="#6b3e26" stroke-width="3" fill="none"/></g>
+<text x="108" y="62" font-family="'Trebuchet MS', sans-serif" font-size="34" font-weight="700" fill="#6b3e26">Café</text>
+<text x="108" y="96" font-family="'Trebuchet MS', sans-serif" font-size="26" fill="#6b3e26" opacity=".85">QAHWA</text>
+</svg>

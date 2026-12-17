@@ -1,7 +1,6 @@
 ---
 import MoanaText from "./MoanaText.astro";
 import { home } from "../lib/pages";
-import { partnerMarks as marks } from "../data/partners";
 import { partners } from "../lib/content";
 ---
 
@@ -15,10 +14,9 @@ import { partners } from "../lib/content";
       <div class="partners-track">
         {[0, 1].map((copy) => (
           <ul class="partners-list" aria-hidden={copy === 1 ? "true" : undefined}>
-            {partners.map(({ name, mark }) => (
+            {partners.map(({ name, logo }) => (
               <li class="partner">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={marks[mark]} />
-                <span>{name}</span>
+                {logo ? <img src={logo.src} width={logo.width} height={logo.height} alt={name} decoding="async" draggable="false" /> : <span>{name}</span>}
               </li>
             ))}
           </ul>
@@ -65,7 +63,10 @@ import { partners } from "../lib/content";
       lastX = NaN;
     };
     measure();
-    new ResizeObserver(measure).observe(band);
+    // The list is watched too: its width changes when a logo without a known size loads.
+    const resized = new ResizeObserver(measure);
+    resized.observe(band);
+    resized.observe(list);
     document.fonts?.ready.then(measure);
     const loopWidth = () => geometry.loop;
     const scale = () => geometry.scale;
@@ -193,12 +194,13 @@ import { partners } from "../lib/content";
     color: var(--green);
   }
 
-  /* A see-through deep-green ribbon: the paper grain shows through, and a soft shadow lifts it off the page */
+  /* A paper ribbon, a shade lighter than the page and with the same grain, edged with a thin deep-green rule.
+     The partners' logos are the only colour on it. */
   .partners-band {
     overflow: hidden;
-    background: color-mix(in srgb, var(--green) 86%, transparent);
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--green) 35%, transparent);
-    color: var(--on-green);
+    background: var(--paper-grain) var(--surface);
+    border-block: calc(1px / var(--site-scale, 1)) solid var(--green);
+    color: var(--green);
   }
 
   .partners-band:focus-visible {
@@ -236,32 +238,42 @@ import { partners } from "../lib/content";
 
   .partners-list {
     display: flex;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
     margin: 0;
-    padding-block: 1.6rem;
-    padding-inline-end: clamp(2.5rem, 5vw, 4.5rem);
+    padding: 0;
     list-style: none;
   }
 
+  /* Logos sit straight on the paper, in their own colours, each followed by a short deep-green rule.
+     Without a logo, the name stands in, in the display font. */
   .partner {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    block-size: 6.5rem;
+    padding-inline: clamp(1.75rem, 3.5vw, 2.75rem);
+    color: var(--green);
     white-space: nowrap;
     font-family: var(--f-display);
-    font-size: clamp(1.15rem, calc(1rem + .5vw), 1.45rem);
+    font-size: clamp(1.05rem, calc(.95rem + .4vw), 1.3rem);
     letter-spacing: .02em;
-    opacity: .9;
   }
 
-  .partner svg {
-    inline-size: 1.9rem;
-    block-size: 1.9rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    stroke-linecap: round;
+  .partner::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block: 1.9rem;
+    border-inline-end: calc(1px / var(--site-scale, 1)) solid color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
+  .partner img {
+    display: block;
+    max-inline-size: 10rem;
+    max-block-size: 3.25rem;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    pointer-events: none;
   }
 
   .home-partners .demo-note {

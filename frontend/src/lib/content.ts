@@ -13,7 +13,7 @@ async function visible<C extends CollectionKey>(collection: C): Promise<Collecti
 const hasUnpublished = (entries: { data: { published: boolean } }[]) => entries.some(({ data }) => !data.published);
 
 // Every image under src/assets, keyed by its path from that folder: "/uploads/photo.jpg".
-const assetImages = import.meta.glob<ImageMetadata>("../assets/**/*.{jpg,jpeg,png,webp,avif,gif}", {
+const assetImages = import.meta.glob<ImageMetadata>("../assets/**/*.{jpg,jpeg,png,webp,avif,gif,svg}", {
   eager: true,
   import: "default",
 });
@@ -77,7 +77,15 @@ export const presidentWord: PresidentWord | undefined = presidentEntry && {
 
 // Partners -----------------------------------------------------------------------------------------------
 
-export const partners = (await visible("partners")).sort(byOrder).map(({ data }) => ({ name: data.name, mark: data.mark }));
+/** The logo's size is known for local files, so the ribbon keeps its width while logos load. */
+export type Partner = { name: string; logo?: { src: string; width?: number; height?: number } };
+
+export const partners: Partner[] = (await visible("partners")).sort(byOrder).map(({ id, data }) => {
+  if (!data.logo) return { name: data.name };
+  if (isRemote(data.logo)) return { name: data.name, logo: { src: data.logo } };
+  const { src, width, height } = localImage(data.logo, `partner ${id}`);
+  return { name: data.name, logo: { src, width, height } };
+});
 
 // Events -------------------------------------------------------------------------------------------------
 

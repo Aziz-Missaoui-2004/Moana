@@ -144,20 +144,7 @@ collections:
     sortable_fields: [order, name]
     fields:
       - { label: Nom, name: name, widget: string }
-      - label: Motif
-        name: mark
-        widget: select
-        hint: Motif dessiné pour le site, en attendant l’autorisation d’utiliser le logo du partenaire.
-        options:
-          - { label: Colonnes, value: columns }
-          - { label: Arche, value: arch }
-          - { label: Triangle, value: triangle }
-          - { label: Cercles, value: circle }
-          - { label: Vagues, value: waves }
-          - { label: Étoile, value: star }
-          - { label: Note de musique, value: note }
-          - { label: Losange, value: diamond }
-          - { label: Feuille, value: leaf }
+      - { label: Logo, name: logo, widget: image, required: false, hint: "Le logo officiel, envoyé ou autorisé par le partenaire. De préférence en PNG ou SVG sur fond transparent. Sans logo, le nom du partenaire s’affiche à la place." }
       - *order
       - *published
 
