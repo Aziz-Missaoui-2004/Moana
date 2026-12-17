@@ -100,11 +100,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                       <div class="sheet-actions">
                         {participationUrl && (
                           <a class="btn sheet-book" href={participationUrl}>
-                            {participationUrl.includes("helloasso") ? "Réserver sur HelloAsso" : "Réserver ma place"}
+                            <span>{participationUrl.includes("helloasso") ? "Réserver sur HelloAsso" : "Réserver ma place"}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
                           </a>
                         )}
                         {!past && demo && (
-                          <button class="btn sheet-book" type="button" data-demo-booking>Réserver sur HelloAsso</button>
+                          <button class="btn sheet-book" type="button" data-demo-booking><span>Réserver sur HelloAsso</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
                         )}
                         {past && <p class="sheet-note">Cet événement a eu lieu.</p>}
                         {!past && demo && <p class="sheet-note sheet-demo-note" tabindex="-1">Événement fictif : ce bouton de démonstration ne mène nulle part.</p>}
@@ -700,9 +701,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     margin-block-start: .4rem;
   }
 
+  /* A rectangular booking button with a small chevron that steps right on hover */
   .sheet-book {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    border-radius: 0;
     background: var(--green);
     color: var(--on-green);
+  }
+
+  .sheet-book svg {
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet-book svg {
+      transition: translate .2s ease;
+    }
+
+    .sheet-book:hover svg {
+      translate: .25rem 0;
+    }
   }
 
   .sheet-note:focus {
