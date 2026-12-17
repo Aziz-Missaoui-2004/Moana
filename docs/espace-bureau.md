@@ -22,7 +22,7 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 
 ## Comment ça marche
 
-- **Ouvrir l’espace bureau** : le lien « Espace bureau », avec un cadenas, en bas de chaque page du site, ou directement [moana-uga.github.io/Moana/admin/](https://moana-uga.github.io/Moana/admin/index.html).
+- **Ouvrir l’espace bureau** : le lien « Espace bureau », à la fin du menu en haut de chaque page, ou directement [moana-uga.github.io/Moana/admin/](https://moana-uga.github.io/Moana/admin/index.html).
 - **Se connecter** : « Se connecter avec un jeton d’accès ». Le jeton se crée une seule fois sur GitHub (voir plus bas). Il reste enregistré dans le navigateur utilisé.
 - **Enregistrer** : chaque enregistrement est sauvegardé dans le dépôt GitHub, puis le site se republie tout seul en 1 à 2 minutes. L’historique garde chaque version : une erreur se rattrape.
 - **Publié ou brouillon** : chaque fiche a une case « Publié ». Décochée, la fiche reste en brouillon. Tant que le site est en mode revue sur GitHub Pages, les brouillons et les contenus de démonstration restent visibles, pour la relecture du bureau. Sur le site public, seules les fiches publiées apparaîtront.
