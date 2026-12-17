@@ -103,8 +103,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                             {participationUrl.includes("helloasso") ? "Réserver sur HelloAsso" : "Réserver ma place"}
                           </a>
                         )}
+                        {!past && demo && (
+                          <button class="btn sheet-book" type="button" data-demo-booking>Réserver sur HelloAsso</button>
+                        )}
                         {past && <p class="sheet-note">Cet événement a eu lieu.</p>}
-                        {!past && demo && <p class="sheet-note">Événement fictif. Les réservations sont fermées.</p>}
+                        {!past && demo && <p class="sheet-note sheet-demo-note" tabindex="-1">Événement fictif : ce bouton de démonstration ne mène nulle part.</p>}
                         {!past && !demo && !participationUrl && <p class="sheet-note">Les réservations ouvriront bientôt.</p>}
                       </div>
                       {credit && <p class="sheet-credit">Photo : <a href={credit.source}>{credit.author}</a> · <a href={credit.licenseUrl}>{credit.license}</a></p>}
@@ -223,6 +226,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   };
 
   if (sheet) {
+    // On a demo event, the booking button only points to the note under it
+    sheet.addEventListener("click", (event) => {
+      if (!(event.target as HTMLElement).closest("[data-demo-booking]")) return;
+      const note = sheet.querySelector<HTMLElement>(".sheet-demo-note");
+      note?.focus();
+      note?.animate([{ color: "var(--green)" }, {}], { duration: reducedMotion.matches ? 0 : 900 });
+    });
     sheet.querySelector("[data-sheet-close]")?.addEventListener("click", closeSheet);
     // A click on the backdrop closes the sheet; Escape fades it back into its card too
     sheet.addEventListener("click", (event) => {
@@ -693,6 +703,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   .sheet-book {
     background: var(--green);
     color: var(--on-green);
+  }
+
+  .sheet-note:focus {
+    outline: none;
   }
 
   .sheet-note {
