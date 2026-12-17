@@ -133,8 +133,8 @@ export const eventCards: EventCard[] = eventEntries
       schedule: scheduleOf(data.date, data.time),
       venue: data.venue ?? "Lieu à venir",
       details: data.details ?? data.summary,
-      // Booking closes once the event has happened; demo events never take bookings.
-      participationUrl: startsAt < today || data.demo ? "" : externalLink(data.participationUrl),
+      // The booking button follows the link set in the editor, demo events included; it closes once the event has happened.
+      participationUrl: startsAt < today ? "" : externalLink(data.participationUrl),
       demo: data.demo,
     };
   })

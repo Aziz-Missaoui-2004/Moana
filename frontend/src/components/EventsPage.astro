@@ -104,11 +104,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
                           </a>
                         )}
-                        {!past && demo && (
+                        {!past && demo && !participationUrl && (
                           <button class="btn sheet-book" type="button" data-demo-booking><span>Réserver sur HelloAsso</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
                         )}
                         {past && <p class="sheet-note">Cet événement a eu lieu.</p>}
-                        {!past && demo && <p class="sheet-note sheet-demo-note" tabindex="-1">Événement fictif : ce bouton de démonstration ne mène nulle part.</p>}
+                        {!past && demo && !participationUrl && <p class="sheet-note sheet-demo-note" tabindex="-1">Événement fictif : ajoute un lien d’inscription dans l’espace bureau pour relier ce bouton.</p>}
+                        {!past && demo && participationUrl && <p class="sheet-note">Événement fictif.</p>}
                         {!past && !demo && !participationUrl && <p class="sheet-note">Les réservations ouvriront bientôt.</p>}
                       </div>
                       {credit && <p class="sheet-credit">Photo : <a href={credit.source}>{credit.author}</a> · <a href={credit.licenseUrl}>{credit.license}</a></p>}
