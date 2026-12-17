@@ -191,12 +191,13 @@ import { partners } from "../lib/content";
     color: var(--green);
   }
 
-  /* A see-through deep-green ribbon: the paper grain shows through, and a soft shadow lifts it off the page */
+  /* A paper ribbon, a shade lighter than the page and with the same grain, edged with a thin deep-green rule.
+     The partners' logos are the only colour on it. */
   .partners-band {
     overflow: hidden;
-    background: color-mix(in srgb, var(--green) 86%, transparent);
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--green) 35%, transparent);
-    color: var(--on-green);
+    background: var(--paper-grain) var(--surface);
+    border-block: calc(1px / var(--site-scale, 1)) solid var(--green);
+    color: var(--green);
   }
 
   .partners-band:focus-visible {
@@ -234,22 +235,19 @@ import { partners } from "../lib/content";
 
   .partners-list {
     display: flex;
-    gap: clamp(1rem, 2.5vw, 1.75rem);
     margin: 0;
-    padding-block: 1.25rem;
-    padding-inline-end: clamp(1rem, 2.5vw, 1.75rem);
+    padding: 0;
     list-style: none;
   }
 
-  /* Each partner sits on its own paper tile, so any logo keeps its own colours on the green ribbon.
-     Without a logo, the tile carries the name in the display font. */
+  /* Logos sit straight on the paper, in their own colours, each followed by a short deep-green rule.
+     Without a logo, the name stands in, in the display font. */
   .partner {
+    position: relative;
     display: grid;
     place-items: center;
-    block-size: 4.5rem;
-    min-inline-size: 8rem;
-    padding: .7rem 1.2rem;
-    background: var(--surface);
+    block-size: 6.5rem;
+    padding-inline: clamp(1.75rem, 3.5vw, 2.75rem);
     color: var(--green);
     white-space: nowrap;
     font-family: var(--f-display);
@@ -257,10 +255,18 @@ import { partners } from "../lib/content";
     letter-spacing: .02em;
   }
 
+  .partner::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block: 1.9rem;
+    border-inline-end: calc(1px / var(--site-scale, 1)) solid color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
   .partner img {
     display: block;
     max-inline-size: 10rem;
-    max-block-size: 100%;
+    max-block-size: 3.25rem;
     inline-size: auto;
     block-size: auto;
     object-fit: contain;
