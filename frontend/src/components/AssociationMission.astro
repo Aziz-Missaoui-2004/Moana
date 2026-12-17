@@ -3,6 +3,7 @@ import MoanaText from "./MoanaText.astro";
 import { asso, missionPhoto } from "../lib/pages";
 import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
+import ScrollCorner from "./ScrollCorner.astro";
 
 // The group photo comes from the board (Textes des pages › L’asso). The logo lives in the next section,
 // beside the name's title.
@@ -26,6 +27,14 @@ const teamPhoto = missionPhoto;
           loading="lazy"
         />
         {teamPhoto.demo && <figcaption>Photo de démonstration</figcaption>}
+        <span class="photo-frame" aria-hidden="true">
+          <span class="frame-rule frame-top"></span>
+          <span class="frame-rule frame-right"></span>
+          <span class="frame-rule frame-left"></span>
+          <span class="frame-rule frame-bottom"></span>
+          <ScrollCorner class="frame-corner frame-corner-top" />
+          <ScrollCorner class="frame-corner frame-corner-bottom" />
+        </span>
       </figure>
     )}
   </div>
@@ -101,7 +110,8 @@ const teamPhoto = missionPhoto;
   /* The group photo, framed like the home hero's: a plain rectangle, cropped from the centre */
   .mission-photo {
     position: relative;
-    margin: 0;
+    --frame-gold: #b8913a;
+    --frame-blue: #4fa8d8;
   }
 
   .mission-photo img {
@@ -110,6 +120,85 @@ const teamPhoto = missionPhoto;
     block-size: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+
+  /* An open frame around the photo: a gold rule along the top and down the right side from a scrolled
+     corner at the top right, a blue one up the left side and along the bottom from the same corner turned
+     at the bottom left. The rules stop short of the other corners and taper at their free ends. */
+  .mission-photo {
+    --frame-gap: clamp(1rem, 2vw, 1.5rem);
+    --frame-corner: clamp(5rem, 9vw, 7rem);
+    --frame-rule: clamp(3px, .4vw, 5px);
+    margin: var(--frame-gap);
+  }
+
+  .photo-frame {
+    position: absolute;
+    inset: calc(-1 * var(--frame-gap));
+    pointer-events: none;
+  }
+
+  /* The corners are drawn by ScrollCorner, so they need :global() to get these styles */
+  .photo-frame :global(.frame-corner) {
+    position: absolute;
+    inline-size: var(--frame-corner);
+    block-size: var(--frame-corner);
+  }
+
+  /* The corner's rules sit on its edges: 10 and 110 units in its 120-unit box */
+  .photo-frame :global(.frame-corner-top) {
+    inset-block-start: calc(var(--frame-corner) * -10 / 120 + var(--frame-rule) / 2);
+    inset-inline-end: calc(var(--frame-corner) * -10 / 120 + var(--frame-rule) / 2);
+    color: var(--frame-gold);
+  }
+
+  .photo-frame :global(.frame-corner-bottom) {
+    inset-block-end: calc(var(--frame-corner) * -10 / 120 + var(--frame-rule) / 2);
+    inset-inline-start: calc(var(--frame-corner) * -10 / 120 + var(--frame-rule) / 2);
+    rotate: 180deg;
+    color: var(--frame-blue);
+  }
+
+  .frame-rule {
+    position: absolute;
+  }
+
+  .frame-top,
+  .frame-bottom {
+    block-size: var(--frame-rule);
+  }
+
+  .frame-left,
+  .frame-right {
+    inline-size: var(--frame-rule);
+  }
+
+  .frame-top {
+    inset-block-start: 0;
+    inset-inline: 4% calc(var(--frame-corner) * 110 / 120 - 1px);
+    background: var(--frame-gold);
+    clip-path: polygon(0 50%, 1.5rem 0, 100% 0, 100% 100%, 1.5rem 100%);
+  }
+
+  .frame-right {
+    inset-inline-end: 0;
+    inset-block: calc(var(--frame-corner) * 110 / 120 - 1px) 42%;
+    background: var(--frame-gold);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), 50% 100%, 0 calc(100% - 1.5rem));
+  }
+
+  .frame-left {
+    inset-inline-start: 0;
+    inset-block: 42% calc(var(--frame-corner) * 110 / 120 - 1px);
+    background: var(--frame-blue);
+    clip-path: polygon(50% 0, 100% 1.5rem, 100% 100%, 0 100%, 0 1.5rem);
+  }
+
+  .frame-bottom {
+    inset-block-end: 0;
+    inset-inline: calc(var(--frame-corner) * 110 / 120 - 1px) 4%;
+    background: var(--frame-blue);
+    clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 50%, calc(100% - 1.5rem) 100%, 0 100%);
   }
 
   .mission-photo figcaption {
@@ -129,8 +218,9 @@ const teamPhoto = missionPhoto;
       gap: 3rem;
     }
 
+    /* The frame needs room around the photo, so the photo stays inside the page margins */
     .mission-photo {
-      margin-inline: calc(-1 * var(--section-gutter));
+      margin-inline: var(--frame-gap);
     }
 
     .mission-text {
