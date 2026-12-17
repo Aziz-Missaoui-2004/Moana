@@ -1,13 +1,12 @@
 ---
 import MoanaText from "./MoanaText.astro";
-import { asso } from "../lib/pages";
+import { asso, missionPhoto } from "../lib/pages";
 import { Image } from "astro:assets";
 import SectionWave from "./SectionWave.astro";
-import { showReviewContent } from "../data/review-mode";
 
-// Same demo group photo as the home hero, shown wherever review content is shown. The logo lives in the
-// next section, beside the name's title.
-const teamPhoto = showReviewContent ? (await import("../assets/home/team-demo.png")).default : undefined;
+// The group photo comes from the board (Textes des pages › L’asso). The logo lives in the next section,
+// beside the name's title.
+const teamPhoto = missionPhoto;
 ---
 
 <section id="asso" class="mission wave-edge" aria-labelledby="mission-title">
@@ -20,13 +19,13 @@ const teamPhoto = showReviewContent ? (await import("../assets/home/team-demo.pn
     {teamPhoto && (
       <figure class="mission-photo">
         <Image
-          src={teamPhoto}
-          alt="Portrait de groupe sous une colonnade"
+          src={teamPhoto.image}
+          alt={teamPhoto.alt}
           widths={[480, 768, 1200]}
           sizes="(max-width: 760px) 100vw, 46vw"
           loading="lazy"
         />
-        <figcaption>Photo de démonstration</figcaption>
+        {teamPhoto.demo && <figcaption>Photo de démonstration</figcaption>}
       </figure>
     )}
   </div>

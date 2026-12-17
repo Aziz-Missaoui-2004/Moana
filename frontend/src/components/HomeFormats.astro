@@ -6,11 +6,11 @@ import SectionWave from "./SectionWave.astro";
 import ArchFrame from "./ArchFrame.astro";
 import CalligraphyWatermark from "./CalligraphyWatermark.astro";
 import { onionDoor } from "../data/arches";
-import { demoFormats } from "../data/home-sections";
+import { formats } from "../lib/pages";
 
 ---
 
-{demoFormats.length > 0 && (
+{formats && (
   <section class="home-formats wave-edge" id="formats" aria-labelledby="formats-title">
     <CalligraphyWatermark layout="tall" />
     <div class="in">
@@ -24,7 +24,7 @@ import { demoFormats } from "../data/home-sections";
         <p><MoanaText text={home.formatsIntro} /></p>
       </div>
       <ul class="format-list" data-reveal-group="rows">
-        {demoFormats.map(({ title, arabic, summary, image }) => (
+        {formats.items.map(({ title, arabic, summary, image }) => (
           <li class="format">
             <div class="format-text">
               <p class="format-arabic ar" lang="ar" dir="rtl" translate="no">{arabic}</p>
@@ -37,7 +37,7 @@ import { demoFormats } from "../data/home-sections";
           </li>
         ))}
       </ul>
-      <p class="demo-note">Formats et photos de démonstration.</p>
+      {formats.demo && <p class="demo-note">Formats et photos de démonstration.</p>}
     </div>
     <SectionWave fill="var(--surface)" />
   </section>

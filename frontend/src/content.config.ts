@@ -131,6 +131,10 @@ const siteLinks = page("liens", {
   footerTagline: text,
 });
 
+/** A photo set by the board. `demo` keeps it to the review site, with a "Photo de démonstration" note. */
+const sectionPhoto = z.object({ image: imagePath, alt: z.string().default(""), demo: z.boolean().default(false) });
+const figure = z.object({ value: text, label: text });
+
 const homePage = page("accueil", {
   /** A line break starts the title's second line. */
   heroTitle: text,
@@ -143,6 +147,28 @@ const homePage = page("accueil", {
   joinPerks: z.array(text),
   joinButton: text,
   partnersTitle: text,
+  heroPhoto: sectionPhoto.optional(),
+  /** "MOANA en chiffres". No figures: the band is hidden. */
+  stats: z.object({ demo: z.boolean().default(false), items: z.array(figure).default([]) }).optional(),
+  /** "Nos formats": each row is a title, its Arabic word, one sentence and a photo. */
+  formats: z.object({
+    demo: z.boolean().default(false),
+    items: z.array(z.object({ title: text, arabic: text, summary: text, image: imagePath })).default([]),
+  }).optional(),
+  /** "Retour sur…": one past event told in a few lines, with figures and a photo. */
+  highlight: z.object({
+    demo: z.boolean().default(false),
+    title: text,
+    story: text,
+    quote: optional(z.string()),
+    figures: z.array(figure).default([]),
+    image: imagePath,
+    /** Shown under the text while the section is a demo. */
+    note: optional(z.string()),
+    /** Crop of the photo in its frame, in % of the frame (width, left, top). Leave empty for a plain fill. */
+    crop: z.object({ width: z.number(), left: z.number(), top: z.number() }).optional(),
+  }).optional(),
+  joinPhoto: sectionPhoto.optional(),
 });
 
 const assoPage = page("asso", {
@@ -161,6 +187,7 @@ const assoPage = page("asso", {
   polesButton: text,
   teamTitle: text,
   teamIntro: text,
+  missionPhoto: sectionPhoto.optional(),
 });
 
 const eventsPage = page("evenements", {

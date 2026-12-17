@@ -17,3 +17,7 @@ polesQuestion: Envie de rejoindre un pôle ?
 polesButton: Écrire au bureau
 teamTitle: Rencontrez l’équipe
 teamIntro: Les étudiantes et étudiants qui organisent les activités de MOANA cette année.
+missionPhoto:
+  image: /home/team-demo.png
+  alt: Portrait de groupe sous une colonnade
+  demo: true
