@@ -12,3 +12,49 @@ joinPerks:
   - Tu peux aider à organiser les événements.
 joinButton: Adhérer sur HelloAsso
 partnersTitle: Ils nous soutiennent
+heroPhoto:
+  image: /home/team-demo.png
+  alt: Portrait de groupe sous une colonnade
+  demo: true
+stats:
+  demo: true
+  items:
+    - value: "+800"
+      label: Abonnés sur Instagram
+    - value: "+…"
+      label: Membres actifs
+    - value: "…"
+      label: Événements par année universitaire
+formats:
+  demo: true
+  items:
+    - title: Ateliers
+      arabic: ورشة
+      summary: "Apprendre un geste en petit groupe : un instrument, une recette, une écriture."
+      image: /event-demos/oud.png
+    - title: Projections
+      arabic: سينما
+      summary: Un film du monde arabe sur grand écran, puis on en parle ensemble.
+      image: /event-demos/projection.png
+    - title: Scène
+      arabic: مسرح
+      summary: Danse, musique et talents étudiants partagés devant le public du campus.
+      image: /event-demos/mosaic-dance.png
+highlight:
+  demo: true
+  title: "Retour sur Moana\u00a0Got\u00a0Talent"
+  story: Une soirée où les étudiantes et étudiants ont présenté chant, danse et poésie sur une même scène.
+  figures:
+    - value: "30"
+      label: artistes sur scène
+    - value: "200"
+      label: spectateurs
+  image: /event-demos/audience.png
+  note: Chiffres issus d’un témoignage, à confirmer. Photo de démonstration. Citation à recueillir auprès d’une personne présente.
+  crop:
+    width: 147
+    left: -47
+    top: -39
+joinPhoto:
+  image: /event-demos/mint-tea.jpg
+  demo: true

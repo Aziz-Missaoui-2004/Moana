@@ -1,6 +1,6 @@
 ---
 import MoanaText from "../components/MoanaText.astro";
-import { home } from "../lib/pages";
+import { heroPhoto, home } from "../lib/pages";
 import { Image } from "astro:assets";
 import HomeFormats from "../components/HomeFormats.astro";
 import HomeHighlight from "../components/HomeHighlight.astro";
@@ -10,17 +10,16 @@ import HomeStats from "../components/HomeStats.astro";
 import SectionWave from "../components/SectionWave.astro";
 import UpcomingEvent from "../components/UpcomingEvent.astro";
 import { nextEvent } from "../lib/content";
-import { showReviewContent } from "../data/review-mode";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-// Demo team photo, cleared for publication by the people in it; shown wherever review content is shown.
-const teamPhoto = showReviewContent ? (await import("../assets/home/team-demo.png")).default : undefined;
+// The hero photo comes from the board (Textes des pages › Accueil); without one, the big logo shows.
+const teamPhoto = heroPhoto;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <SiteLayout title="Moana — La culture arabe en partage">
   <main id="contenu" tabindex="-1">
-    <header class:list={["hero", "home-hero", { "wave-edge": !showReviewContent, "home-hero-with-photo": teamPhoto }]} id="top">
+    <header class:list={["hero", "home-hero", { "wave-edge": !teamPhoto, "home-hero-with-photo": teamPhoto }]} id="top">
       <div class="in">
         <div class="hero-grid">
           <div class="hero-text">
@@ -31,25 +30,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           {teamPhoto ? (
             <figure class="team-photo">
               <Image
-                src={teamPhoto}
-                alt="Portrait de groupe sous une colonnade"
+                src={teamPhoto.image}
+                alt={teamPhoto.alt}
                 widths={[480, 768, 1200, 1600]}
                 sizes="(max-width: 760px) 100vw, max(55vw, 208svh)"
                 priority
               />
-              <figcaption>Photo de démonstration</figcaption>
+              {teamPhoto.demo && <figcaption>Photo de démonstration</figcaption>}
             </figure>
           ) : (
             <img class="logo-big" src={`${base}/moana-logo.webp`} alt="Logo de Moana : le mot arabe مُعاوَنة entouré d'un rameau d'olivier et de vagues">
           )}
         </div>
       </div>
-      {!showReviewContent && (
+      {!teamPhoto && (
         <SectionWave fill="var(--surface)" stroke="color-mix(in srgb, var(--olive) 60%, transparent)" />
       )}
     </header>
 
-    {showReviewContent && <HomeStats />}
+    <HomeStats />
     <UpcomingEvent event={nextEvent} />
     <HomeFormats />
     <HomeHighlight />

@@ -206,42 +206,113 @@ collections:
         file: frontend/src/content/pages/accueil.yaml
         format: yaml
         fields:
-          - { label: Titre du bandeau, name: heroTitle, widget: text, hint: "Un retour à la ligne commence la deuxième ligne du titre. Il se tape lettre par lettre à l’ouverture." }
-          - { label: Phrase du bandeau, name: heroText, widget: text }
-          - { label: Lien du bandeau, name: heroLink, widget: string, hint: "Mène à la page L’asso." }
-          - { label: Titre « Nos formats », name: formatsTitle, widget: string }
-          - { label: Phrase « Nos formats », name: formatsIntro, widget: text }
-          - { label: Titre « Adhérer », name: joinTitle, widget: string }
-          - { label: Texte « Adhérer », name: joinText, widget: text }
-          - { label: Avantages, name: joinPerks, widget: list, field: { label: Avantage, name: perk, widget: string }, hint: "Une phrase courte par avantage, cochée à l’écran." }
-          - { label: Bouton « Adhérer », name: joinButton, widget: string }
-          - { label: Titre des partenaires, name: partnersTitle, widget: string }
+          # Fields follow the page from top to bottom; each label starts with its section.
+          - { label: "Bandeau · Titre", name: heroTitle, widget: text, hint: "Un retour à la ligne commence la deuxième ligne du titre. Il se tape lettre par lettre à l’ouverture." }
+          - { label: "Bandeau · Phrase", name: heroText, widget: text }
+          - { label: "Bandeau · Lien", name: heroLink, widget: string, hint: "Mène à la page L’asso." }
+          - label: "Bandeau · Photo"
+            name: heroPhoto
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Photo de groupe à droite du titre. Sans photo, le grand logo s’affiche."
+            fields: &photoFields
+              - { label: Photo, name: image, widget: image }
+              - { label: Description pour les lecteurs d’écran, name: alt, widget: string, required: false, hint: "Ce que montre la photo, en une phrase courte." }
+              - { label: Photo de démonstration, name: demo, widget: boolean, default: false, hint: "Cochée, la photo ne s’affiche que sur le site de relecture, avec la mention « Photo de démonstration »." }
+          - label: "Chiffres"
+            name: stats
+            widget: object
+            required: false
+            collapsed: true
+            hint: "La bande « MOANA en chiffres » sous le bandeau. Sans chiffre, elle disparaît."
+            fields:
+              - { label: Chiffres de démonstration, name: demo, widget: boolean, default: false, hint: "Cochée, la bande ne s’affiche que sur le site de relecture." }
+              - label: Chiffres
+                name: items
+                widget: list
+                summary: "{{fields.value}} {{fields.label}}"
+                fields: &figureFields
+                  - { label: Valeur, name: value, widget: string, hint: "Par exemple +800." }
+                  - { label: Libellé, name: label, widget: string }
+          - { label: "Nos formats · Titre", name: formatsTitle, widget: string }
+          - { label: "Nos formats · Phrase", name: formatsIntro, widget: text }
+          - label: "Nos formats · Formats"
+            name: formats
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Une ligne par format : titre, mot arabe, phrase et photo dans une arche."
+            fields:
+              - { label: Formats de démonstration, name: demo, widget: boolean, default: false, hint: "Cochée, la section ne s’affiche que sur le site de relecture." }
+              - label: Formats
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Mot arabe, name: arabic, widget: string }
+                  - { label: Phrase, name: summary, widget: text }
+                  - { label: Photo, name: image, widget: image }
+          - label: "Retour sur…"
+            name: highlight
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Un événement passé raconté en quelques lignes, avec des chiffres et une photo. Sans contenu, la section disparaît."
+            fields:
+              - { label: Section de démonstration, name: demo, widget: boolean, default: false, hint: "Cochée, la section ne s’affiche que sur le site de relecture." }
+              - { label: Titre, name: title, widget: string, hint: "Par exemple « Retour sur Moana Got Talent »." }
+              - { label: Récit, name: story, widget: text, hint: "Une ou deux phrases." }
+              - { label: Citation, name: quote, widget: text, required: false, hint: "Les mots d’une personne présente, sans guillemets." }
+              - { label: Chiffres, name: figures, widget: list, required: false, summary: "{{fields.value}} {{fields.label}}", fields: *figureFields }
+              - { label: Photo, name: image, widget: image }
+              - { label: Note de démonstration, name: note, widget: text, required: false, hint: "Affichée seulement tant que la section est de démonstration." }
+              - label: Cadrage de la photo
+                name: crop
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Réglage fin, facultatif : à vider en changeant de photo. Sans cadrage, la photo remplit le cadre."
+                fields:
+                  - { label: Largeur (%), name: width, widget: number, value_type: float }
+                  - { label: Décalage à gauche (%), name: left, widget: number, value_type: float }
+                  - { label: Décalage en haut (%), name: top, widget: number, value_type: float }
+          - { label: "Adhérer · Titre", name: joinTitle, widget: string }
+          - { label: "Adhérer · Texte", name: joinText, widget: text }
+          - { label: "Adhérer · Avantages", name: joinPerks, widget: list, field: { label: Avantage, name: perk, widget: string }, hint: "Une phrase courte par avantage, cochée à l’écran." }
+          - { label: "Adhérer · Bouton", name: joinButton, widget: string }
+          - { label: "Adhérer · Photo", name: joinPhoto, widget: object, required: false, collapsed: true, hint: "Photo dans l’arche à côté du texte.", fields: *photoFields }
+          - { label: "Partenaires · Titre", name: partnersTitle, widget: string }
 
       - name: asso
         label: L’asso
         file: frontend/src/content/pages/asso.yaml
         format: yaml
         fields:
-          - { label: Titre d’ouverture, name: missionTitle, widget: string, hint: "Se tape lettre par lettre à l’ouverture." }
-          - { label: Signature, name: missionSignature, widget: string }
-          - { label: Phrase d’ouverture, name: missionText, widget: text }
-          - { label: Titre « Le nom et le logo », name: nameTitle, widget: string }
-          - { label: Texte « Le nom et le logo », name: nameText, widget: text }
-          - label: Symboles du logo
+          # Fields follow the page from top to bottom; each label starts with its section.
+          - { label: "Ouverture · Titre", name: missionTitle, widget: string, hint: "Se tape lettre par lettre à l’ouverture." }
+          - { label: "Ouverture · Signature", name: missionSignature, widget: string }
+          - { label: "Ouverture · Texte", name: missionText, widget: text }
+          - { label: "Ouverture · Photo", name: missionPhoto, widget: object, required: false, collapsed: true, hint: "Photo de groupe à côté du texte. Sans photo, le texte occupe toute la largeur.", fields: *photoFields }
+          - { label: "Le nom et le logo · Titre", name: nameTitle, widget: string }
+          - { label: "Le nom et le logo · Texte", name: nameText, widget: text }
+          - label: "Le nom et le logo · Symboles"
             name: symbols
             widget: list
+            summary: "{{fields.title}}"
             fields:
               - { label: Titre, name: title, widget: string }
               - { label: Texte, name: text, widget: text }
-          - { label: Titre « Mot de la présidente », name: presidentTitle, widget: string }
-          - { label: Titre « Notre histoire », name: historyTitle, widget: string }
-          - { label: Phrase « Notre histoire », name: historyIntro, widget: text }
-          - { label: Titre « Nos pôles », name: polesTitle, widget: string }
-          - { label: Phrase « Nos pôles », name: polesIntro, widget: text }
-          - { label: Question sous les pôles, name: polesQuestion, widget: string }
-          - { label: Bouton sous les pôles, name: polesButton, widget: string, hint: "Mène à la page Contact." }
-          - { label: Titre « L’équipe », name: teamTitle, widget: string }
-          - { label: Phrase « L’équipe », name: teamIntro, widget: text }
+          - { label: "Mot de la présidente · Titre", name: presidentTitle, widget: string, hint: "Le texte, le prénom et le portrait se modifient dans « Mot de la présidente »." }
+          - { label: "Notre histoire · Titre", name: historyTitle, widget: string, hint: "Les étapes se modifient dans « Notre histoire »." }
+          - { label: "Notre histoire · Phrase", name: historyIntro, widget: text }
+          - { label: "Nos pôles · Titre", name: polesTitle, widget: string, hint: "Les pôles se modifient dans « Pôles »." }
+          - { label: "Nos pôles · Phrase", name: polesIntro, widget: text }
+          - { label: "Nos pôles · Question", name: polesQuestion, widget: string }
+          - { label: "Nos pôles · Bouton", name: polesButton, widget: string, hint: "Mène à la page Contact." }
+          - { label: "L’équipe · Titre", name: teamTitle, widget: string, hint: "Les membres se modifient dans « Équipe »." }
+          - { label: "L’équipe · Phrase", name: teamIntro, widget: text }
 
       - name: events
         label: Événements

@@ -1,11 +1,10 @@
 ---
 import MoanaText from "./MoanaText.astro";
-import { home, links } from "../lib/pages";
+import { home, joinPhoto, links } from "../lib/pages";
 import { Image } from "astro:assets";
 import ArchFrame from "./ArchFrame.astro";
 import SectionWave from "./SectionWave.astro";
 import { horseshoe } from "../data/arches";
-import { joinPhoto } from "../data/home-sections";
 import { partners } from "../lib/content";
 
 // The partners band follows on the same ground; without it, the section meets the green footer through a wave.
@@ -28,9 +27,9 @@ const partnersFollow = partners.length > 0;
     {joinPhoto && (
       <figure class="join-photo">
         <ArchFrame class="join-door" arch={horseshoe}>
-          <Image class="join-image" src={joinPhoto.image} alt="" widths={[400, 640, 960]} sizes="(max-width: 760px) 66vw, 24rem" loading="lazy" />
+          <Image class="join-image" src={joinPhoto.image} alt={joinPhoto.alt} widths={[400, 640, 960]} sizes="(max-width: 760px) 66vw, 24rem" loading="lazy" />
         </ArchFrame>
-        <figcaption>{joinPhoto.note}</figcaption>
+        {joinPhoto.demo && <figcaption>Photo de démonstration</figcaption>}
       </figure>
     )}
   </div>

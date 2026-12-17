@@ -15,8 +15,12 @@ Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au c
 | Page L’asso › Mot de la présidente | Le texte, la signature et le portrait |
 | Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), l’adresse postale de Contact et la phrase du pied de page |
 | Textes des pages › Accueil, L’asso, Événements, Galerie, Partenaires, Contact | Les titres, phrases d’introduction et boutons de chaque page, les avantages de l’adhésion, les symboles du logo et les questions-réponses de Contact |
+| Textes des pages › Accueil | Section par section, dans l’ordre de la page : le bandeau (titre, phrase, lien, photo), les chiffres, « Nos formats » (titre, phrase, et pour chaque format son titre, son mot arabe, sa phrase et sa photo), « Retour sur… » (titre, récit, citation, chiffres, photo), « Adhérer » (titre, texte, avantages, bouton, photo) et le titre des partenaires |
+| Textes des pages › L’asso | L’ouverture (titre, signature, texte, photo de groupe), « Le nom et le logo » (titre, texte, symboles) et les titres et phrases des autres sections |
 
-Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d’écran, les mentions de démonstration et le contenu de démonstration de « Nos formats », « Retour sur… » et des chiffres, en attendant les vraies données.
+Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d’écran et la mise en page.
+
+**Contenu de démonstration.** Chaque photo et chaque section de l’accueil et de L’asso a une case « de démonstration ». Cochée, l’élément ne s’affiche que sur le site de relecture, avec la mention « Photo de démonstration ». Décocher la case une fois la vraie photo ou les vrais chiffres en place. Une section vide (aucun format, aucun chiffre) disparaît du site.
 
 **Écrire les textes.** Le mot مُعاوَنة, avec ou sans voyelles, prend tout seul la police calligraphique. Il suffit de taper une espace normale avant `?`, `!`, `:`, `;` et `»` : le site la remplace par une espace fine insécable, pour que le signe ne passe jamais seul à la ligne. Dans le titre du bandeau de l’accueil, un retour à la ligne commence la deuxième ligne. Un champ ne peut pas rester vide : l’enregistrement est alors refusé.
 
