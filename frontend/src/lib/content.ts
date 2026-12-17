@@ -35,6 +35,10 @@ function imageUrl(path: string, where: string): string {
 }
 
 const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+
+/** A link typed without its scheme ("helloasso.com/…") would open as a page of this site: add https://. */
+const externalLink = (url?: string) =>
+  !url ? "" : /^(https?:|mailto:|#|\/)/i.test(url) ? url : `https://${url}`;
 const byOrder = (first: { data: { order: number } }, second: { data: { order: number } }) => first.data.order - second.data.order;
 
 // Association page ---------------------------------------------------------------------------------------
@@ -130,7 +134,7 @@ export const eventCards: EventCard[] = eventEntries
       venue: data.venue ?? "Lieu à venir",
       details: data.details ?? data.summary,
       // Booking closes once the event has happened; demo events never take bookings.
-      participationUrl: startsAt < today || data.demo ? "" : data.participationUrl ?? "",
+      participationUrl: startsAt < today || data.demo ? "" : externalLink(data.participationUrl),
       demo: data.demo,
     };
   })
@@ -161,7 +165,7 @@ export const nextEvent = major && {
   venue: major.data.venue ?? "Lieu à venir",
   summary: major.data.summary,
   // Registration closes once the event has happened.
-  participationUrl: majorIsPast ? "" : major.data.participationUrl ?? "",
+  participationUrl: majorIsPast ? "" : externalLink(major.data.participationUrl),
   past: Boolean(majorIsPast),
   demo: major.data.demo,
 };
