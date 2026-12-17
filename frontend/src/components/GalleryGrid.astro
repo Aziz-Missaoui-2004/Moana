@@ -1,66 +1,56 @@
 ---
 import { Image, getImage } from "astro:assets";
 import { galleryPhotos } from "../lib/content";
+import GalleryColumn from "./GalleryColumn.astro";
 
 // The full view shows each photo whole, at its own resolution (capped at 2560 px wide), not the small grid copy.
 const FULL_WIDTH = 2560;
 const fullSources = new Map(await Promise.all(galleryPhotos.map(async (photo) =>
   [photo.image.src, (await getImage({ src: photo.image, width: Math.min(photo.image.width, FULL_WIDTH), format: "webp", quality: 85 })).src] as const)));
 
-// Photos show at half size across the full section: each group of five is one row of four tracks,
-// a wide photo over two tracks with two columns beside it, or four columns when there is no wide photo.
-// Each photo's place comes from its date and its proportions:
+// Photos show at half size across the full section, in one continuous mosaic of four columns:
 // 1. Date sets the order: newest photos first.
-// 2. Proportions pick the wide slot: among the next five photos, the most panoramic one takes it,
-//    provided it is a landscape; otherwise the group has no wide photo.
-// 3. The other photos, newest first, each go to whichever column is shorter at that point,
-//    which keeps the columns balanced while their bottoms still fall at different heights.
+// 2. Among the five newest, the most panoramic landscape becomes the wide photo; it sits over the first
+//    two columns at the top, and those columns carry on under it. No landscape, no wide photo.
+// 3. Every other photo, newest first, goes to the shortest column (heights counted in column widths),
+//    so the columns stay balanced and only their very bottoms differ.
 const LANDSCAPE = 1.25;
+const WIDE_HEIGHT = 2 / 1.5;
 const ratioOf = (photo: (typeof galleryPhotos)[number]) => photo.image.width / photo.image.height;
 const queue = [...galleryPhotos].sort((first, second) => second.date.localeCompare(first.date));
 
-type Placed = (typeof galleryPhotos)[number] & { index: number };
-const groups: { wide?: Placed; columns: Placed[][] }[] = [];
+type Placed = (typeof galleryPhotos)[number] & { index: number; full?: string };
+const place = (photo: (typeof galleryPhotos)[number], index: number): Placed => ({ ...photo, index, full: fullSources.get(photo.image.src) });
+
+const candidates = queue.slice(0, 5);
+const widest = candidates.reduce((best, photo) => (ratioOf(photo) > ratioOf(best) ? photo : best), candidates[0]);
+const widePhoto = widest && ratioOf(widest) >= LANDSCAPE ? widest : undefined;
 let index = 0;
-while (queue.length > 0) {
-  const batch = queue.splice(0, 5);
-  const widest = batch.reduce((best, photo) => (ratioOf(photo) > ratioOf(best) ? photo : best), batch[0]);
-  const wide = ratioOf(widest) >= LANDSCAPE ? widest : undefined;
-  // With a wide photo, the others share two columns beside it; without one, four columns.
-  const columnCount = wide ? 2 : 4;
-  const group: (typeof groups)[number] = { columns: Array.from({ length: columnCount }, () => []) };
-  if (wide) group.wide = { ...wide, index: index++ };
-  const heights = new Array(columnCount).fill(0);
-  for (const photo of batch.filter((photo) => photo !== wide)) {
-    const side = heights.indexOf(Math.min(...heights));
-    group.columns[side].push({ ...photo, index: index++ });
-    heights[side] += 1 / ratioOf(photo);
-  }
-  groups.push(group);
+const wide = widePhoto && place(widePhoto, index++);
+const columns: Placed[][] = [[], [], [], []];
+const heights = wide ? [WIDE_HEIGHT, WIDE_HEIGHT, 0, 0] : [0, 0, 0, 0];
+for (const photo of queue.filter((photo) => photo !== widePhoto)) {
+  const side = heights.indexOf(Math.min(...heights));
+  columns[side].push(place(photo, index++));
+  heights[side] += 1 / ratioOf(photo);
 }
 ---
 
 <div class="gallery" data-gallery>
-  {groups.map(({ wide, columns }) => (
-    <div class="gallery-group">
-      {wide && (
-        <button class="gallery-item gallery-wide" type="button" data-index={wide.index} data-full={fullSources.get(wide.image.src)} aria-label={`Agrandir : ${wide.caption}`}>
-          <Image src={wide.image} alt={wide.alt} widths={[400, 640, 960, 1280]} sizes="(max-width: 760px) 100vw, 36rem" loading={wide.index === 0 ? "eager" : "lazy"} />
-          <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
-        </button>
-      )}
-      {columns.map((column) => column.length > 0 && (
-        <div class="gallery-column">
-          {column.map((photo) => (
-            <button class="gallery-item" type="button" data-index={photo.index} data-full={fullSources.get(photo.image.src)} aria-label={`Agrandir : ${photo.caption}`}>
-              <Image src={photo.image} alt={photo.alt} widths={[240, 400, 640]} sizes="(max-width: 760px) 50vw, 18rem" loading="lazy" />
-              <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
-            </button>
-          ))}
-        </div>
-      ))}
+  <div class="gallery-half">
+    {wide && (
+      <button class="gallery-item gallery-wide" type="button" data-index={wide.index} data-full={wide.full} aria-label={`Agrandir : ${wide.caption}`}>
+        <Image src={wide.image} alt={wide.alt} widths={[400, 640, 960, 1280]} sizes="(max-width: 760px) 100vw, 36rem" loading="eager" />
+        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+      </button>
+    )}
+    <div class="gallery-pair">
+      {columns.slice(0, 2).map((column) => <GalleryColumn photos={column} />)}
     </div>
-  ))}
+  </div>
+  <div class="gallery-pair gallery-half">
+    {columns.slice(2).map((column) => <GalleryColumn photos={column} />)}
+  </div>
 </div>
 
 <dialog class="gallery-lightbox" data-lightbox aria-label="Photo agrandie">
@@ -145,24 +135,34 @@ while (queue.length > 0) {
   }
 </script>
 
-<style>
-  /* Photos show at half their former size across the full section width: each group is a row of four
-     tracks, the wide photo over two of them and the columns in the others */
+<!-- Global: the columns and photo buttons are rendered by GalleryColumn. Every class is prefixed gallery- or lightbox-. -->
+<style is:global>
+  /* Photos show at half their former size across the full section width, in four columns with the
+     same gap everywhere */
   .gallery {
     --gallery-gap: clamp(.75rem, 1.8vw, 1.4rem);
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gallery-gap);
+    align-items: start;
   }
 
-  .gallery-group {
+  /* Two halves side by side. The left one holds the wide photo over its two columns;
+     the right one holds two more columns. */
+  .gallery-half {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gallery-gap);
+    align-items: start;
+  }
+
+  .gallery-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gallery-gap);
     align-items: start;
   }
 
   .gallery-wide {
-    grid-column: span 2;
     aspect-ratio: 3 / 2;
   }
 
@@ -415,15 +415,29 @@ while (queue.length > 0) {
     }
   }
 
-  /* Phones: the groups stack; inside each, the wide photo then two columns, as on a computer */
+  /* Phones: the wide photo across the top, then every photo flows into two balanced columns, newest
+     first, with the same gap everywhere and no hole */
   @media (width <= 760px) {
-    /* Phones: two tracks; the wide photo takes the whole width, the columns half of it each */
-    .gallery-group {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .gallery {
+      display: block;
+      columns: 2;
+      column-gap: var(--gallery-gap);
+    }
+
+    .gallery-half,
+    .gallery-pair,
+    .gallery-column {
+      display: contents;
+    }
+
+    .gallery-item {
+      inline-size: 100%;
+      margin-block-end: var(--gallery-gap);
+      break-inside: avoid;
     }
 
     .gallery-wide {
-      grid-column: 1 / -1;
+      column-span: all;
     }
 
     /* Phones: the photo takes the full width; the arrows stay round buttons at the bottom, as before,

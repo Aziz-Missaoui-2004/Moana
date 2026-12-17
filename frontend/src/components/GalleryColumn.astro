@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+
+// One column of the gallery: photos stacked at their own proportions. Empty columns render nothing.
+interface Props {
+  photos: { image: ImageMetadata; alt: string; caption: string; index: number; full?: string }[];
+}
+
+const { photos } = Astro.props;
+---
+
+{photos.length > 0 && (
+  <div class="gallery-column">
+    {photos.map((photo) => (
+      <button class="gallery-item" type="button" data-index={photo.index} data-full={photo.full} aria-label={`Agrandir : ${photo.caption}`}>
+        <Image src={photo.image} alt={photo.alt} widths={[240, 400, 640]} sizes="(max-width: 760px) 50vw, 18rem" loading="lazy" />
+        <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+      </button>
+    ))}
+  </div>
+)}
