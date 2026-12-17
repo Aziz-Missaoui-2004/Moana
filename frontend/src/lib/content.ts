@@ -94,6 +94,11 @@ const today = isoDay(new Date());
 
 const eventEntries = await visible("events");
 
+const scheduleDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "UTC" });
+/** "samedi 11 octobre 2025 à 18 h", without the time when it is not known yet. */
+const scheduleOf = (date: Date, time?: string) =>
+  `${scheduleDate.format(date)}${time ? ` à ${time.replace(":00", " h").replace(":", " h ")}` : ""}`;
+
 export type EventCard = {
   title: string;
   startsAt: string;
@@ -101,6 +106,12 @@ export type EventCard = {
   summary: string;
   image?: string;
   credit?: { author: string; source: string; license: string; licenseUrl: string };
+  /** For the event sheet opened from the card. */
+  schedule: string;
+  venue: string;
+  details: string;
+  participationUrl: string;
+  demo: boolean;
 };
 
 /** Events with a photo, for the events lists: upcoming ones soonest first, then past ones newest first. */
@@ -115,6 +126,12 @@ export const eventCards: EventCard[] = eventEntries
       summary: data.summary,
       image: data.image && imageUrl(data.image, `event ${id}`),
       credit: data.credit,
+      schedule: scheduleOf(data.date, data.time),
+      venue: data.venue ?? "Lieu à venir",
+      details: data.details ?? data.summary,
+      // Booking closes once the event has happened; demo events never take bookings.
+      participationUrl: startsAt < today || data.demo ? "" : data.participationUrl ?? "",
+      demo: data.demo,
     };
   })
   .sort((first, second) => first.past === second.past
@@ -123,7 +140,6 @@ export const eventCards: EventCard[] = eventEntries
 
 export const eventsIncludeDemo = eventEntries.some(({ data }) => data.demo);
 
-const scheduleDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "UTC" });
 
 // The major event: the board ticks « Événement majeur » on one event and only that one fills the big block,
 // past or upcoming. With no tick, the block shows its empty state. If several are ticked by mistake, the one
@@ -141,7 +157,7 @@ export const nextEvent = major && {
   title: major.data.title,
   image: major.data.image && imageUrl(major.data.image, `event ${major.id}`),
   startsAt: `${isoDay(major.data.date)}${major.data.time ? `T${major.data.time.padStart(5, "0")}:00+01:00` : ""}`,
-  schedule: `${scheduleDate.format(major.data.date)}${major.data.time ? ` à ${major.data.time.replace(":00", " h").replace(":", " h ")}` : ""}`,
+  schedule: scheduleOf(major.data.date, major.data.time),
   venue: major.data.venue ?? "Lieu à venir",
   summary: major.data.summary,
   // Registration closes once the event has happened.

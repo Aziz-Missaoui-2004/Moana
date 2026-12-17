@@ -71,22 +71,47 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             <div class="event-year-panel" id={year ? `events-${year}-panel` : undefined}>
             <div class="event-year-panel-inner">
             <ul class:list={["event-row", { "event-grid": fullList }]} tabindex={fullList ? undefined : 0} aria-labelledby={year ? `events-${year}` : "event-list-title"}>
-              {events.map(({ title, startsAt, image, past, summary, credit }, index) => (
+              {events.map(({ title, startsAt, image, past, summary, credit, schedule, venue, details, participationUrl, demo }, index) => (
                 <li class="event">
                   {image && <img class="event-photo" src={image} alt="" loading="lazy" />}
                   {past
                   ? <span class="tag past-event-tag">Passé</span>
                   : <time class="tag" datetime={startsAt}>{eventDate.format(new Date(startsAt))}</time>}
-                  <h3 class="event-title"><button type="button" class="event-reveal" aria-expanded="false" aria-controls={`event-summary-${year ?? "preview"}-${index}`}>
+                  <h3 class="event-title"><button type="button" class="event-reveal" aria-haspopup="dialog" aria-describedby={`event-summary-${year ?? "preview"}-${index}`}>
                     <span><MoanaText text={title} /></span>
                     <svg class="event-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m6 15 6-6 6 6" />
+                      <path d="M12 5v14M5 12h14" />
                     </svg>
                   </button></h3>
                   <div class="event-summary" id={`event-summary-${year ?? "preview"}-${index}`}>
                     <div>
                       <p>{summary}</p>
-                      {credit && <p class="event-credit">Photo : <a href={credit.source}>{credit.author}</a> · <a href={credit.licenseUrl}>{credit.license}</a></p>}
+                    </div>
+                  </div>
+                  <div class="event-sheet-source" data-event-sheet hidden>
+                    {image && <img class="sheet-photo" src={image} alt="" loading="lazy" />}
+                    <div class="sheet-text">
+                      <p class="sheet-when">
+                        <time datetime={startsAt}>{schedule}</time>
+                        <span>{venue}</span>
+                      </p>
+                      <h2 class="sheet-title"><MoanaText text={title} /></h2>
+                      <p class="sheet-details"><MoanaText text={details} /></p>
+                      <div class="sheet-actions">
+                        {participationUrl && (
+                          <a class="btn sheet-book" href={participationUrl}>
+                            <span>{participationUrl.includes("helloasso") ? "Réserver sur HelloAsso" : "Réserver ma place"}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                          </a>
+                        )}
+                        {!past && demo && (
+                          <button class="btn sheet-book" type="button" data-demo-booking><span>Réserver sur HelloAsso</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+                        )}
+                        {past && <p class="sheet-note">Cet événement a eu lieu.</p>}
+                        {!past && demo && <p class="sheet-note sheet-demo-note" tabindex="-1">Événement fictif : ce bouton de démonstration ne mène nulle part.</p>}
+                        {!past && !demo && !participationUrl && <p class="sheet-note">Les réservations ouvriront bientôt.</p>}
+                      </div>
+                      {credit && <p class="sheet-credit">Photo : <a href={credit.source}>{credit.author}</a> · <a href={credit.licenseUrl}>{credit.license}</a></p>}
                     </div>
                   </div>
                 </li>
@@ -118,6 +143,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </button>
     )}
   </main>
+  <dialog class="event-sheet" data-event-sheet-dialog aria-labelledby="event-sheet-title">
+    <article class="sheet-panel" data-sheet-panel></article>
+    <button class="sheet-close" type="button" data-sheet-close aria-label="Fermer la fiche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </dialog>
 </SiteLayout>
 
 
@@ -145,15 +176,84 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 
   let activeEvent: { card: Element; close: () => void } | undefined;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // The event sheet: a click on a card opens it in the middle of the screen, grown from the card itself.
+  const sheet = document.querySelector<HTMLDialogElement>("[data-event-sheet-dialog]");
+  const panel = sheet?.querySelector<HTMLElement>("[data-sheet-panel]");
+  let opener: { button: HTMLButtonElement; card: HTMLElement } | undefined;
+  const EASE = "cubic-bezier(.2, .8, .2, 1)";
+
+  // The page is zoomed (--site-scale), so screen distances are divided by it before they go in a transform
+  const siteScale = () => Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-scale")) || 1;
+  const fromCard = (card: HTMLElement) => {
+    if (!panel) return "none";
+    const from = card.getBoundingClientRect();
+    const to = panel.getBoundingClientRect();
+    const scale = siteScale();
+    return `translate(${(from.left - to.left) / scale}px, ${(from.top - to.top) / scale}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+  };
+
+  const openSheet = (button: HTMLButtonElement, card: HTMLElement) => {
+    const source = card.querySelector<HTMLElement>("[data-event-sheet]");
+    if (!sheet || !panel || !source || typeof sheet.showModal !== "function") return;
+    activeEvent?.close();
+    opener = { button, card };
+    // The sheet's content is kept hidden in each card and copied into the dialog
+    panel.replaceChildren(...Array.from(source.children, (child) => child.cloneNode(true)));
+    panel.querySelector(".sheet-title")?.setAttribute("id", "event-sheet-title");
+    panel.querySelectorAll("img").forEach((image) => image.removeAttribute("loading"));
+    sheet.showModal();
+    panel.scrollTop = 0;
+    if (!reducedMotion.matches) {
+      panel.animate([{ transform: fromCard(card), opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 380, easing: EASE });
+      sheet.animate([{ backgroundColor: "transparent" }, {}], { duration: 380, easing: EASE });
+    }
+  };
+
+  const closeSheet = () => {
+    if (!sheet?.open || !panel || sheet.hasAttribute("data-closing")) return;
+    const finish = () => {
+      sheet.removeAttribute("data-closing");
+      sheet.close();
+    };
+    if (reducedMotion.matches || !opener) return finish();
+    sheet.setAttribute("data-closing", "");
+    const shrink = panel.animate([{ transform: "none", opacity: 1 }, { transform: fromCard(opener.card), opacity: 0 }], { duration: 260, easing: "cubic-bezier(.4, 0, .9, .6)", fill: "forwards" });
+    shrink.finished.then(() => {
+      finish();
+      shrink.cancel();
+    });
+  };
+
+  if (sheet) {
+    // On a demo event, the booking button only points to the note under it
+    sheet.addEventListener("click", (event) => {
+      if (!(event.target as HTMLElement).closest("[data-demo-booking]")) return;
+      const note = sheet.querySelector<HTMLElement>(".sheet-demo-note");
+      note?.focus();
+      note?.animate([{ color: "var(--green)" }, {}], { duration: reducedMotion.matches ? 0 : 900 });
+    });
+    sheet.querySelector("[data-sheet-close]")?.addEventListener("click", closeSheet);
+    // A click on the backdrop closes the sheet; Escape fades it back into its card too
+    sheet.addEventListener("click", (event) => {
+      if (event.target === sheet) closeSheet();
+    });
+    sheet.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeSheet();
+    });
+    sheet.addEventListener("close", () => opener?.button.focus());
+  }
 
   document.querySelectorAll<HTMLButtonElement>(".event-reveal").forEach((button) => {
-    const card = button.closest(".event");
+    const card = button.closest<HTMLElement>(".event");
     if (!card) return;
 
+    // With a mouse, hovering a card still previews its summary
     const show = (expanded: boolean) => {
       if (expanded && activeEvent?.card !== card) activeEvent?.close();
       card.toggleAttribute("data-revealed", expanded);
-      button.setAttribute("aria-expanded", String(expanded));
       if (expanded) activeEvent = { card, close: () => show(false) };
       else if (activeEvent?.card === card) activeEvent = undefined;
     };
@@ -164,13 +264,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     card.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "mouse") show(false);
     });
-    button.addEventListener("click", () => show(button.getAttribute("aria-expanded") !== "true"));
-  });
-
-  document.addEventListener("click", (event) => {
-    if (event.target instanceof Node && activeEvent && !activeEvent.card.contains(event.target)) {
-      activeEvent.close();
-    }
+    // The whole card opens the sheet; the title is its button for the keyboard
+    card.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) return;
+      openSheet(button, card);
+    });
   });
 
   document.querySelectorAll<HTMLButtonElement>(".event-year-toggle").forEach((button) => {
@@ -472,15 +570,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       display: block;
     }
 
-    .event-reveal[aria-expanded="true"] .event-chevron {
-      transform: rotate(180deg);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .event-chevron {
-        transition: transform .3s ease;
-      }
-    }
   }
 
   .event-reveal:focus-visible {
@@ -505,9 +594,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     padding: 0 1.25rem 1rem;
   }
 
-  .event-summary .event-credit {
-    font-size: .75rem;
-  }
 
   .event[data-revealed] .event-summary {
     grid-template-rows: 1fr;
@@ -521,6 +607,186 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     .event[data-revealed] .event-summary {
       transition-delay: 0s;
+    }
+  }
+  /* The whole card opens the event sheet */
+  .event-row .event {
+    cursor: pointer;
+  }
+
+  /* Event sheet: the card grows into a panel in the middle of the screen, over a see-through deep-green
+     backdrop, like the gallery's full view. The page is zoomed, so the dialog's size is divided by the zoom. */
+  .event-sheet {
+    inline-size: calc(100vw / var(--site-scale, 1));
+    block-size: calc(100dvh / var(--site-scale, 1));
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    border: 0;
+    background: color-mix(in srgb, color-mix(in srgb, var(--green) 88%, black) 82%, transparent);
+    color: var(--ink);
+  }
+
+  .event-sheet::backdrop {
+    background: transparent;
+  }
+
+  .event-sheet[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .sheet-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    inline-size: min(100%, 60rem);
+    max-block-size: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--paper-grain) var(--surface);
+    box-shadow: 0 24px 60px color-mix(in srgb, black 35%, transparent);
+    transform-origin: top left;
+  }
+
+  .sheet-photo {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 22rem;
+    object-fit: cover;
+  }
+
+  .sheet-text {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .sheet-when {
+    display: grid;
+    gap: .15rem;
+    margin: 0;
+    color: var(--green-2);
+    font-size: .95rem;
+  }
+
+  .sheet-when time {
+    font-weight: 600;
+  }
+
+  .sheet-when time::first-letter {
+    text-transform: uppercase;
+  }
+
+  .sheet-title {
+    margin: 0;
+    color: var(--green);
+    font: 700 clamp(1.7rem, calc(1.3rem + 1.2vw), 2.3rem) / 1.12 var(--f-heading);
+    text-wrap: balance;
+  }
+
+  .sheet-details {
+    margin: 0;
+    max-inline-size: 58ch;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .sheet-actions {
+    display: grid;
+    justify-items: start;
+    gap: .6rem;
+    margin-block-start: .4rem;
+  }
+
+  /* A rectangular booking button with a small chevron that steps right on hover */
+  .sheet-book {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    border-radius: 0;
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  .sheet-book svg {
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet-book svg {
+      transition: translate .2s ease;
+    }
+
+    .sheet-book:hover svg {
+      translate: .25rem 0;
+    }
+  }
+
+  .sheet-note:focus {
+    outline: none;
+  }
+
+  .sheet-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+
+  .sheet-credit {
+    margin: 0;
+    color: var(--muted);
+    font-size: .78rem;
+  }
+
+  .sheet-credit a {
+    color: inherit;
+  }
+
+  .sheet-close {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    border: 1px solid color-mix(in srgb, var(--on-green) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green) 70%, transparent);
+    color: var(--on-green);
+    cursor: pointer;
+  }
+
+  .sheet-close svg {
+    inline-size: 22px;
+    block-size: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .sheet-close:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+  }
+
+  /* Phones: the photo on top, then the text; the panel scrolls when the text is long */
+  @media (width <= 760px) {
+    .event-sheet {
+      padding: 4.5rem .75rem .75rem;
+    }
+
+    .sheet-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sheet-photo {
+      min-block-size: 0;
+      aspect-ratio: 16 / 10;
     }
   }
 </style>

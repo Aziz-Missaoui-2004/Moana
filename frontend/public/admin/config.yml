@@ -44,7 +44,8 @@ collections:
       - { label: Date, name: date, widget: datetime, type: date, format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { label: Heure, name: time, widget: string, required: false, pattern: ['^\d{1,2}:\d{2}$', "Format 18:00"], hint: "Par exemple 18:00. Laisser vide si l’heure n’est pas encore fixée." }
       - { label: Lieu, name: venue, widget: string, required: false }
-      - { label: Description, name: summary, widget: text, hint: "Une ou deux phrases." }
+      - { label: Description, name: summary, widget: text, hint: "Une ou deux phrases, montrées sur la carte." }
+      - { label: Description détaillée, name: details, widget: text, required: false, hint: "Le programme, le public, ce qu’il faut apporter… Montrée dans la fiche qui s’ouvre au clic sur la carte. Vide, la description courte la remplace." }
       - { label: Photo, name: image, widget: image, required: false, hint: "Sans photo, l’événement peut être l’événement majeur mais n’apparaît pas dans la liste des événements." }
       - label: Crédit photo
         name: credit
