@@ -1,7 +1,6 @@
 ---
 import MoanaText from "./MoanaText.astro";
 import { home } from "../lib/pages";
-import { partnerMarks as marks } from "../data/partners";
 import { partners } from "../lib/content";
 ---
 
@@ -15,10 +14,9 @@ import { partners } from "../lib/content";
       <div class="partners-track">
         {[0, 1].map((copy) => (
           <ul class="partners-list" aria-hidden={copy === 1 ? "true" : undefined}>
-            {partners.map(({ name, mark }) => (
+            {partners.map(({ name, logo }) => (
               <li class="partner">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={marks[mark]} />
-                <span>{name}</span>
+                {logo ? <img src={logo} alt={name} loading="lazy" decoding="async" draggable="false" /> : <span>{name}</span>}
               </li>
             ))}
           </ul>
@@ -236,32 +234,37 @@ import { partners } from "../lib/content";
 
   .partners-list {
     display: flex;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
+    gap: clamp(1rem, 2.5vw, 1.75rem);
     margin: 0;
-    padding-block: 1.6rem;
-    padding-inline-end: clamp(2.5rem, 5vw, 4.5rem);
+    padding-block: 1.25rem;
+    padding-inline-end: clamp(1rem, 2.5vw, 1.75rem);
     list-style: none;
   }
 
+  /* Each partner sits on its own paper tile, so any logo keeps its own colours on the green ribbon.
+     Without a logo, the tile carries the name in the display font. */
   .partner {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
+    display: grid;
+    place-items: center;
+    block-size: 4.5rem;
+    min-inline-size: 8rem;
+    padding: .7rem 1.2rem;
+    background: var(--surface);
+    color: var(--green);
     white-space: nowrap;
     font-family: var(--f-display);
-    font-size: clamp(1.15rem, calc(1rem + .5vw), 1.45rem);
+    font-size: clamp(1.05rem, calc(.95rem + .4vw), 1.3rem);
     letter-spacing: .02em;
-    opacity: .9;
   }
 
-  .partner svg {
-    inline-size: 1.9rem;
-    block-size: 1.9rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    stroke-linecap: round;
+  .partner img {
+    display: block;
+    max-inline-size: 10rem;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    pointer-events: none;
   }
 
   .home-partners .demo-note {

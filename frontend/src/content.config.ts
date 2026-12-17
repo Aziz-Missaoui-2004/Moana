@@ -51,13 +51,12 @@ const history = defineCollection({
   }),
 });
 
-const partnerMarks = ["star", "arch", "circle", "diamond", "waves", "triangle", "columns", "note", "leaf"] as const;
-
 const partners = defineCollection({
   loader: yamlIn("partenaires"),
   schema: z.object({
     name: z.string(),
-    mark: z.enum(partnerMarks),
+    /** The partner's own logo, used with their permission. Without it, the name is shown instead. */
+    logo: optional(imagePath),
     order: z.number().default(100),
     published,
   }),
