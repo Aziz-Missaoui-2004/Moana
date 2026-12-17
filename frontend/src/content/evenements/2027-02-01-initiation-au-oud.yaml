@@ -4,7 +4,7 @@ time: "18:00"
 venue: "Campus de Saint-Martin-d’Hères · lieu fictif"
 summary: "Écoute quelques mélodies au oud et découvre comment cet instrument à cordes produit son timbre."
 image: "/event-demos/oud.png"
-featured: true
+featured: false
 participationUrl: "#participation-demo"
 demo: true
 published: false

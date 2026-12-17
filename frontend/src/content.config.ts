@@ -8,6 +8,9 @@ import { z } from "astro/zod";
 
 /** Entries with `published: false` are drafts or demo content: they only show in review mode. */
 const published = z.boolean().default(false);
+/** The CMS saves a cleared optional field as "", so treat a blank string as "not set". */
+const blankToUndefined = (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value);
+const optional = <T extends z.ZodTypeAny>(schema: T) => z.preprocess(blankToUndefined, schema.optional());
 const imagePath = z.string().trim().min(1);
 
 const yamlIn = (folder: string) => glob({ pattern: "*.yaml", base: `./src/content/${folder}` });
@@ -18,7 +21,7 @@ const members = defineCollection({
     name: z.string(),
     role: z.string(),
     lead: z.boolean().default(false),
-    photo: imagePath.optional(),
+    photo: optional(imagePath),
     order: z.number().default(100),
     published,
   }),
@@ -66,20 +69,24 @@ const events = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     /** "18:00"; leave empty when the time is not known yet. */
-    time: z.string().regex(/^\d{1,2}:\d{2}$/).optional(),
-    venue: z.string().optional(),
+    time: optional(z.string().regex(/^\d{1,2}:\d{2}$/)),
+    venue: optional(z.string()),
     summary: z.string(),
     /** A path under src/assets or a full https:// address. */
-    image: imagePath.optional(),
-    credit: z.object({
-      author: z.string(),
-      source: z.string().url(),
-      license: z.string(),
-      licenseUrl: z.string().url(),
-    }).optional(),
-    /** Shown as the next event on the home and events pages while it is upcoming. */
+    image: optional(imagePath),
+    /** Left empty in the CMS, every subfield is "": treat that as no credit. */
+    credit: z.preprocess(
+      (value) => (value && typeof value === "object" && Object.values(value).every((field) => blankToUndefined(field) === undefined) ? undefined : value),
+      z.object({
+        author: z.string(),
+        source: z.string().url(),
+        license: z.string(),
+        licenseUrl: z.string().url(),
+      }).optional(),
+    ),
+    /** The one major event shown in the big block on the home and events pages, past or upcoming. */
     featured: z.boolean().default(false),
-    participationUrl: z.string().optional(),
+    participationUrl: optional(z.string()),
     /** Invented for the layout: the site says so and registration stays closed. */
     demo: z.boolean().default(false),
     published,
@@ -105,7 +112,7 @@ const presidentWord = defineCollection({
     name: z.string(),
     role: z.string(),
     year: z.string(),
-    photo: imagePath.optional(),
+    photo: optional(imagePath),
     published,
   }),
 });

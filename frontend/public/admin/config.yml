@@ -45,7 +45,7 @@ collections:
       - { label: Heure, name: time, widget: string, required: false, pattern: ['^\d{1,2}:\d{2}$', "Format 18:00"], hint: "Par exemple 18:00. Laisser vide si l’heure n’est pas encore fixée." }
       - { label: Lieu, name: venue, widget: string, required: false }
       - { label: Description, name: summary, widget: text, hint: "Une ou deux phrases." }
-      - { label: Photo, name: image, widget: image, required: false, hint: "Sans photo, l’événement peut être à l’affiche mais n’apparaît pas dans la liste des événements." }
+      - { label: Photo, name: image, widget: image, required: false, hint: "Sans photo, l’événement peut être l’événement majeur mais n’apparaît pas dans la liste des événements." }
       - label: Crédit photo
         name: credit
         widget: object
@@ -57,7 +57,7 @@ collections:
           - { label: Page de la photo, name: source, widget: string }
           - { label: Licence, name: license, widget: string }
           - { label: Lien de la licence, name: licenseUrl, widget: string }
-      - { label: À l’affiche, name: featured, widget: boolean, default: false, hint: "Montré comme « Prochain événement » sur l’accueil tant qu’il n’est pas passé. Sinon, le prochain événement est choisi par date." }
+      - { label: Événement majeur, name: featured, widget: boolean, default: false, hint: "Un seul à la fois : cet événement occupe le grand bloc de l’accueil et de la page Événements, même une fois passé (le bouton Participer disparaît alors). Décoche l’ancien quand tu en coches un nouveau. Si aucun n’est coché, le bloc annonce qu’aucun événement n’est à la une." }
       - { label: Lien d’inscription, name: participationUrl, widget: string, required: false, hint: "Lien HelloAsso ou formulaire. Sans lien, le bouton Participer est masqué." }
       - { label: Événement fictif, name: demo, widget: boolean, default: false, hint: "Contenu de démonstration, à supprimer avant le lancement." }
       # Shared with the other collections through YAML anchors.
@@ -262,8 +262,8 @@ collections:
         format: yaml
         fields:
           - { label: Titre de la page, name: title, widget: string }
-          - { label: Titre du prochain événement, name: upcomingLabel, widget: string, hint: "Aussi sur l’accueil." }
-          - { label: Texte sans événement annoncé, name: noUpcoming, widget: text }
+          - { label: Titre du bloc de l’événement majeur, name: upcomingLabel, widget: string, hint: "Aussi sur l’accueil." }
+          - { label: Texte quand aucun événement n’est majeur, name: noUpcoming, widget: text }
           - { label: Bouton vers les annonces, name: announcementsButton, widget: string, hint: "Mène à Instagram." }
           - { label: Titre de la liste, name: listTitle, widget: string }
           - { label: Titre de la page « Tous les événements », name: fullListTitle, widget: string }
