@@ -13,7 +13,7 @@ async function visible<C extends CollectionKey>(collection: C): Promise<Collecti
 const hasUnpublished = (entries: { data: { published: boolean } }[]) => entries.some(({ data }) => !data.published);
 
 // Every image under src/assets, keyed by its path from that folder: "/uploads/photo.jpg".
-const assetImages = import.meta.glob<ImageMetadata>("../assets/**/*.{jpg,jpeg,png,webp,avif,gif}", {
+const assetImages = import.meta.glob<ImageMetadata>("../assets/**/*.{jpg,jpeg,png,webp,avif,gif,svg}", {
   eager: true,
   import: "default",
 });
@@ -77,7 +77,12 @@ export const presidentWord: PresidentWord | undefined = presidentEntry && {
 
 // Partners -----------------------------------------------------------------------------------------------
 
-export const partners = (await visible("partners")).sort(byOrder).map(({ data }) => ({ name: data.name, mark: data.mark }));
+export type Partner = { name: string; logo?: string };
+
+export const partners: Partner[] = (await visible("partners")).sort(byOrder).map(({ id, data }) => ({
+  name: data.name,
+  logo: data.logo && imageUrl(data.logo, `partner ${id}`),
+}));
 
 // Events -------------------------------------------------------------------------------------------------
 
