@@ -10,7 +10,7 @@ Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au c
 | Équipe | Les cartes « Rencontrez l’équipe » de L’asso : prénom, rôle, photo, ordre, carte de la présidence |
 | Pôles | La section « Nos pôles » de L’asso |
 | Notre histoire | La frise de L’asso, la plus récente étape en haut |
-| Partenaires | La bande de l’accueil et la page Partenaires |
+| Partenaires | La bande de l’accueil et la page Partenaires, avec le logo de chaque partenaire (ou son nom s’il n’y a pas de logo) |
 | Galerie | Les photos de la page Galerie |
 | Page L’asso › Mot de la présidente | Le texte, la signature et le portrait |
 | Textes des pages › Liens et coordonnées | Les liens Instagram et HelloAsso (adhésion, don, page), l’adresse postale de Contact et la phrase du pied de page |
@@ -27,6 +27,7 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 - **Enregistrer** : chaque enregistrement est sauvegardé dans le dépôt GitHub, puis le site se republie tout seul en 1 à 2 minutes. L’historique garde chaque version : une erreur se rattrape.
 - **Publié ou brouillon** : chaque fiche a une case « Publié ». Décochée, la fiche reste en brouillon. Tant que le site est en mode revue sur GitHub Pages, les brouillons et les contenus de démonstration restent visibles, pour la relecture du bureau. Sur le site public, seules les fiches publiées apparaîtront.
 - **Photos** : envoyer la photo depuis le champ « Photo ». Le site la redimensionne et la compresse tout seul. Publier seulement des photos autorisées par les personnes reconnaissables et par leur auteur.
+- **Logos des partenaires** : envoyer le logo officiel, fourni ou autorisé par le partenaire, dans le champ « Logo » de sa fiche. De préférence en PNG ou SVG sur fond transparent. Le logo garde ses couleurs sur une tuile claire. Sans logo, le nom du partenaire s’affiche à la place.
 - **Événements passés** : un événement passe de lui-même dans « Passé » le lendemain de sa date. Le site est republié chaque nuit pour cela.
 - **Événement majeur** (grand bloc « À la une » de l’accueil et de la page Événements) : le seul événement coché « Événement majeur », même s’il est passé ; son bouton Participer disparaît alors. Un seul à la fois : décocher l’ancien en cochant le nouveau (si plusieurs restent cochés, celui à la date la plus récente l’emporte). Sans case cochée, le bloc indique qu’aucun événement n’est à la une.
 - **Champs facultatifs** (heure, lieu, lien, photo, crédit) : on peut les laisser vides, la publication ne bloque pas.
