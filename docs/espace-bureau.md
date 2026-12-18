@@ -57,13 +57,15 @@ Chaque membre du bureau utilise son propre compte GitHub, jamais un compte parta
 
 ## Formulaire de contact
 
-Les messages du formulaire de la page Contact arrivent dans la boîte **Moana.uga@hotmail.com**, par le service gratuit [Web3Forms](https://web3forms.com) (250 messages par mois). Chaque message arrive avec l’objet choisi par l’expéditeur (« Site MOANA : … ») et contient son prénom, son adresse e-mail et s’il représente un organisme : répondre directement au message suffit.
+Les messages du formulaire de la page Contact arrivent dans la boîte **Moana.uga@hotmail.com**, par le service gratuit [Web3Forms](https://web3forms.com) (250 messages par mois). Chaque message arrive avec l’objet choisi par l’expéditeur (« Site MOANA : … », précédé de « [ORG] » si l’expéditeur représente un organisme, pour les repérer et les filtrer) et contient son prénom, son adresse e-mail et s’il représente un organisme : répondre directement au message suffit.
 
 Relier le formulaire, une fois :
 
 1. Sur [web3forms.com](https://web3forms.com), saisir `Moana.uga@hotmail.com` et demander une clé (*Create Access Key*).
 2. Ouvrir le mail reçu dans cette boîte et copier la clé (une suite de lettres et de chiffres).
 3. Dans l’espace bureau, *Textes des pages › Liens et coordonnées › Clé du formulaire de contact* : coller la clé, enregistrer.
+
+Pour l’instant, la clé en place est celle du développeur : les messages arrivent dans sa boîte, le temps de tester. Dès que le bureau a accès à `Moana.uga@hotmail.com`, créer une clé pour cette boîte (étapes ci-dessus) et remplacer l’ancienne.
 
 Cette clé n’est pas un mot de passe : elle sert seulement à désigner la boîte de réception et peut figurer dans le code de la page. Pour changer de boîte, créer une clé pour la nouvelle adresse et remplacer l’ancienne. Sans clé, le formulaire invite à écrire sur Instagram. Vérifier de temps en temps le dossier « Courrier indésirable » de la boîte.
 

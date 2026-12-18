@@ -162,8 +162,12 @@ const messageLimit = 2000;
         const response = await fetch(preview.action, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          // The visitor's subject becomes the mail's subject in the association's inbox
-          body: JSON.stringify({ ...data, subject: `Site MOANA : ${String(data.objet ?? "").trim()}`, organisme: data.organisme ? "Oui" : "Non" }),
+          // The visitor's subject becomes the mail's subject; messages from organisations start with [ORG]
+          body: JSON.stringify({
+            ...data,
+            subject: `${data.organisme ? "[ORG] " : ""}Site MOANA : ${String(data.objet ?? "").trim()}`,
+            organisme: data.organisme ? "Oui" : "Non",
+          }),
         });
         const answer = await response.json().catch(() => ({}));
         if (!response.ok || !answer.success) throw new Error(answer.message || response.statusText);
