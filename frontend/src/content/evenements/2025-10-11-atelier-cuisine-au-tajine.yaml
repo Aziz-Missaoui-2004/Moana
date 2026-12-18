@@ -3,6 +3,7 @@ date: 2025-10-11
 time: ''
 venue: Lieu fictif
 summary: description fictive
+details: ''
 image: https://picsum.photos/id/1059/1920/1280.webp
 credit:
   author: Michal Osmenda
@@ -10,6 +11,6 @@ credit:
   license: CC BY-SA 2.0
   licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
 featured: true
-participationUrl: ''
+participationUrl: instagram.com
 demo: true
 published: false
