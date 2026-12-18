@@ -5,11 +5,7 @@ venue: Lieu fictif
 summary: description fictive
 details: ''
 image: https://picsum.photos/id/1059/1920/1280.webp
-credit:
-  author: Michal Osmenda
-  source: https://commons.wikimedia.org/wiki/File:Moroccan_food_and_drink_-_tajine_%285367514861%29.jpg
-  license: CC BY-SA 2.0
-  licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
+credit: null
 featured: true
 participationUrl: instagram.com
 demo: true
