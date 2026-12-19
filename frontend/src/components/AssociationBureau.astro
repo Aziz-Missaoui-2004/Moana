@@ -19,7 +19,6 @@ const copies = [0, 1, 2];
 
     <div
       class="bureau-band"
-      data-reveal="band"
       role="region"
       tabindex="0"
       data-bureau-band
@@ -46,7 +45,7 @@ const copies = [0, 1, 2];
       </div>
     </div>
 
-    <div class="bureau-dots" data-bureau-dots data-reveal>
+    <div class="bureau-dots" data-bureau-dots>
       {bureau.map(({ name, role }, index) => (
         <button type="button" class="bureau-dot" data-index={index} aria-label={`Afficher ${name}, ${role}`} aria-current={index === 0 ? "true" : undefined}></button>
       ))}
