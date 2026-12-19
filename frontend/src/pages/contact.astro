@@ -162,11 +162,20 @@ const messageLimit = 2000;
         const response = await fetch(preview.action, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          // The visitor's subject becomes the mail's subject; messages from organisations start with [ORG]
+          // Web3Forms lists the fields under their names, in this order: French titles for the association.
+          // The visitor's subject becomes the mail's subject (messages from organisations start with [ORG]),
+          // and replyto lets the association answer the visitor directly.
           body: JSON.stringify({
-            ...data,
+            access_key: data.access_key,
+            botcheck: data.botcheck,
+            from_name: data.from_name,
             subject: `${data.organisme ? "[ORG] " : ""}Site MOANA : ${String(data.objet ?? "").trim()}`,
-            organisme: data.organisme ? "Oui" : "Non",
+            replyto: data.email,
+            "Prénom": String(data.name ?? "").trim() || "Non renseigné",
+            "Adresse e-mail": data.email,
+            "Représente un organisme": data.organisme ? "Oui" : "Non",
+            "Objet": String(data.objet ?? "").trim(),
+            "Message": data.message,
           }),
         });
         const answer = await response.json().catch(() => ({}));
