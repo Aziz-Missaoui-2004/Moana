@@ -150,7 +150,7 @@ const { title } = Astro.props;
 </script>
 
 <script>
-  // Typed titles (DESIGN.md, « Titre tapé au clavier »). Each title marked data-typed keeps its real text
+  // Typed titles and paragraphs (DESIGN.md, « Titre tapé au clavier »). Each element marked data-typed keeps its real text
   // for assistive technology and types an aria-hidden copy whose characters already hold their final place,
   // so the layout never moves. A title on the first screen starts 350 ms after load; any other starts once
   // it appears on screen, after the same 500 ms wait as the scroll entrances. Skipped with reduced motion.
@@ -185,11 +185,12 @@ const { title } = Astro.props;
       real.className = "title-text";
       real.append(...Array.from(title.childNodes));
       title.append(real, typed);
-      return { typed, characters };
+      // data-typed="text" marks a paragraph rather than a title: it is typed about twice as fast
+      return { typed, characters, fast: title.dataset.typed === "text" };
     };
 
     // A human rhythm: uneven keystrokes, a breath after a comma and when the text changes element or line.
-    const type = ({ typed, characters }: ReturnType<typeof prepare>) => {
+    const type = ({ typed, characters, fast }: ReturnType<typeof prepare>) => {
       let index = 0;
       let caret: HTMLSpanElement | undefined;
       const typeNext = () => {
@@ -203,8 +204,10 @@ const { title } = Astro.props;
         caret = character;
         index += 1;
         const next = characters[index];
-        const pause = character.textContent === "," || (next && next.parentElement !== character.parentElement) ? 210 : 0;
-        window.setTimeout(typeNext, 30 + Math.random() * 37 + pause);
+        const breath = character.textContent === "," || (next && next.parentElement !== character.parentElement);
+        const stop = fast && /[.!?]/.test(character.textContent ?? "");
+        const pause = stop ? 260 : breath ? (fast ? 120 : 210) : 0;
+        window.setTimeout(typeNext, fast ? 12 + Math.random() * 16 + pause : 30 + Math.random() * 37 + pause);
       };
       typeNext();
     };
