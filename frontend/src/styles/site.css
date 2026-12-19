@@ -325,10 +325,6 @@ details p{margin-top:.6rem;color:var(--muted)}
   }
 
   /* Band: a looping strip slides in from the side it scrolls from */
-  [data-reveal="band"] {
-    --reveal-name: reveal-band;
-    --reveal-duration: 1500ms;
-  }
 
   /* Cards: each card rises and settles to its size, one after the other */
   [data-reveal-group="cards"] > * {
@@ -375,13 +371,6 @@ details p{margin-top:.6rem;color:var(--muted)}
   from {
     opacity: 0;
     translate: 0 2.5rem;
-  }
-}
-
-@keyframes reveal-band {
-  from {
-    opacity: 0;
-    translate: 9rem 0;
   }
 }
 
